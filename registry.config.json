@@ -1,0 +1,10 @@
+{
+  "store_name": "官方插件商店",
+  "store_description": "EasyTier with Extension 2.x 官方发布与审核的插件源（Windows / Linux / macOS）",
+  "homepage": "https://github.com/0511150/Easytier_Extension_v2_Registry",
+  "base_url": "https://0511150.github.io/Easytier_Extension_v2_Registry",
+  "release_assets": {
+    "repo": "0511150/Easytier_Extension_v2_Registry",
+    "tag": "packages"
+  }
+}

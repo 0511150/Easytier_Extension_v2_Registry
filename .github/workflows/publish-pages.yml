@@ -1,0 +1,127 @@
+name: Publish Plugin Registry
+
+# registry.json / index.html 发布到 GitHub Pages；插件包上传到本仓库 registry.config.json 中 release_assets 指定的 Release。
+# 顺序：构建 → 上传插件包 → 部署 Pages → 清理不再引用的旧包。任何一步失败都不部署，线上保持上一次的插件源。
+
+on:
+  push:
+    branches: [ main ]
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # 插件包上传到 Release
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # 构建脚本的单元测试（只用标准库，不需要 dotnet / git / 网络）
+      - name: Test Registry Scripts
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
+
+      # schema v3：按各插件 manifest.platforms 为每个平台分别 dotnet publish -r <rid>，打包为 <id>-<version>-<rid>.zip
+      - name: Build and Validate Registry (all platforms)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DOTNET_NOLOGO: '1'
+        run: python scripts/build_registry.py --output site
+
+      # windows-latest 上 run 的默认 shell 是 pwsh，不支持 bash heredoc：用 shell: python 直接执行脚本内容
+      - name: Check Registry Schema v3
+        shell: python
+        run: |
+          import json
+          with open('registry.config.json', encoding='utf-8-sig') as f:
+              ra = json.load(f).get('release_assets')
+          prefix = f"https://github.com/{ra['repo']}/releases/download/{ra['tag']}/" if ra else None
+          with open('site/registry.json', encoding='utf-8') as f:
+              reg = json.load(f)
+          assert reg['schema_version'] == 3, 'schema_version must be 3'
+          assert reg['plugins'], 'registry has no plugins'
+          for p in reg['plugins']:
+              assert p.get('platforms') and p.get('packages'), f"{p['id']}: missing platforms/packages"
+              for rid, pkg in p['packages'].items():
+                  assert pkg['download_url'] and pkg['sha256'] and pkg['size_bytes'] > 0, f"{p['id']}/{rid}: incomplete package"
+              assert 'download_url' not in p, f"{p['id']}: schema v2 top-level download_url must not be emitted"
+              print(p['id'], p['version'], ', '.join(p['packages']))
+          if prefix:
+              print('release assets:', prefix)
+
+      - name: Upload Packages to Release
+        if: hashFiles('site/packages/*.zip') != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: python
+        run: |
+          import json, subprocess, sys
+          with open('registry.config.json', encoding='utf-8-sig') as f:
+              has_release = bool(json.load(f).get('release_assets'))
+          # 没有配置 release_assets 时包留在 Pages 的 packages/ 里
+          if has_release:
+              sys.exit(subprocess.call([sys.executable, 'scripts/publish_release_assets.py', 'upload', '--site', 'site']))
+
+      - name: Upload Site Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-site
+          path: site/
+          include-hidden-files: true
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Download Site Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: pages-site
+          path: site
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      # 新的 registry.json 上线之后，删除 Release 里它不再引用的旧版本插件包
+      - name: Checkout Scripts
+        uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Prune Old Packages
+        continue-on-error: true
+        working-directory: repo
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if python3 -c "import json,sys; sys.exit(0 if json.load(open('registry.config.json', encoding='utf-8-sig')).get('release_assets') else 1)"; then
+            python3 scripts/publish_release_assets.py prune --registry ../site/registry.json
+          fi

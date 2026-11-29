@@ -1,0 +1,263 @@
+"""
+Unit tests for build_registry.py (standard library only; no dotnet / git / network needed).
+
+Run from the repository root of the registry:
+    python -m unittest discover -s scripts -p "test_*.py" -v
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import pathlib
+import shutil
+import stat
+import sys
+import tempfile
+import unittest
+import zipfile
+from unittest import mock
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import build_registry as br  # noqa: E402
+
+
+def _manifest(plugin_id: str, name: str, platforms: list[str], min_host: str = "1.0.0") -> dict:
+    return {
+        "id": plugin_id,
+        "name": name,
+        "version": "1.0.0",
+        "entry": "Tool.exe",
+        "min_host_version": min_host,
+        "platforms": platforms,
+        "menus": [{"id": "main", "title": f"{name} - 主页"}],
+    }
+
+
+class TempDirTestCase(unittest.TestCase):
+    def setUp(self) -> None:
+        self.root = pathlib.Path(tempfile.mkdtemp(prefix="et_reg_test_"))
+
+    def tearDown(self) -> None:
+        br.remove_tree(self.root)
+
+    def make_plugin_zip(self, name: str, manifest: dict, rid: str) -> pathlib.Path:
+        src = self.root / f"src_{name}"
+        src.mkdir(parents=True)
+        (src / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+        (src / br.resolve_entry_for_rid(manifest["entry"], rid)).write_bytes(b"MZ" if rid.startswith("win") else b"\x7fELF")
+        zip_path = self.root / f"{name}.zip"
+        br.write_zip_with_unix_permissions(src, zip_path, date_time=(2026, 1, 1, 0, 0, 0))
+        return zip_path
+
+
+class ZipReproducibilityTests(TempDirTestCase):
+    def _tree(self, name: str, mtime: int) -> pathlib.Path:
+        d = self.root / name
+        (d / "sub").mkdir(parents=True)
+        (d / "manifest.json").write_text('{"id": "x"}', encoding="utf-8")
+        (d / "sub" / "lib.dll").write_bytes(b"MZ" + bytes(range(200)))
+        (d / "run.sh").write_text("#!/bin/sh\necho hi\n", encoding="utf-8")
+        for p in [d, *d.rglob("*")]:
+            os.utime(p, (mtime, mtime))
+        return d
+
+    def test_fixed_date_time_gives_identical_bytes_for_different_mtimes(self) -> None:
+        a = self._tree("a", 1_700_000_000)
+        b = self._tree("b", 1_800_000_000)
+        za, zb = self.root / "a.zip", self.root / "b.zip"
+        fixed = (2026, 11, 29, 8, 0, 0)
+        br.write_zip_with_unix_permissions(a, za, date_time=fixed)
+        br.write_zip_with_unix_permissions(b, zb, date_time=fixed)
+        self.assertEqual(za.read_bytes(), zb.read_bytes())
+        with zipfile.ZipFile(za) as zf:
+            infos = {i.filename: i for i in zf.infolist()}
+            self.assertEqual(fixed, infos["manifest.json"].date_time)
+            self.assertEqual(3, infos["run.sh"].create_system)
+            self.assertEqual(stat.S_IFREG | 0o755, infos["run.sh"].external_attr >> 16)
+            self.assertEqual(stat.S_IFREG | 0o644, infos["manifest.json"].external_attr >> 16)
+            self.assertEqual(stat.S_IFDIR | 0o755, infos["sub/"].external_attr >> 16)
+
+    def test_without_date_time_uses_file_mtimes(self) -> None:
+        a = self._tree("a", 1_700_000_000)
+        b = self._tree("b", 1_800_000_000)
+        za, zb = self.root / "a.zip", self.root / "b.zip"
+        br.write_zip_with_unix_permissions(a, za)
+        br.write_zip_with_unix_permissions(b, zb)
+        self.assertNotEqual(za.read_bytes(), zb.read_bytes())
+
+    def test_fixed_zip_time_uses_commit_time_then_source_date_epoch(self) -> None:
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("SOURCE_DATE_EPOCH", None)
+            self.assertEqual((2026, 11, 29, 8, 30, 5), br.fixed_zip_time("2026-11-29T08:30:05Z"))
+            self.assertEqual((2026, 11, 29, 0, 30, 5), br.fixed_zip_time("2026-11-29T08:30:05+08:00"))
+            self.assertIsNone(br.fixed_zip_time(""))
+            self.assertIsNone(br.fixed_zip_time("not a date"))
+            os.environ["SOURCE_DATE_EPOCH"] = "1764400000"
+            self.assertEqual((2025, 11, 29, 7, 6, 40), br.fixed_zip_time(""))
+            self.assertEqual((1980, 1, 1, 0, 0, 0), br.fixed_zip_time("1970-01-01T00:00:00Z"))
+
+
+class StableWorkDirTests(TempDirTestCase):
+    def test_refuses_foreign_non_empty_directory(self) -> None:
+        foreign = self.root / "foreign"
+        foreign.mkdir()
+        (foreign / "keep.txt").write_text("keep", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            with br.stable_work_dir(foreign):
+                pass
+        self.assertEqual("keep", (foreign / "keep.txt").read_text(encoding="utf-8"))
+
+    def test_cleans_previous_run_including_read_only_files_and_removes_on_exit(self) -> None:
+        work = self.root / "work"
+        with br.stable_work_dir(work) as d:
+            self.assertEqual(work.resolve(), d)
+            ro = d / "clone" / "objects" / "pack.idx"
+            ro.parent.mkdir(parents=True)
+            ro.write_bytes(b"x")
+            os.chmod(ro, stat.S_IREAD)
+        self.assertFalse(work.exists())
+
+        # 上次运行被中断留下的目录（带标记）：下次运行先清空
+        work.mkdir()
+        (work / br.WORK_DIR_MARKER).write_text("", encoding="utf-8")
+        leftover = work / "old_src" / "file.bin"
+        leftover.parent.mkdir()
+        leftover.write_bytes(b"old")
+        os.chmod(leftover, stat.S_IREAD)
+        with br.stable_work_dir(work) as d:
+            self.assertFalse((d / "old_src").exists())
+            self.assertTrue((d / br.WORK_DIR_MARKER).exists())
+        self.assertFalse(work.exists())
+
+
+class RegistryEntryRulesTests(unittest.TestCase):
+    def test_version_tuple(self) -> None:
+        self.assertEqual((2, 0, 0), br.version_tuple("2"))
+        self.assertEqual((1, 4, 0), br.version_tuple("v1.4"))
+        self.assertEqual((2, 0, 1), br.version_tuple("2.0.1-beta.1"))
+        self.assertLess(br.version_tuple("1.10.0"), br.version_tuple("2.0.0"))
+        self.assertGreater(br.version_tuple("1.10.0"), br.version_tuple("1.9.9"))
+
+    def test_missing_declared_platforms(self) -> None:
+        manifest = {"platforms": ["win-x64", "linux-x64", "osx-arm64"]}
+        self.assertEqual(["osx-arm64"], br.missing_declared_platforms(manifest, ["win-x64", "linux-x64"]))
+        self.assertEqual([], br.missing_declared_platforms(manifest, ["linux-x64"], rid_filter=["linux-x64"]))
+
+    def test_manifest_platforms_is_required(self) -> None:
+        self.assertEqual(["win-x64", "linux-x64"], br.manifest_platforms({"platforms": [" win-x64 ", "linux-x64", ""]}))
+        for manifest in ({}, {"platforms": []}, {"platforms": ["  "]}):
+            with self.assertRaises(ValueError) as ctx:
+                br.manifest_platforms(manifest)
+            self.assertIn("platforms", str(ctx.exception))
+        self.assertFalse(hasattr(br, "effective_min_host_version"))  # 不再为 1.x 客户端改写 min_host_version
+
+    def test_win_arm64_is_an_official_platform(self) -> None:
+        self.assertEqual(["win-x64", "win-arm64", "linux-x64", "osx-arm64", "osx-x64"], br.ALL_RIDS)
+        self.assertEqual("Windows (ARM64)", br.PLATFORM_LABELS["win-arm64"])
+        self.assertEqual(set(br.ALL_RIDS), set(br.PLATFORM_LABELS))
+        self.assertEqual("Tool.exe", br.resolve_entry_for_rid("Tool", "win-arm64"))
+        self.assertEqual("Tool.exe", br.resolve_entry_for_rid("Tool.exe", "win-arm64"))
+
+        manifest = {"platforms": ["win-x64", "win-arm64"]}
+        self.assertEqual(["win-arm64"], br.missing_declared_platforms(manifest, ["win-x64"]))
+
+    def test_site_size_warning_thresholds(self) -> None:
+        mb = 1024 * 1024
+        self.assertIsNone(br.site_size_warning(635 * mb))
+        self.assertIn("close to", br.site_size_warning(900 * mb) or "")
+        self.assertIn("over", br.site_size_warning(1100 * mb) or "")
+
+
+class MainEndToEndTests(TempDirTestCase):
+    def _run(self, descriptors: dict[str, dict], extra: list[str]) -> dict:
+        plugins = self.root / "plugins"
+        plugins.mkdir(exist_ok=True)
+        for name, desc in descriptors.items():
+            (plugins / f"{name}.json").write_text(json.dumps(desc), encoding="utf-8")
+        config = self.root / "registry.config.json"
+        config.write_text(json.dumps({"store_name": "test", "base_url": "https://example.test/reg"}), encoding="utf-8")
+        out = self.root / "site"
+        code = br.main(
+            ["--config", str(config), "--plugins-dir", str(plugins), "--output", str(out), "--work-dir", str(self.root / "work")]
+            + extra
+        )
+        self.assertEqual(0, code)
+        self.assertFalse((self.root / "work").exists())
+        return json.loads((out / "registry.json").read_text(encoding="utf-8"))
+
+    def test_entry_without_win_package_keeps_manifest_min_host_version(self) -> None:
+        zip_path = self.make_plugin_zip("linux-only", _manifest("linux-only", "仅Linux", ["linux-x64"], "1.0.0"), "linux-x64")
+        reg = self._run(
+            {"linux-only": {"id": "linux-only", "source_type": "direct_url", "download_url": "https://cdn.example/l.zip"}},
+            ["--local-override", f"linux-only@linux-x64={zip_path}"],
+        )
+        entry = reg["plugins"][0]
+        self.assertEqual("1.0.0", entry["min_host_version"])
+        self.assertEqual(["linux-x64"], entry["platforms"])
+        self.assertEqual(["linux-x64"], list(entry["packages"]))
+        for legacy_field in ("download_url", "sha256", "size_bytes"):
+            self.assertNotIn(legacy_field, entry)
+
+    def test_direct_url_must_provide_every_declared_platform(self) -> None:
+        manifest = _manifest("multi", "多平台", ["win-x64", "linux-x64"], "1.4.0")
+        win_zip = self.make_plugin_zip("multi-win", manifest, "win-x64")
+        linux_zip = self.make_plugin_zip("multi-linux", manifest, "linux-x64")
+        urls = {"https://cdn.example/w.zip": win_zip, "https://cdn.example/l.zip": linux_zip}
+
+        def fake_download(url: str, dest: pathlib.Path, plugin_id: str) -> None:
+            shutil.copyfile(urls[url], dest)
+
+        with mock.patch.object(br, "download_zip", side_effect=fake_download):
+            with self.assertRaises(ValueError) as ctx:
+                self._run(
+                    {"multi": {"id": "multi", "source_type": "direct_url",
+                               "packages": {"win-x64": {"download_url": "https://cdn.example/w.zip"}}}},
+                    [],
+                )
+            self.assertIn("linux-x64", str(ctx.exception))
+            self.assertFalse((self.root / "work").exists())
+
+            reg = self._run(
+                {"multi": {"id": "multi", "source_type": "direct_url",
+                           "packages": {"win-x64": {"download_url": "https://cdn.example/w.zip"},
+                                        "linux-x64": {"download_url": "https://cdn.example/l.zip"}}}},
+                [],
+            )
+        entry = reg["plugins"][0]
+        self.assertEqual("1.4.0", entry["min_host_version"])
+        self.assertEqual(["win-x64", "linux-x64"], entry["platforms"])
+        self.assertEqual("https://cdn.example/w.zip", entry["packages"]["win-x64"]["download_url"])
+        self.assertNotIn("download_url", entry)
+
+    def test_win_arm64_package_is_listed_after_win_x64(self) -> None:
+        manifest = _manifest("arm", "ARM插件", ["win-x64", "win-arm64"], "1.4.0")
+        x64_zip = self.make_plugin_zip("arm-x64", manifest, "win-x64")
+        arm_zip = self.make_plugin_zip("arm-arm64", manifest, "win-arm64")
+        urls = {"https://cdn.example/x.zip": x64_zip, "https://cdn.example/a.zip": arm_zip}
+
+        def fake_download(url: str, dest: pathlib.Path, plugin_id: str) -> None:
+            shutil.copyfile(urls[url], dest)
+
+        with mock.patch.object(br, "download_zip", side_effect=fake_download):
+            # 描述文件里先写 win-arm64：registry 仍按 ALL_RIDS 的顺序输出
+            reg = self._run(
+                {"arm": {"id": "arm", "source_type": "direct_url",
+                         "packages": {"win-arm64": {"download_url": "https://cdn.example/a.zip"},
+                                      "win-x64": {"download_url": "https://cdn.example/x.zip"}}}},
+                [],
+            )
+        entry = reg["plugins"][0]
+        self.assertEqual(["win-x64", "win-arm64"], entry["platforms"])
+        self.assertEqual(["win-x64", "win-arm64"], list(entry["packages"]))
+        self.assertNotIn("download_url", entry)
+        self.assertEqual("https://cdn.example/x.zip", entry["packages"]["win-x64"]["download_url"])
+        self.assertEqual("https://cdn.example/a.zip", entry["packages"]["win-arm64"]["download_url"])
+        self.assertEqual("1.4.0", entry["min_host_version"])
+        index_html = (self.root / "site" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Windows (ARM64)", index_html)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,6 @@
+# 本目录会复制为独立的插件源仓库（Easytier_Extension_Registry）：在 Linux / macOS 上执行的脚本必须保持 LF 换行。
+# Windows 上的 Git（包括 GitHub 的 windows-latest 运行器）默认 core.autocrlf=true，检出时会把 LF 改成 CRLF，
+# 带 #! 的脚本直接执行会报 “/usr/bin/env: 'python3\r'”。这里的规则优先于 core.autocrlf。
+*.sh      text eol=lf
+*.py      text eol=lf
+*.desktop text eol=lf
