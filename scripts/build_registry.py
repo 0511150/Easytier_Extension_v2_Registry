@@ -12,7 +12,7 @@ Packages built from source go to ``<output>/packages/``. With ``release_assets: 
 in registry.config.json their download_url points at that GitHub Release instead, and publish_release_assets.py uploads
 them there (the Pages site keeps only registry.json / index.html, staying far below the 1 GB Pages limit).
 
-Supported RIDs: win-x64, win-arm64, linux-x64, osx-arm64, osx-x64.
+Supported RIDs: win-x64, win-arm64, linux-x64, linux-arm64, osx-x64, osx-arm64.
 （插件没有 win-arm64 包时，主程序在 win-arm64 上安装 win-x64 包、以 x64 仿真运行；这个回退由客户端完成，插件源不需要处理。）
 Uses only Python 3 standard library.
 """
@@ -43,7 +43,7 @@ from typing import Any, Iterable, Iterator
 USER_AGENT = "EasyTierExtension-RegistryBuilder/2.0"
 
 SCHEMA_VERSION = 3
-ALL_RIDS = ["win-x64", "win-arm64", "linux-x64", "osx-arm64", "osx-x64"]
+ALL_RIDS = ["win-x64", "win-arm64", "linux-x64", "linux-arm64", "osx-x64", "osx-arm64"]
 # 插件描述只给出单个包（download_url / asset_pattern，没有 packages）或 --local-override 不带 @rid 时，该包所属的平台
 LEGACY_RID = "win-x64"
 # GitHub Pages：站点上限 1 GB（另有每月 100 GB 的带宽软上限）；超过提醒值时在构建日志里给出警告
@@ -51,11 +51,12 @@ PAGES_SITE_LIMIT_BYTES = 1024 * 1024 * 1024
 PAGES_SITE_WARN_BYTES = 800 * 1024 * 1024
 WORK_DIR_MARKER = ".et_reg_build_workdir"
 PLATFORM_LABELS = {
-    "win-x64": "Windows x64",
-    "win-arm64": "Windows (ARM64)",
-    "linux-x64": "Linux x64",
-    "osx-arm64": "macOS (Apple 芯片)",
-    "osx-x64": "macOS (Intel)",
+    "win-x64": "Win(x64)",
+    "win-arm64": "Win(arm64)",
+    "linux-x64": "Linux(x64)",
+    "linux-arm64": "Linux(arm64)",
+    "osx-x64": "Mac(x64)",
+    "osx-arm64": "Mac(arm64)",
 }
 
 
@@ -328,7 +329,7 @@ def manifest_platforms(manifest: dict[str, Any]) -> list[str]:
     """manifest.platforms (required: the client does not install plugins whose manifest omits it)."""
     platforms = [str(p).strip() for p in (manifest.get("platforms") or []) if str(p).strip()]
     if not platforms:
-        raise ValueError("manifest.platforms is required (e.g. [\"win-x64\", \"win-arm64\", \"linux-x64\", \"osx-arm64\", \"osx-x64\"]).")
+        raise ValueError("manifest.platforms is required (e.g. [\"win-x64\", \"win-arm64\", \"linux-x64\", \"linux-arm64\", \"osx-x64\", \"osx-arm64\"]).")
     return platforms
 
 

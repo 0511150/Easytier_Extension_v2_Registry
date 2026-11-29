@@ -1,0 +1,11 @@
+{
+  "id": "file-share",
+  "source_type": "github_source_dotnet",
+  "github_repo": "0511150/Easytier_Extension_v2",
+  "git_ref": "main",
+  "project_path": "plugins/FileShare/FileShare.csproj",
+  "manifest_path": "plugins/FileShare/manifest.json",
+  "icon": "📁",
+  "category": "效率工具",
+  "homepage": "https://github.com/0511150/Easytier_Extension_v2/blob/main/plugins/FileShare/README.md"
+}

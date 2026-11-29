@@ -93,7 +93,7 @@
 
 ### 多平台（schema v3，主程序 2.0.0 起）
 
-- **模式 A（源码构建）**：由插件 `manifest.json` 的 `platforms`（**必填**，可选 `win-x64`、`win-arm64`、`linux-x64`、`osx-arm64`、`osx-x64`；缺少时构建与 PR 校验失败）决定要构建哪些平台。构建脚本对每个平台执行 `dotnet publish -r <rid> --self-contained true -p:PublishReadyToRun=true`（**不要**加 `-f`，插件 csproj 按 `-r` 自动选择目标框架），打包为 `packages/<id>-<version>-<rid>.zip`。zip 内 ELF / Mach-O 程序、`*.sh` 与 `entry` 程序会写入 Unix 可执行权限（`external_attr`），客户端解压后还会再补一次可执行位。
+- **模式 A（源码构建）**：由插件 `manifest.json` 的 `platforms`（**必填**，可选 `win-x64`、`win-arm64`、`linux-x64`、`linux-arm64`、`osx-x64`、`osx-arm64`；缺少时构建与 PR 校验失败）决定要构建哪些平台。构建脚本对每个平台执行 `dotnet publish -r <rid> --self-contained true -p:PublishReadyToRun=true`（**不要**加 `-f`，插件 csproj 按 `-r` 自动选择目标框架），打包为 `packages/<id>-<version>-<rid>.zip`。zip 内 ELF / Mach-O 程序、`*.sh` 与 `entry` 程序会写入 Unix 可执行权限（`external_attr`），客户端解压后还会再补一次可执行位。
 - `entry` 可以写 `X.exe`：非 Windows 平台自动去掉 `.exe`，所以包内入口文件在 Linux / macOS 上叫 `X`。
 - **模式 B / C（直链）**：需要提供各平台的包。可以在声明文件里写 `packages`：
 
@@ -123,7 +123,7 @@
     {
       "id": "screen-share",
       "version": "1.3.0",
-      "platforms": ["win-x64", "win-arm64", "linux-x64", "osx-arm64", "osx-x64"],
+      "platforms": ["win-x64", "win-arm64", "linux-x64", "linux-arm64", "osx-x64", "osx-arm64"],
       "packages": {
         "win-x64":   { "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-1.3.0-win-x64.zip",   "sha256": "...", "size_bytes": 1234567 },
         "win-arm64": { "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-1.3.0-win-arm64.zip", "sha256": "...", "size_bytes": 1234567 },
@@ -140,7 +140,7 @@
 
 ### 容量限制与 Release 托管
 
-GitHub Pages 的站点上限为 **1 GB**，带宽软上限约为**每月 100 GB**。四个官方插件按五个平台自包含发布后约 20 个包、800 MB 以上（每个包 35–55 MB），已接近 Pages 的 800 MB 提醒值，插件或平台再多就会超过 1 GB。所以官方插件源在 `registry.config.json` 里配置了：
+GitHub Pages 的站点上限为 **1 GB**，带宽软上限约为**每月 100 GB**。四个官方插件按六个平台自包含发布后约 24 个包、900 MB 以上（每个包 35–55 MB），已接近 Pages 的 800 MB 提醒值，插件或平台再多就会超过 1 GB。所以官方插件源在 `registry.config.json` 里配置了：
 
 ```json
 "release_assets": { "repo": "0511150/Easytier_Extension_v2_Registry", "tag": "packages" }

@@ -154,8 +154,11 @@ class RegistryEntryRulesTests(unittest.TestCase):
         self.assertFalse(hasattr(br, "effective_min_host_version"))  # 不再为 1.x 客户端改写 min_host_version
 
     def test_win_arm64_is_an_official_platform(self) -> None:
-        self.assertEqual(["win-x64", "win-arm64", "linux-x64", "osx-arm64", "osx-x64"], br.ALL_RIDS)
-        self.assertEqual("Windows (ARM64)", br.PLATFORM_LABELS["win-arm64"])
+        self.assertEqual(["win-x64", "win-arm64", "linux-x64", "linux-arm64", "osx-x64", "osx-arm64"], br.ALL_RIDS)
+        self.assertEqual("Win(arm64)", br.PLATFORM_LABELS["win-arm64"])
+        self.assertEqual("Linux(arm64)", br.PLATFORM_LABELS["linux-arm64"])
+        self.assertEqual("Mac(x64)", br.PLATFORM_LABELS["osx-x64"])
+        self.assertEqual("Mac(arm64)", br.PLATFORM_LABELS["osx-arm64"])
         self.assertEqual(set(br.ALL_RIDS), set(br.PLATFORM_LABELS))
         self.assertEqual("Tool.exe", br.resolve_entry_for_rid("Tool", "win-arm64"))
         self.assertEqual("Tool.exe", br.resolve_entry_for_rid("Tool.exe", "win-arm64"))
@@ -256,7 +259,7 @@ class MainEndToEndTests(TempDirTestCase):
         self.assertEqual("https://cdn.example/a.zip", entry["packages"]["win-arm64"]["download_url"])
         self.assertEqual("1.4.0", entry["min_host_version"])
         index_html = (self.root / "site" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("Windows (ARM64)", index_html)
+        self.assertIn("Win(arm64)", index_html)
 
 
 if __name__ == "__main__":
