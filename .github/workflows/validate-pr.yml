@@ -37,7 +37,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DOTNET_NOLOGO: '1'
-        run: python scripts/build_registry.py --output site
+        run: python scripts/build_registry.py --output site --previous-registry auto
 
       # 只读预演：列出上传到 Release 时会跳过 / 替换哪些包（不改动 Release）
       - name: Preview Release Upload

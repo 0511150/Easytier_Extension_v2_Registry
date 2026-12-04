@@ -3,6 +3,7 @@
   "source_type": "github_source_dotnet",
   "github_repo": "0511150/Easytier_Extension_v2",
   "git_ref": "main",
+  "history_refs": ["v2.0.19", "v2.0.9"],
   "project_path": "plugins/FileShare/FileShare.csproj",
   "manifest_path": "plugins/FileShare/manifest.json",
   "icon": "📁",

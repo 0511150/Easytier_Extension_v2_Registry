@@ -5,8 +5,10 @@ Publish plugin packages as GitHub Release assets (registry.config.json ``release
   upload  在 build_registry.py 之后、部署 Pages 之前运行：把 <site>/packages/ 里 registry.json 引用的插件包上传到
           release_assets 指定的 Release（不存在时创建）。同名附件内容相同（附件的 sha256 digest 一致）时跳过，
           不同时先删除再上传；全部上传成功后删除 <site>/packages/，Pages 站点只保留 registry.json 与 index.html。
-  prune   在部署 Pages 之后运行：删除 Release 里新 registry.json 不再引用的附件（旧版本的包）。
+  prune   在部署 Pages 之后运行：删除 Release 里新 registry.json 不再引用的附件（超出 history 的旧版本的包）。
           先上传、再部署、最后清理，任何时刻线上 registry.json 引用的包都存在。
+  registry.json 引用的包包括各插件 history 里的历史版本；历史版本的包大多是以前上传的，本次没有构建，
+  upload 时要求它们已在 Release 里。
 
 Uses only Python 3 standard library. Needs GITHUB_TOKEN with contents: write (except --dry-run).
 """
@@ -38,11 +40,12 @@ USER_AGENT = "EasyTierExtension-RegistryPublisher/2.0"
 # 纯函数（单元测试覆盖）
 
 def referenced_assets(registry: dict[str, Any], repo: str, tag: str) -> dict[str, str]:
-    """registry.json 中指向该 Release 的包：附件名 -> sha256（小写十六进制）。"""
+    """registry.json 中指向该 Release 的包（含 history 里的历史版本）：附件名 -> sha256（小写十六进制）。"""
     prefix = br.release_asset_url(repo, tag, "")
     result: dict[str, str] = {}
-    for plugin in registry.get("plugins", []):
-        for pkg in (plugin.get("packages") or {}).values():
+    sources = [s for plugin in registry.get("plugins", []) for s in [plugin, *(plugin.get("history") or [])]]
+    for source in sources:
+        for pkg in (source.get("packages") or {}).values():
             url = str(pkg.get("download_url") or "")
             if url.startswith(prefix):
                 name = urllib.parse.unquote(url[len(prefix):])
@@ -72,6 +75,21 @@ def plan_upload(local: dict[str, str], remote: list[dict[str, Any]]) -> tuple[li
             delete.append(existing)
         upload.append(name)
     return upload, delete
+
+
+def missing_carried(carried: dict[str, str], remote: list[dict[str, Any]]) -> list[str]:
+    """本次没有构建、应已在 Release 里的包中缺少的（或 digest 与 registry.json 不符的）。"""
+    by_name = {a.get("name"): a for a in remote}
+    missing: list[str] = []
+    for name in sorted(carried):
+        asset = by_name.get(name)
+        if asset is None or asset.get("state") != "uploaded":
+            missing.append(name)
+            continue
+        digest = asset_sha256(asset)
+        if digest and carried[name] and digest != carried[name]:
+            missing.append(name)
+    return missing
 
 
 def plan_prune(referenced: set[str], remote: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -158,8 +176,11 @@ def cmd_upload(args: argparse.Namespace, gh: GitHub) -> int:
     repo, tag = load_release_target(pathlib.Path(args.config))
     site = pathlib.Path(args.site)
     registry = json.loads((site / "registry.json").read_text(encoding="utf-8"))
-    local = referenced_assets(registry, repo, tag)
+    referenced = referenced_assets(registry, repo, tag)
     pkg_dir = site / "packages"
+    # 本次构建的包在 <site>/packages；其余（历史版本）必须已在 Release 里
+    local = {name: sha for name, sha in referenced.items() if (pkg_dir / name).is_file()}
+    carried = {name: sha for name, sha in referenced.items() if name not in local}
 
     # 本地文件必须与 registry.json 记录的 sha256 一致（客户端按它校验）
     for name, sha in local.items():
@@ -171,6 +192,8 @@ def cmd_upload(args: argparse.Namespace, gh: GitHub) -> int:
             raise ValueError(f"{name}: sha256 {actual} does not match registry.json ({sha}).")
 
     release = gh.find_release(repo, tag)
+    if release is None and carried:
+        raise FileNotFoundError(f"registry.json references {sorted(carried)}, but release {tag} does not exist.")
     if release is None:
         if args.dry_run:
             print(f"[dry-run] would create release {tag} in {repo} and upload {len(local)} packages")
@@ -178,6 +201,9 @@ def cmd_upload(args: argparse.Namespace, gh: GitHub) -> int:
         release = gh.create_release(repo, tag)
         print(f"Created release {tag} in {repo}")
     remote = gh.list_assets(repo, release["id"])
+    missing = missing_carried(carried, remote)
+    if missing:
+        raise FileNotFoundError(f"registry.json references {missing}, which were neither built now nor found in release {tag}.")
     upload, delete = plan_upload(local, remote)
     print(f"{len(local)} packages referenced; {len(local) - len(upload)} unchanged, {len(upload)} to upload.")
 
