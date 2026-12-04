@@ -88,6 +88,23 @@ class PlanTests(unittest.TestCase):
         ]}
         self.assertEqual({"a-1-win-x64.zip": "aa"}, pra.referenced_assets(registry, REPO, TAG))
 
+    def test_referenced_assets_include_history(self) -> None:
+        registry = {"plugins": [{
+            "packages": {"win-x64": {"download_url": br.release_asset_url(REPO, TAG, "a-2-win-x64.zip"), "sha256": "22"}},
+            "history": [{"version": "1", "packages": {"win-x64": {"download_url": br.release_asset_url(REPO, TAG, "a-1-win-x64.zip"), "sha256": "11"}}}],
+        }]}
+        self.assertEqual({"a-2-win-x64.zip": "22", "a-1-win-x64.zip": "11"}, pra.referenced_assets(registry, REPO, TAG))
+
+    def test_missing_carried(self) -> None:
+        remote = [
+            {"name": "ok.zip", "state": "uploaded", "digest": "sha256:aa"},
+            {"name": "nodigest.zip", "state": "uploaded"},
+            {"name": "bad.zip", "state": "uploaded", "digest": "sha256:ff"},
+            {"name": "partial.zip", "state": "starter"},
+        ]
+        carried = {"ok.zip": "aa", "nodigest.zip": "bb", "bad.zip": "cc", "partial.zip": "dd", "gone.zip": "ee"}
+        self.assertEqual(["bad.zip", "gone.zip", "partial.zip"], pra.missing_carried(carried, remote))
+
     def test_plan_upload_skips_identical_and_replaces_changed(self) -> None:
         remote = [
             {"id": 1, "name": "same.zip", "state": "uploaded", "digest": "sha256:AA"},
@@ -145,6 +162,24 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(0, self.run_cmd(gh, "upload", "--site", str(self.site)))
         self.assertEqual(["changed.zip"], gh.deleted)
         self.assertEqual(["changed.zip"], gh.uploaded)
+
+    def test_upload_keeps_history_packages_already_in_release(self) -> None:
+        self.write_site({"a-2.zip": b"new"})
+        registry = json.loads((self.site / "registry.json").read_text(encoding="utf-8"))
+        registry["plugins"][0]["history"] = [{"version": "1", "packages": {
+            "win-x64": {"download_url": br.release_asset_url(REPO, TAG, "a-1.zip"), "sha256": sha(b"old"), "size_bytes": 3}}}]
+        (self.site / "registry.json").write_text(json.dumps(registry), encoding="utf-8")
+        gh = FakeGitHub([{"id": 1, "name": "a-1.zip", "state": "uploaded", "digest": "sha256:" + sha(b"old")}])
+        self.assertEqual(0, self.run_cmd(gh, "upload", "--site", str(self.site)))
+        self.assertEqual(["a-2.zip"], gh.uploaded)
+        self.assertEqual([], gh.deleted)
+
+        # 历史版本的包既没构建也不在 Release 里：拒绝上传（不部署引用不到包的 registry.json）
+        (self.site / "packages").mkdir(parents=True, exist_ok=True)
+        self.write_site({"a-2.zip": b"new"})
+        (self.site / "registry.json").write_text(json.dumps(registry), encoding="utf-8")
+        with self.assertRaises(FileNotFoundError):
+            self.run_cmd(FakeGitHub([]), "upload", "--site", str(self.site))
 
     def test_upload_refuses_package_that_does_not_match_registry(self) -> None:
         self.write_site({"a.zip": b"aaa"})

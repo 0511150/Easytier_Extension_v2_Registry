@@ -45,7 +45,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DOTNET_NOLOGO: '1'
-        run: python scripts/build_registry.py --output site
+        run: python scripts/build_registry.py --output site --previous-registry auto
 
       # windows-latest 上 run 的默认 shell 是 pwsh，不支持 bash heredoc：用 shell: python 直接执行脚本内容
       - name: Check Registry Schema v3

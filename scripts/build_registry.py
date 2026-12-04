@@ -46,6 +46,8 @@ SCHEMA_VERSION = 3
 ALL_RIDS = ["win-x64", "win-arm64", "linux-x64", "linux-arm64", "osx-x64", "osx-arm64"]
 # 插件描述只给出单个包（download_url / asset_pattern，没有 packages）或 --local-override 不带 @rid 时，该包所属的平台
 LEGACY_RID = "win-x64"
+# 每个插件在 registry.json 的 history 里保留的旧版本数（客户端插件中心点版本号可安装）
+MAX_HISTORY = 10
 # GitHub Pages：站点上限 1 GB（另有每月 100 GB 的带宽软上限）；超过提醒值时在构建日志里给出警告
 PAGES_SITE_LIMIT_BYTES = 1024 * 1024 * 1024
 PAGES_SITE_WARN_BYTES = 800 * 1024 * 1024
@@ -246,6 +248,81 @@ def stable_work_dir(path: pathlib.Path) -> Iterator[pathlib.Path]:
         yield path
     finally:
         remove_tree(path)
+
+
+# ---------------------------------------------------------------------------
+# 历史版本：从上一次部署的 registry.json 延续，plugins/*.json 的 history_refs 可从源码仓库的旧标签补建
+
+def load_previous_registry(source: str) -> dict[str, Any] | None:
+    """
+    上一次部署的 registry.json（http(s) 地址或本地文件）。首次部署（404 / 文件不存在）返回 None；
+    其他错误抛出：读取失败时不能生成没有历史的 registry.json，否则随后的 prune 会删掉旧版本的包。
+    """
+    if source.startswith(("http://", "https://")):
+        try:
+            data = http_get_json(source)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            raise
+    else:
+        path = pathlib.Path(source)
+        if not path.is_file():
+            return None
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(data, dict) or not isinstance(data.get("plugins"), list):
+        raise ValueError(f"{source} is not a plugin registry.")
+    return data
+
+
+def history_item(version: str, min_host_version: str, published_at: str, packages: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "version": version,
+        "min_host_version": min_host_version or "1.0.0",
+        "published_at": published_at,
+        "packages": packages,
+    }
+
+
+def previous_versions(prev_entry: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """上一次 registry.json 里该插件的全部版本：当前版本在前，随后是它的 history。没有包的版本跳过。"""
+    if not prev_entry:
+        return []
+    items: list[dict[str, Any]] = []
+    for source in [prev_entry, *(prev_entry.get("history") or [])]:
+        if not isinstance(source, dict):
+            continue
+        version = str(source.get("version") or "").strip()
+        packages = source.get("packages")
+        if version and isinstance(packages, dict) and packages:
+            items.append(history_item(version, str(source.get("min_host_version") or ""), str(source.get("published_at") or ""), packages))
+    return items
+
+
+def merge_history(current_version: str, candidates: Iterable[dict[str, Any]], limit: int = MAX_HISTORY) -> list[dict[str, Any]]:
+    """历史版本：去掉当前版本与重复的版本（先出现的为准），按版本号从新到旧，最多 limit 个。"""
+    seen = {current_version}
+    result: list[dict[str, Any]] = []
+    for item in candidates:
+        version = item["version"]
+        if version in seen:
+            continue
+        seen.add(version)
+        result.append(item)
+    result.sort(key=lambda i: version_tuple(i["version"]), reverse=True)
+    return result[:limit]
+
+
+def fetch_manifest_version(github_repo: str, ref: str, manifest_path: str) -> str | None:
+    """源码仓库某个 ref 上清单的版本号（补建历史版本前先看是否已有）；ref 或文件不存在时返回 None。"""
+    url = f"https://raw.githubusercontent.com/{github_repo}/{urllib.parse.quote(ref, safe='')}/{manifest_path}"
+    try:
+        data = json.loads(http_get_bytes(url).decode("utf-8-sig"))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+    return str(data.get("version") or "").strip() or None
 
 
 def version_tuple(version: str) -> tuple[int, ...]:
@@ -693,6 +770,36 @@ def collect_external_packages(
     return result
 
 
+def validate_packages(
+    plugin_id: str,
+    built: dict[str, tuple[pathlib.Path, str, bool]],
+    base_url: str,
+    release_assets: tuple[str, str] | None,
+    staged_packages: list[tuple[pathlib.Path, str]],
+) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
+    """校验每个平台的包（同一版本），返回 (清单, packages)；需要上传的包加入 staged_packages。"""
+    manifest: dict[str, Any] | None = None
+    packages: dict[str, dict[str, Any]] = {}
+    for rid in [r for r in ALL_RIDS if r in built] + [r for r in built if r not in ALL_RIDS]:
+        zip_path, download_url, hosted_in_pages = built[rid]
+        m, sha256_hex, size_bytes = inspect_and_validate_zip(zip_path, plugin_id, rid)
+        if manifest is None:
+            manifest = m
+        elif m.get("version") != manifest.get("version"):
+            raise ValueError(
+                f"[{plugin_id}] version mismatch between platforms: {manifest.get('version')} vs {m.get('version')} ({rid})."
+            )
+        if hosted_in_pages:
+            pkg_filename = f"{m['id']}-{m['version']}-{rid}.zip"
+            staged_packages.append((zip_path, pkg_filename))
+            download_url = hosted_package_url(base_url, release_assets, pkg_filename)
+        packages[rid] = {"download_url": download_url, "sha256": sha256_hex, "size_bytes": size_bytes}
+        print(f"[{plugin_id}] Validated v{m['version']} {rid} (sha256={sha256_hex[:12]}..., {size_bytes} bytes)")
+    if manifest is None:
+        raise ValueError(f"[{plugin_id}] no package was built or downloaded.")
+    return manifest, packages
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build EasyTier Extension plugin registry (schema v3).")
     parser.add_argument("--config", default="registry.config.json", help="Path to registry.config.json")
@@ -724,6 +831,14 @@ def main(argv: list[str] | None = None) -> int:
             "(default: <system temp>/et_reg_build). A fixed path keeps rebuilt packages byte-identical."
         ),
     )
+    parser.add_argument(
+        "--previous-registry",
+        default="",
+        help=(
+            "The registry.json deployed last time (URL or file; 'auto' = <base_url>/registry.json). "
+            "Its versions are carried into each plugin's history. Omit for no history."
+        ),
+    )
     args = parser.parse_args(argv)
 
     overrides = parse_local_overrides(args.local_override)
@@ -740,6 +855,16 @@ def main(argv: list[str] | None = None) -> int:
     release_assets = release_assets_config(config)
     plugins_dir = pathlib.Path(args.plugins_dir)
     github_token = os.environ.get("GITHUB_TOKEN") or None
+
+    previous_source = args.previous_registry.strip()
+    if previous_source == "auto":
+        previous_source = f"{base_url}/registry.json" if base_url else ""
+    previous = load_previous_registry(previous_source) if previous_source else None
+    previous_by_id: dict[str, dict[str, Any]] = {
+        str(p.get("id")): p for p in (previous or {}).get("plugins", []) if isinstance(p, dict) and p.get("id")
+    }
+    if previous_source:
+        print(f"Previous registry: {previous_source} ({len(previous_by_id)} plugins)" if previous else f"Previous registry: {previous_source} (none)")
 
     entries: list[dict[str, Any]] = []
     staged_packages: list[tuple[pathlib.Path, str]] = []
@@ -781,25 +906,7 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 raise ValueError(f"Unsupported source_type '{source_type}' in {desc_path.name}")
 
-            manifest: dict[str, Any] | None = None
-            packages: dict[str, dict[str, Any]] = {}
-            for rid in [r for r in ALL_RIDS if r in built] + [r for r in built if r not in ALL_RIDS]:
-                zip_path, download_url, hosted_in_pages = built[rid]
-                m, sha256_hex, size_bytes = inspect_and_validate_zip(zip_path, plugin_id, rid)
-                if manifest is None:
-                    manifest = m
-                elif m.get("version") != manifest.get("version"):
-                    raise ValueError(
-                        f"[{plugin_id}] version mismatch between platforms: {manifest.get('version')} vs {m.get('version')} ({rid})."
-                    )
-                if hosted_in_pages:
-                    pkg_filename = f"{m['id']}-{m['version']}-{rid}.zip"
-                    staged_packages.append((zip_path, pkg_filename))
-                    download_url = hosted_package_url(base_url, release_assets, pkg_filename)
-                packages[rid] = {"download_url": download_url, "sha256": sha256_hex, "size_bytes": size_bytes}
-                print(f"[{plugin_id}] Validated v{m['version']} {rid} (sha256={sha256_hex[:12]}..., {size_bytes} bytes)")
-
-            assert manifest is not None
+            manifest, packages = validate_packages(plugin_id, built, base_url, release_assets, staged_packages)
             # 声明了某个平台就必须提供该平台的包（--local-override 用于本地测试，只提示）
             missing = missing_declared_platforms(manifest, packages.keys(), rid_filter)
             if missing:
@@ -813,6 +920,33 @@ def main(argv: list[str] | None = None) -> int:
                     raise ValueError(message + " Add the packages or remove these platforms from manifest.platforms.")
 
             min_host_version = (manifest.get("min_host_version") or "").strip() or "1.0.0"
+
+            # 历史版本：上一次 registry.json 里的版本 + 从 history_refs 补建的版本（已有的不再构建）
+            candidates = previous_versions(previous_by_id.get(manifest["id"]))
+            known = {manifest["version"], *(c["version"] for c in candidates)}
+            if source_type == "github_source_dotnet" and not plugin_overrides and plugin_id not in local_sources:
+                for index, ref in enumerate(desc.get("history_refs") or []):
+                    ref = str(ref).strip()
+                    old_version = fetch_manifest_version(desc["github_repo"].strip(), ref, (desc.get("manifest_path") or "").strip())
+                    if not old_version or old_version in known:
+                        continue
+                    print(f"[{plugin_id}] Backfilling history v{old_version} from {ref} ...")
+                    ref_dir = tmp_dir / f"{plugin_id}_history_{index}"
+                    ref_dir.mkdir(parents=True, exist_ok=True)
+                    zips, ref_published_at = build_github_source_dotnet_plugin(
+                        {**desc, "git_ref": ref}, plugin_id, ref_dir, rid_filter=rid_filter
+                    )
+                    old_manifest, old_packages = validate_packages(
+                        plugin_id, {rid: (z, "", True) for rid, z in zips.items()}, base_url, release_assets, staged_packages
+                    )
+                    if old_manifest["version"] != old_version:
+                        raise ValueError(f"[{plugin_id}] {ref}: built version {old_manifest['version']} != manifest {old_version}.")
+                    candidates.append(history_item(
+                        old_version, (old_manifest.get("min_host_version") or "").strip(), ref_published_at, old_packages
+                    ))
+                    known.add(old_version)
+            history = merge_history(manifest["version"], candidates)
+
             entries.append(
                 {
                     "id": manifest["id"],
@@ -827,6 +961,7 @@ def main(argv: list[str] | None = None) -> int:
                     "platforms": list(packages.keys()),
                     "packages": packages,
                     "published_at": published_at,
+                    "history": history,
                 }
             )
 

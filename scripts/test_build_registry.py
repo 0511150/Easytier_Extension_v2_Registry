@@ -173,6 +173,43 @@ class RegistryEntryRulesTests(unittest.TestCase):
         self.assertIn("over", br.site_size_warning(1100 * mb) or "")
 
 
+class HistoryTests(TempDirTestCase):
+    def _pkg(self, name: str) -> dict:
+        return {"win-x64": {"download_url": f"https://x.test/{name}", "sha256": "aa", "size_bytes": 1}}
+
+    def test_previous_versions_include_current_then_history_and_skip_empty(self) -> None:
+        prev = {
+            "id": "p", "version": "2.0.0", "min_host_version": "2.0.0", "published_at": "t2", "packages": self._pkg("2"),
+            "history": [
+                {"version": "1.0.0", "packages": self._pkg("1")},
+                {"version": "0.9.0", "packages": {}},
+                "junk",
+            ],
+        }
+        items = br.previous_versions(prev)
+        self.assertEqual(["2.0.0", "1.0.0"], [i["version"] for i in items])
+        self.assertEqual("2.0.0", items[0]["min_host_version"])
+        self.assertEqual("1.0.0", items[1]["min_host_version"])  # 缺省 1.0.0
+        self.assertEqual([], br.previous_versions(None))
+
+    def test_merge_history_drops_current_and_duplicates_sorts_and_limits(self) -> None:
+        items = [br.history_item(v, "", "", self._pkg(v)) for v in ["2.0.9", "2.0.10", "2.0.9", "2.0.11", "1.0.0"]]
+        merged = br.merge_history("2.0.11", items, limit=2)
+        self.assertEqual(["2.0.10", "2.0.9"], [i["version"] for i in merged])
+        # 先出现的为准（上一次 registry.json 的包优先于本次补建的）
+        first = br.merge_history("3.0.0", [br.history_item("1.0.0", "", "a", {}), br.history_item("1.0.0", "", "b", {})])
+        self.assertEqual("a", first[0]["published_at"])
+
+    def test_load_previous_registry_from_file(self) -> None:
+        self.assertIsNone(br.load_previous_registry(str(self.root / "missing.json")))
+        path = self.root / "registry.json"
+        path.write_text(json.dumps({"plugins": [{"id": "p"}]}), encoding="utf-8")
+        self.assertEqual("p", br.load_previous_registry(str(path))["plugins"][0]["id"])
+        path.write_text(json.dumps({"no": "plugins"}), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            br.load_previous_registry(str(path))
+
+
 class MainEndToEndTests(TempDirTestCase):
     def _run(self, descriptors: dict[str, dict], extra: list[str]) -> dict:
         plugins = self.root / "plugins"
@@ -260,6 +297,36 @@ class MainEndToEndTests(TempDirTestCase):
         self.assertEqual("1.4.0", entry["min_host_version"])
         index_html = (self.root / "site" / "index.html").read_text(encoding="utf-8")
         self.assertIn("Win(arm64)", index_html)
+
+    def test_history_is_carried_from_previous_registry(self) -> None:
+        manifest = _manifest("hist", "历史插件", ["win-x64"])
+        manifest["version"] = "1.2.0"
+        zip_path = self.make_plugin_zip("hist", manifest, "win-x64")
+        previous = self.root / "previous.json"
+        previous.write_text(json.dumps({"plugins": [{
+            "id": "hist", "version": "1.1.0", "min_host_version": "2.0.0", "published_at": "2026-11-01T00:00:00Z",
+            "packages": {"win-x64": {"download_url": "https://x.test/hist-1.1.0.zip", "sha256": "11", "size_bytes": 1}},
+            "history": [
+                {"version": "1.2.0", "packages": {"win-x64": {"download_url": "https://x.test/old-1.2.0.zip", "sha256": "12", "size_bytes": 1}}},
+                {"version": "1.0.0", "packages": {"win-x64": {"download_url": "https://x.test/hist-1.0.0.zip", "sha256": "10", "size_bytes": 1}}},
+            ],
+        }]}), encoding="utf-8")
+        reg = self._run(
+            {"hist": {"id": "hist", "source_type": "direct_url", "download_url": "https://cdn.example/h.zip"}},
+            ["--local-override", f"hist@win-x64={zip_path}", "--previous-registry", str(previous)],
+        )
+        entry = reg["plugins"][0]
+        self.assertEqual("1.2.0", entry["version"])
+        self.assertEqual(["1.1.0", "1.0.0"], [h["version"] for h in entry["history"]])
+        self.assertEqual("https://x.test/hist-1.1.0.zip", entry["history"][0]["packages"]["win-x64"]["download_url"])
+        self.assertEqual("2.0.0", entry["history"][0]["min_host_version"])
+
+        # 没有 --previous-registry：history 为空
+        reg = self._run(
+            {"hist": {"id": "hist", "source_type": "direct_url", "download_url": "https://cdn.example/h.zip"}},
+            ["--local-override", f"hist@win-x64={zip_path}"],
+        )
+        self.assertEqual([], reg["plugins"][0]["history"])
 
 
 if __name__ == "__main__":
