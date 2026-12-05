@@ -1,7 +1,7 @@
 # EasyTier with Extension 官方插件源（开源插件商店模板）
 
 > [!NOTE]
-> 本仓库 [`Easytier_Extension_v2_Registry`](https://github.com/0511150/Easytier_Extension_v2_Registry) 是 **2.x 客户端**（[`Easytier_Extension_v2`](https://github.com/0511150/Easytier_Extension_v2)，Windows / Linux / macOS）的官方插件源：schema v3，`registry.json` 在 GitHub Pages，插件包是本仓库 [`packages`](https://github.com/0511150/Easytier_Extension_v2_Registry/releases/tag/packages) Release 的附件。
+> 本仓库 [`Easytier_Extension_v2_Registry`](https://github.com/0511150/Easytier_Extension_v2_Registry) 是 **2.x 客户端**（[`Easytier-With-Extension`](https://github.com/0511150/Easytier-With-Extension)，Windows / Linux / macOS）的官方插件源：schema v3，`registry.json` 在 GitHub Pages，插件包是本仓库 [`packages`](https://github.com/0511150/Easytier_Extension_v2_Registry/releases/tag/packages) Release 的附件。
 >
 > **1.x 客户端**（[`Easytier_Extension`](https://github.com/0511150/Easytier_Extension)，仅 Windows）继续使用独立的 [`Easytier_Extension_Registry`](https://github.com/0511150/Easytier_Extension_Registry)（schema v2），两者互不影响。主仓库的 `registry/` 目录是本仓库的副本。
 
@@ -46,13 +46,13 @@
 {
   "id": "screen-share",
   "source_type": "github_source_dotnet",
-  "github_repo": "0511150/Easytier_Extension_v2",
+  "github_repo": "0511150/Easytier-With-Extension",
   "git_ref": "main",
   "project_path": "plugins/ScreenShare/ScreenShare.csproj",
   "manifest_path": "plugins/ScreenShare/manifest.json",
   "icon": "🖥️",
   "category": "远程协作",
-  "homepage": "https://github.com/0511150/Easytier_Extension_v2"
+  "homepage": "https://github.com/0511150/Easytier-With-Extension"
 }
 ```
 
