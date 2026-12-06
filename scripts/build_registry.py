@@ -951,9 +951,11 @@ def main(argv: list[str] | None = None) -> int:
                 {
                     "id": manifest["id"],
                     "name": manifest["name"],
+                    "name_en": manifest.get("name_en") or desc.get("name_en") or "",
                     "version": manifest["version"],
                     "author": manifest.get("author") or desc.get("author") or "",
                     "description": manifest.get("description") or desc.get("description") or "",
+                    "description_en": manifest.get("description_en") or desc.get("description_en") or "",
                     "icon": desc.get("icon") or manifest.get("icon") or "🧩",
                     "category": desc.get("category") or manifest.get("category") or "扩展工具",
                     "tags": [str(t).strip() for t in (desc.get("tags") or manifest.get("tags") or []) if str(t).strip()],
