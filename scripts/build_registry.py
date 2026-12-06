@@ -956,6 +956,7 @@ def main(argv: list[str] | None = None) -> int:
                     "description": manifest.get("description") or desc.get("description") or "",
                     "icon": desc.get("icon") or manifest.get("icon") or "🧩",
                     "category": desc.get("category") or manifest.get("category") or "扩展工具",
+                    "tags": [str(t).strip() for t in (desc.get("tags") or manifest.get("tags") or []) if str(t).strip()],
                     "min_host_version": min_host_version,
                     "homepage": desc.get("homepage") or manifest.get("homepage") or "",
                     "platforms": list(packages.keys()),

@@ -260,7 +260,7 @@ class MainEndToEndTests(TempDirTestCase):
             self.assertFalse((self.root / "work").exists())
 
             reg = self._run(
-                {"multi": {"id": "multi", "source_type": "direct_url",
+                {"multi": {"id": "multi", "source_type": "direct_url", "tags": ["专用网络", " "],
                            "packages": {"win-x64": {"download_url": "https://cdn.example/w.zip"},
                                         "linux-x64": {"download_url": "https://cdn.example/l.zip"}}}},
                 [],
@@ -269,6 +269,7 @@ class MainEndToEndTests(TempDirTestCase):
         self.assertEqual("1.4.0", entry["min_host_version"])
         self.assertEqual(["win-x64", "linux-x64"], entry["platforms"])
         self.assertEqual("https://cdn.example/w.zip", entry["packages"]["win-x64"]["download_url"])
+        self.assertEqual(["专用网络"], entry["tags"])
         self.assertNotIn("download_url", entry)
 
     def test_win_arm64_package_is_listed_after_win_x64(self) -> None:
