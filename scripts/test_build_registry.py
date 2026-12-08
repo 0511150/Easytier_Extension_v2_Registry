@@ -7,11 +7,13 @@ Run from the repository root of the registry:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import pathlib
 import shutil
 import stat
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -328,6 +330,106 @@ class MainEndToEndTests(TempDirTestCase):
             ["--local-override", f"hist@win-x64={zip_path}"],
         )
         self.assertEqual([], reg["plugins"][0]["history"])
+
+
+class CommitTimestampTests(TempDirTestCase):
+    def _git(self, repo: pathlib.Path, *args: str, date: str | None = None) -> None:
+        env = dict(os.environ)
+        env["GIT_AUTHOR_NAME"] = "Test"
+        env["GIT_AUTHOR_EMAIL"] = "test@example.com"
+        env["GIT_COMMITTER_NAME"] = "Test"
+        env["GIT_COMMITTER_EMAIL"] = "test@example.com"
+        if date:
+            env["GIT_AUTHOR_DATE"] = date
+            env["GIT_COMMITTER_DATE"] = date
+        subprocess.run(["git", "-C", str(repo), *args], check=True, env=env, capture_output=True, text=True)
+
+    def _commit_file(self, repo: pathlib.Path, rel: str, content: str, date: str) -> None:
+        target = repo / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8")
+        self._git(repo, "add", rel, date=date)
+        self._git(repo, "commit", "-m", f"update {rel}", date=date)
+
+    def test_unrelated_docs_props_or_other_plugin_do_not_change_zip_hash(self) -> None:
+        repo = self.root / "repo"
+        repo.mkdir()
+        subprocess.run(["git", "init", "-b", "main", str(repo)], check=True, capture_output=True, text=True)
+
+        self._commit_file(repo, "plugins/Alpha/Alpha.csproj", "<Project />", "2026-10-01T10:00:00Z")
+        self._commit_file(repo, "plugins/Alpha/manifest.json", '{"id":"alpha"}', "2026-10-01T10:00:00Z")
+
+        ts_before = br.resolve_plugin_commit_time(repo, "plugins/Alpha/Alpha.csproj", "plugins/Alpha/manifest.json")
+        self.assertEqual("2026-10-01T10:00:00Z", ts_before)
+
+        out_tree = self.root / "alpha_pub"
+        out_tree.mkdir()
+        (out_tree / "manifest.json").write_text('{"id":"alpha"}', encoding="utf-8")
+        zip_before = self.root / "alpha-before.zip"
+        br.write_zip_with_unix_permissions(out_tree, zip_before, date_time=br.fixed_zip_time(ts_before))
+        sha_before = hashlib.sha256(zip_before.read_bytes()).hexdigest()
+
+        # 修改其他插件、文档与 Directory.Build.props：Alpha 的构建时间戳与 zip SHA256 不变
+        self._commit_file(repo, "plugins/Beta/Beta.csproj", "<Project />", "2026-10-02T12:00:00Z")
+        self._commit_file(repo, "docs/README.md", "docs", "2026-10-03T08:00:00Z")
+        self._commit_file(repo, "Directory.Build.props", "<Project><PropertyGroup><Version>3.0.9</Version></PropertyGroup></Project>", "2026-10-03T09:00:00Z")
+
+        ts_after = br.resolve_plugin_commit_time(repo, "plugins/Alpha/Alpha.csproj", "plugins/Alpha/manifest.json")
+        self.assertEqual("2026-10-01T10:00:00Z", ts_after)
+
+        zip_after = self.root / "alpha-after.zip"
+        br.write_zip_with_unix_permissions(out_tree, zip_after, date_time=br.fixed_zip_time(ts_after))
+        sha_after = hashlib.sha256(zip_after.read_bytes()).hexdigest()
+        self.assertEqual(sha_before, sha_after)
+
+        # 修改共享依赖 src/EasyTierExt.PluginKit：Alpha 的提交时间随之更新
+        self._commit_file(repo, "src/EasyTierExt.PluginKit/Kit.cs", "// updated", "2026-10-04T15:30:00Z")
+        ts_dep = br.resolve_plugin_commit_time(repo, "plugins/Alpha/Alpha.csproj", "plugins/Alpha/manifest.json")
+        self.assertEqual("2026-10-04T15:30:00Z", ts_dep)
+
+    def test_clone_prefers_blobless_and_falls_back_to_shallow(self) -> None:
+        calls: list[list[str]] = []
+
+        def fake_run(cmd: list[str], check: bool = False, **kwargs: object) -> None:
+            calls.append(cmd)
+            if cmd[:3] == ["git", "clone", "--filter=blob:none"]:
+                # 模拟部分环境不支持 --filter=blob:none，并验证回退前清理残留目录
+                repo_dest = pathlib.Path(cmd[-1])
+                repo_dest.mkdir(parents=True, exist_ok=True)
+                (repo_dest / "partial").write_text("x", encoding="utf-8")
+                raise subprocess.CalledProcessError(1, cmd)
+            if cmd[:3] == ["git", "clone", "--depth"]:
+                repo_dest = pathlib.Path(cmd[-1])
+                self.assertFalse(repo_dest.exists())
+                (repo_dest / "plugins" / "P").mkdir(parents=True)
+                (repo_dest / "plugins" / "P" / "P.csproj").write_text("<Project />", encoding="utf-8")
+                (repo_dest / "plugins" / "P" / "manifest.json").write_text(
+                    json.dumps(_manifest("p", "P", ["win-x64"])), encoding="utf-8"
+                )
+            if cmd[:2] == ["dotnet", "publish"]:
+                out_dir = pathlib.Path(cmd[cmd.index("-o") + 1])
+                (out_dir / "Tool.exe").write_bytes(b"MZ")
+
+        with (
+            mock.patch.object(br.subprocess, "run", side_effect=fake_run),
+            mock.patch.object(br.subprocess, "check_output", return_value="2026-10-05T00:00:00Z\n"),
+        ):
+            zips, published_at = br.build_github_source_dotnet_plugin(
+                {
+                    "github_repo": "owner/repo",
+                    "git_ref": "main",
+                    "project_path": "plugins/P/P.csproj",
+                    "manifest_path": "plugins/P/manifest.json",
+                },
+                "p",
+                self.root,
+                rid_filter=["win-x64"],
+            )
+
+        self.assertEqual("2026-10-05T00:00:00Z", published_at)
+        self.assertIn("win-x64", zips)
+        self.assertEqual(["git", "clone", "--filter=blob:none"], calls[0][:3])
+        self.assertEqual(["git", "clone", "--depth", "1"], calls[1][:4])
 
 
 if __name__ == "__main__":

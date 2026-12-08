@@ -33,6 +33,7 @@ class FakeGitHub:
         self.assets = list(assets or [])
         self.deleted: list[str] = []
         self.uploaded: list[str] = []
+        self.operations: list[tuple[str, str]] = []
         self.created = False
         self._next_id = 100
 
@@ -51,6 +52,7 @@ class FakeGitHub:
         asset = next(a for a in self.assets if a["id"] == asset_id)
         self.assets.remove(asset)
         self.deleted.append(asset["name"])
+        self.operations.append(("delete", asset["name"]))
 
     def upload_asset(self, repo: str, release_id: int, path: pathlib.Path, name: str) -> dict[str, Any]:
         data = path.read_bytes()
@@ -58,6 +60,7 @@ class FakeGitHub:
         asset = {"id": self._next_id, "name": name, "state": "uploaded", "size": len(data), "digest": "sha256:" + sha(data)}
         self.assets.append(asset)
         self.uploaded.append(name)
+        self.operations.append(("upload", name))
         return asset
 
 
@@ -153,36 +156,27 @@ class CommandTests(unittest.TestCase):
         self.assertFalse((self.site / "packages").exists())
         self.assertTrue((self.site / "registry.json").exists())
 
-    def test_upload_keeps_published_package_and_records_its_sha(self) -> None:
-        # 同一版本重新构建字节不同：不替换已发布的附件，registry.json 改记附件的 sha256 与大小
-        self.write_site({"same.zip": b"same", "changed.zip": b"rebuilt", "new.zip": b"n"})
+    def test_upload_skips_unchanged_and_replaces_changed(self) -> None:
+        self.write_site({"same.zip": b"same", "changed.zip": b"new"})
         gh = FakeGitHub([
             {"id": 1, "name": "same.zip", "state": "uploaded", "size": 4, "digest": "sha256:" + sha(b"same")},
             {"id": 2, "name": "changed.zip", "state": "uploaded", "size": 3, "digest": "sha256:" + sha(b"old")},
-            {"id": 3, "name": "broken.zip", "state": "starter"},
         ])
         self.assertEqual(0, self.run_cmd(gh, "upload", "--site", str(self.site)))
-        self.assertEqual([], gh.deleted)
-        self.assertEqual(["new.zip"], gh.uploaded)
-        registry = json.loads((self.site / "registry.json").read_text(encoding="utf-8"))
-        pkgs = {p["download_url"].rsplit("/", 1)[1]: p for p in registry["plugins"][0]["packages"].values()}
-        self.assertEqual(sha(b"old"), pkgs["changed.zip"]["sha256"])
-        self.assertEqual(3, pkgs["changed.zip"]["size_bytes"])
-        self.assertEqual(sha(b"same"), pkgs["same.zip"]["sha256"])
-        self.assertIn(sha(b"old"), (self.site / "index.html").read_text(encoding="utf-8"))
+        self.assertEqual(["changed.zip"], gh.deleted)
+        self.assertEqual(["changed.zip"], gh.uploaded)
 
-    def test_upload_repairs_history_sha_left_by_failed_deploy(self) -> None:
-        # 以前替换了附件但部署失败：上一次 registry.json 的历史版本 sha256 与附件不同，改记附件的值而不是报错
-        self.write_site({"a-2.zip": b"new"})
-        registry = json.loads((self.site / "registry.json").read_text(encoding="utf-8"))
-        registry["plugins"][0]["history"] = [{"version": "1", "packages": {
-            "win-x64": {"download_url": br.release_asset_url(REPO, TAG, "a-1.zip"), "sha256": sha(b"stale"), "size_bytes": 5}}}]
-        (self.site / "registry.json").write_text(json.dumps(registry), encoding="utf-8")
-        gh = FakeGitHub([{"id": 1, "name": "a-1.zip", "state": "uploaded", "size": 6, "digest": "sha256:" + sha(b"actual")}])
+    def test_upload_replaces_changed_assets_one_by_one_interleaved(self) -> None:
+        self.write_site({"a.zip": b"new-a", "b.zip": b"new-b"})
+        gh = FakeGitHub([
+            {"id": 1, "name": "a.zip", "state": "uploaded", "size": 5, "digest": "sha256:" + sha(b"old-a")},
+            {"id": 2, "name": "b.zip", "state": "uploaded", "size": 5, "digest": "sha256:" + sha(b"old-b")},
+        ])
         self.assertEqual(0, self.run_cmd(gh, "upload", "--site", str(self.site)))
-        saved = json.loads((self.site / "registry.json").read_text(encoding="utf-8"))
-        self.assertEqual(sha(b"actual"), saved["plugins"][0]["history"][0]["packages"]["win-x64"]["sha256"])
-        self.assertEqual(6, saved["plugins"][0]["history"][0]["packages"]["win-x64"]["size_bytes"])
+        self.assertEqual(
+            [("delete", "a.zip"), ("upload", "a.zip"), ("delete", "b.zip"), ("upload", "b.zip")],
+            gh.operations,
+        )
 
     def test_upload_keeps_history_packages_already_in_release(self) -> None:
         self.write_site({"a-2.zip": b"new"})

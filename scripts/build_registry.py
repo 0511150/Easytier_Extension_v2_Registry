@@ -421,6 +421,47 @@ def resolve_entry_for_rid(entry: str, rid: str) -> str:
     return name[:-4] if has_exe else name
 
 
+def resolve_plugin_commit_time(
+    repo_dir: pathlib.Path,
+    project_rel: str,
+    manifest_rel: str = "",
+) -> str:
+    """Return the UTC ISO-8601 timestamp of the latest commit touching this plugin or its shared dependencies."""
+    proj_parent = pathlib.PurePosixPath(project_rel.replace("\\", "/")).parent
+    proj_dir = "." if str(proj_parent) in ("", ".") else proj_parent.as_posix()
+
+    candidates: list[str] = [proj_dir]
+    if manifest_rel:
+        candidates.append(pathlib.PurePosixPath(manifest_rel.replace("\\", "/")).as_posix())
+    # 共享依赖改动会影响插件构建产物；刻意不含 Directory.Build.props，避免主程序发版改版本号时重刷所有插件 zip 时间戳
+    candidates.extend(["src/EasyTierExt.PluginKit", "src/EasyTierExt.Contracts"])
+
+    relevant_paths: list[str] = []
+    seen: set[str] = set()
+    for rel in candidates:
+        if rel in seen:
+            continue
+        seen.add(rel)
+        if (repo_dir / rel).exists():
+            relevant_paths.append(rel)
+
+    iso_ts = ""
+    if relevant_paths:
+        iso_ts = subprocess.check_output(
+            ["git", "-C", str(repo_dir), "log", "-1", "--format=%cI", "--", *relevant_paths],
+            text=True,
+        ).strip()
+    if not iso_ts:
+        iso_ts = subprocess.check_output(
+            ["git", "-C", str(repo_dir), "log", "-1", "--format=%cI"],
+            text=True,
+        ).strip()
+    if not iso_ts:
+        return ""
+    dt = datetime.datetime.fromisoformat(iso_ts.replace("Z", "+00:00"))
+    return dt.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def build_github_source_dotnet_plugin(
     desc: dict[str, Any],
     plugin_id: str,
@@ -442,17 +483,18 @@ def build_github_source_dotnet_plugin(
         repo_dir = tmp_dir / f"{plugin_id}_src"
         clone_url = f"https://github.com/{github_repo}.git"
         print(f"[{plugin_id}] Cloning {clone_url} ({git_ref}) ...")
-        subprocess.run(
-            ["git", "clone", "--depth", "1", "--branch", git_ref, clone_url, str(repo_dir)],
-            check=True,
-        )
-        iso_ts = subprocess.check_output(
-            ["git", "-C", str(repo_dir), "log", "-1", "--format=%cI"],
-            text=True,
-        ).strip()
-        if iso_ts:
-            dt = datetime.datetime.fromisoformat(iso_ts.replace("Z", "+00:00"))
-            published_at = dt.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        try:
+            subprocess.run(
+                ["git", "clone", "--filter=blob:none", "--no-tags", "--branch", git_ref, clone_url, str(repo_dir)],
+                check=True,
+            )
+        except subprocess.CalledProcessError:
+            remove_tree(repo_dir)
+            subprocess.run(
+                ["git", "clone", "--depth", "1", "--branch", git_ref, clone_url, str(repo_dir)],
+                check=True,
+            )
+        published_at = resolve_plugin_commit_time(repo_dir, project_rel, manifest_rel)
 
     csproj_path = repo_dir / project_rel
     if not csproj_path.exists():
