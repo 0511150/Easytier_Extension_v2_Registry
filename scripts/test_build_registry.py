@@ -49,6 +49,20 @@ class PreservePublishedTests(unittest.TestCase):
             br.keep_published_packages("demo", "1.0.0", {"win-arm64": new["win-x64"]}, previous)
 
 
+class WithdrawalTests(unittest.TestCase):
+    def test_falls_back_only_while_source_still_has_withdrawn_version(self) -> None:
+        source = {
+            "github_repo": "owner/repo",
+            "git_ref": "main",
+            "manifest_path": "plugin/manifest.json",
+            "withdrawn_fallback_ref": "old-tag",
+        }
+        with mock.patch.object(br, "fetch_manifest_version", side_effect=["2.0.31", "2.0.30"]) as fetch:
+            self.assertEqual("old-tag", br.source_with_withdrawal_fallback(source, {"2.0.31"})["git_ref"])
+            self.assertEqual("main", br.source_with_withdrawal_fallback(source, {"2.0.31"})["git_ref"])
+            self.assertEqual(2, fetch.call_count)
+
+
 class TempDirTestCase(unittest.TestCase):
     def setUp(self) -> None:
         self.root = pathlib.Path(tempfile.mkdtemp(prefix="et_reg_test_"))
