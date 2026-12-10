@@ -37,6 +37,18 @@ def _manifest(plugin_id: str, name: str, platforms: list[str], min_host: str = "
     }
 
 
+class PreservePublishedTests(unittest.TestCase):
+    def test_retains_same_version_even_when_new_build_has_different_digest(self) -> None:
+        url = "https://example.invalid/plugin.zip"
+        old = {"win-x64": {"download_url": url, "sha256": "old", "size_bytes": 17}}
+        new = {"win-x64": {"download_url": url, "sha256": "new", "size_bytes": 19}}
+        previous = {"version": "1.0.0", "packages": old}
+        self.assertEqual(old, br.keep_published_packages("demo", "1.0.0", new, previous))
+        self.assertIsNone(br.keep_published_packages("demo", "1.0.1", new, previous))
+        with self.assertRaisesRegex(ValueError, "change the version"):
+            br.keep_published_packages("demo", "1.0.0", {"win-arm64": new["win-x64"]}, previous)
+
+
 class TempDirTestCase(unittest.TestCase):
     def setUp(self) -> None:
         self.root = pathlib.Path(tempfile.mkdtemp(prefix="et_reg_test_"))
