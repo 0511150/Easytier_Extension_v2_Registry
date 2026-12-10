@@ -921,8 +921,9 @@ def main(argv: list[str] | None = None) -> int:
     if previous_source == "auto":
         previous_source = f"{base_url}/registry.json" if base_url else ""
     previous = load_previous_registry(previous_source) if previous_source else None
-    if args.preserve_published and (not release_assets or previous is None):
-        raise ValueError("--preserve-published requires release_assets and the previous public registry.")
+    preserve_published = args.preserve_published and release_assets is not None
+    if preserve_published and previous is None:
+        raise ValueError("--preserve-published requires the previous public registry.")
     previous_by_id: dict[str, dict[str, Any]] = {
         str(p.get("id")): p for p in (previous or {}).get("plugins", []) if isinstance(p, dict) and p.get("id")
     }
@@ -983,7 +984,7 @@ def main(argv: list[str] | None = None) -> int:
                 else:
                     raise ValueError(message + " Add the packages or remove these platforms from manifest.platforms.")
 
-            if args.preserve_published and source_type == "github_source_dotnet" and not plugin_overrides:
+            if preserve_published and source_type == "github_source_dotnet" and not plugin_overrides:
                 prior = previous_by_id.get(plugin_id)
                 kept = keep_published_packages(plugin_id, manifest["version"], packages, prior)
                 if kept is not None:
