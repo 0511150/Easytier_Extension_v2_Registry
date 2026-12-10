@@ -481,6 +481,7 @@ def build_github_source_dotnet_plugin(
     tmp_dir: pathlib.Path,
     rid_filter: list[str] | None = None,
     local_source: pathlib.Path | None = None,
+    native_deps_dir: pathlib.Path | None = None,
 ) -> tuple[dict[str, pathlib.Path], str]:
     """Clone (or use a local checkout) and publish the plugin once per platform listed in manifest.platforms."""
     github_repo = desc["github_repo"].strip()
@@ -561,6 +562,15 @@ def build_github_source_dotnet_plugin(
             entry = (manifest_for_platforms.get("entry") or "").strip()
             if entry:
                 entry_names.add(resolve_entry_for_rid(entry, rid))
+        if native_deps_dir is not None:
+            bundled = native_deps_dir / plugin_id / rid
+            if bundled.is_dir():
+                shutil.copytree(bundled, pub_dir, symlinks=False, dirs_exist_ok=True)
+                bundled_bin = bundled / "native" / "bin"
+                if bundled_bin.is_dir():
+                    for bin_file in bundled_bin.iterdir():
+                        if bin_file.is_file():
+                            entry_names.add(bin_file.name)
         write_zip_with_unix_permissions(pub_dir, zip_path, extra_executable_names=entry_names, date_time=zip_time)
         zips[rid] = zip_path
 
@@ -913,7 +923,13 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Validate new builds but retain existing release assets for unchanged public versions.",
     )
+    parser.add_argument(
+        "--native-deps",
+        default="",
+        help="Optional directory of pre-staged native dependencies (<dir>/<plugin_id>/<rid>/...) to bundle into plugin packages.",
+    )
     args = parser.parse_args(argv)
+    native_deps_dir = pathlib.Path(args.native_deps) if args.native_deps.strip() else None
 
     overrides = parse_local_overrides(args.local_override)
     local_sources: dict[str, pathlib.Path] = {}
@@ -973,7 +989,8 @@ def main(argv: list[str] | None = None) -> int:
                 local_source = local_sources.get(plugin_id)
                 source = desc if local_source else source_with_withdrawal_fallback(desc, withdrawn)
                 zips, published_at = build_github_source_dotnet_plugin(
-                    source, plugin_id, tmp_dir, rid_filter=rid_filter, local_source=local_source
+                    source, plugin_id, tmp_dir, rid_filter=rid_filter, local_source=local_source,
+                    native_deps_dir=native_deps_dir,
                 )
                 for rid, zip_path in zips.items():
                     built[rid] = (zip_path, "", True)
