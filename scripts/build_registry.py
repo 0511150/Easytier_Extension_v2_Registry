@@ -842,6 +842,20 @@ def validate_packages(
     return manifest, packages
 
 
+def keep_published_packages(
+    plugin_id: str, version: str, packages: dict[str, Any], previous: dict[str, Any] | None
+) -> dict[str, Any] | None:
+    """Keep the publicly indexed bytes when an official release version has not changed."""
+    if previous is None or previous.get("version") != version:
+        return None
+    old = previous.get("packages") or {}
+    if old.keys() != packages.keys() or any(
+        old[rid].get("download_url") != pkg["download_url"] for rid, pkg in packages.items()
+    ):
+        raise ValueError(f"[{plugin_id}] v{version}: change the version before changing its published packages.")
+    return old
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build EasyTier Extension plugin registry (schema v3).")
     parser.add_argument("--config", default="registry.config.json", help="Path to registry.config.json")
@@ -881,6 +895,11 @@ def main(argv: list[str] | None = None) -> int:
             "Its versions are carried into each plugin's history. Omit for no history."
         ),
     )
+    parser.add_argument(
+        "--preserve-published",
+        action="store_true",
+        help="Validate new builds but retain existing release assets for unchanged public versions.",
+    )
     args = parser.parse_args(argv)
 
     overrides = parse_local_overrides(args.local_override)
@@ -902,6 +921,8 @@ def main(argv: list[str] | None = None) -> int:
     if previous_source == "auto":
         previous_source = f"{base_url}/registry.json" if base_url else ""
     previous = load_previous_registry(previous_source) if previous_source else None
+    if args.preserve_published and (not release_assets or previous is None):
+        raise ValueError("--preserve-published requires release_assets and the previous public registry.")
     previous_by_id: dict[str, dict[str, Any]] = {
         str(p.get("id")): p for p in (previous or {}).get("plugins", []) if isinstance(p, dict) and p.get("id")
     }
@@ -948,6 +969,7 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 raise ValueError(f"Unsupported source_type '{source_type}' in {desc_path.name}")
 
+            staged_start = len(staged_packages)
             manifest, packages = validate_packages(plugin_id, built, base_url, release_assets, staged_packages)
             # 声明了某个平台就必须提供该平台的包（--local-override 用于本地测试，只提示）
             missing = missing_declared_platforms(manifest, packages.keys(), rid_filter)
@@ -960,6 +982,15 @@ def main(argv: list[str] | None = None) -> int:
                     print("WARNING: " + message)
                 else:
                     raise ValueError(message + " Add the packages or remove these platforms from manifest.platforms.")
+
+            if args.preserve_published and source_type == "github_source_dotnet" and not plugin_overrides:
+                prior = previous_by_id.get(plugin_id)
+                kept = keep_published_packages(plugin_id, manifest["version"], packages, prior)
+                if kept is not None:
+                    del staged_packages[staged_start:]
+                    packages = kept
+                    published_at = prior.get("published_at") or ""
+                    print(f"[{plugin_id}] Keeping already published v{manifest['version']} packages.")
 
             min_host_version = (manifest.get("min_host_version") or "").strip() or "1.0.0"
 

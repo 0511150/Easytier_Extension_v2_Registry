@@ -7,6 +7,11 @@ on:
   push:
     branches: [ main ]
   workflow_dispatch:
+    inputs:
+      replace_existing_packages:
+        description: 'Rebuild already published plugin versions for repair'
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # 插件包上传到 Release
@@ -43,7 +48,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DOTNET_NOLOGO: '1'
-        run: python scripts/build_registry.py --output site --previous-registry auto
+        shell: pwsh
+        run: |
+          $preserve = @()
+          if ('${{ inputs.replace_existing_packages }}' -ne 'true') { $preserve += '--preserve-published' }
+          python scripts/build_registry.py --output site --previous-registry auto @preserve
 
       # windows-latest 上 run 的默认 shell 是 pwsh，不支持 bash heredoc：用 shell: python 直接执行脚本内容
       - name: Check Registry Schema v3
@@ -67,7 +76,6 @@ jobs:
               print('release assets:', prefix)
 
       - name: Upload Packages to Release
-        if: hashFiles('site/packages/*.zip') != ''
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: python
