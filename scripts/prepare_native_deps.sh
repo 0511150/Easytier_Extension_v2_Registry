@@ -82,7 +82,7 @@ extract_debs() {
     cd "$dl"
     apt-get -qq \
       -o "APT::Architecture=$arch" \
-      -o "APT::Architectures::$arch" \
+      -o "APT::Architectures::=$arch" \
       -o "Dir::Etc::sourcelist=$root/etc/apt/sources.list" \
       -o "Dir::Etc::sourceparts=-" \
       -o "Dir::State::lists=$root/lists" \
