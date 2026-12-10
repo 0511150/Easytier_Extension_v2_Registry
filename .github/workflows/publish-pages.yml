@@ -23,11 +23,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  prepare-native-deps:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare Bundled Native Dependencies
+        shell: bash
+        run: bash scripts/prepare_native_deps.sh native-deps
+
+      - name: Upload Native Dependencies Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-deps
+          path: native-deps/
+          retention-days: 1
+
   build:
+    needs: prepare-native-deps
     runs-on: windows-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Download Native Dependencies Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: native-deps
+          path: native-deps
 
       - name: Setup .NET 10 SDK
         uses: actions/setup-dotnet@v4
@@ -52,7 +76,7 @@ jobs:
         run: |
           $preserve = @()
           if ('${{ inputs.replace_existing_packages }}' -ne 'true') { $preserve += '--preserve-published' }
-          python scripts/build_registry.py --output site --previous-registry auto @preserve
+          python scripts/build_registry.py --output site --previous-registry auto --native-deps native-deps @preserve
 
       # windows-latest 上 run 的默认 shell 是 pwsh，不支持 bash heredoc：用 shell: python 直接执行脚本内容
       - name: Check Registry Schema v3
