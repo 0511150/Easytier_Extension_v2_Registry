@@ -325,6 +325,19 @@ def fetch_manifest_version(github_repo: str, ref: str, manifest_path: str) -> st
     return str(data.get("version") or "").strip() or None
 
 
+def source_with_withdrawal_fallback(desc: dict[str, Any], withdrawn: set[str]) -> dict[str, Any]:
+    if not withdrawn:
+        return desc
+    version = fetch_manifest_version(
+        desc["github_repo"].strip(), (desc.get("git_ref") or "main").strip(),
+        (desc.get("manifest_path") or "").strip(),
+    )
+    fallback = (desc.get("withdrawn_fallback_ref") or "").strip()
+    if version in withdrawn and fallback:
+        return {**desc, "git_ref": fallback}
+    return desc
+
+
 def version_tuple(version: str) -> tuple[int, ...]:
     """'v2.0.1-beta' -> (2, 0, 1); non-numeric parts count as 0."""
     core = (version or "").strip().lstrip("vV").split("-", 1)[0].split("+", 1)[0]
@@ -940,6 +953,7 @@ def main(argv: list[str] | None = None) -> int:
             plugin_id = (desc.get("id") or desc_path.stem).strip()
             source_type = (desc.get("source_type") or "direct_url").strip()
             published_at = ""
+            withdrawn = set(desc.get("withdrawn_versions") or [])
 
             # rid -> (zip_path, download_url, hosted_in_pages)
             built: dict[str, tuple[pathlib.Path, str, bool]] = {}
@@ -956,8 +970,10 @@ def main(argv: list[str] | None = None) -> int:
                     )
                     built[rid] = (zip_path, url, False)
             elif source_type == "github_source_dotnet":
+                local_source = local_sources.get(plugin_id)
+                source = desc if local_source else source_with_withdrawal_fallback(desc, withdrawn)
                 zips, published_at = build_github_source_dotnet_plugin(
-                    desc, plugin_id, tmp_dir, rid_filter=rid_filter, local_source=local_sources.get(plugin_id)
+                    source, plugin_id, tmp_dir, rid_filter=rid_filter, local_source=local_source
                 )
                 for rid, zip_path in zips.items():
                     built[rid] = (zip_path, "", True)
@@ -984,8 +1000,15 @@ def main(argv: list[str] | None = None) -> int:
                 else:
                     raise ValueError(message + " Add the packages or remove these platforms from manifest.platforms.")
 
+            if manifest["version"] in withdrawn:
+                raise ValueError(f"[{plugin_id}] v{manifest['version']} was withdrawn and cannot be published.")
+
+            candidates = [
+                item for item in previous_versions(previous_by_id.get(plugin_id))
+                if item["version"] not in withdrawn
+            ]
             if preserve_published and source_type == "github_source_dotnet" and not plugin_overrides:
-                prior = previous_by_id.get(plugin_id)
+                prior = next((item for item in candidates if item["version"] == manifest["version"]), None)
                 kept = keep_published_packages(plugin_id, manifest["version"], packages, prior)
                 if kept is not None:
                     del staged_packages[staged_start:]
@@ -996,13 +1019,15 @@ def main(argv: list[str] | None = None) -> int:
             min_host_version = (manifest.get("min_host_version") or "").strip() or "1.0.0"
 
             # 历史版本：上一次 registry.json 里的版本 + 从 history_refs 补建的版本（已有的不再构建）
-            candidates = previous_versions(previous_by_id.get(manifest["id"]))
             known = {manifest["version"], *(c["version"] for c in candidates)}
-            if source_type == "github_source_dotnet" and not plugin_overrides and plugin_id not in local_sources:
+            restoring = bool(withdrawn) and manifest["version"] == desc.get("withdrawn_restore_version")
+            # A withdrawal must not fill the vacated history slot with a version
+            # that had already aged out of the published index.
+            if source_type == "github_source_dotnet" and not plugin_overrides and plugin_id not in local_sources and not restoring:
                 for index, ref in enumerate(desc.get("history_refs") or []):
                     ref = str(ref).strip()
                     old_version = fetch_manifest_version(desc["github_repo"].strip(), ref, (desc.get("manifest_path") or "").strip())
-                    if not old_version or old_version in known:
+                    if not old_version or old_version in known or old_version in withdrawn:
                         continue
                     print(f"[{plugin_id}] Backfilling history v{old_version} from {ref} ...")
                     ref_dir = tmp_dir / f"{plugin_id}_history_{index}"
