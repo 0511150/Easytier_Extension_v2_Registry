@@ -1020,7 +1020,10 @@ def main(argv: list[str] | None = None) -> int:
 
             # 历史版本：上一次 registry.json 里的版本 + 从 history_refs 补建的版本（已有的不再构建）
             known = {manifest["version"], *(c["version"] for c in candidates)}
-            if source_type == "github_source_dotnet" and not plugin_overrides and plugin_id not in local_sources:
+            restoring = bool(withdrawn) and manifest["version"] == desc.get("withdrawn_restore_version")
+            # A withdrawal must not fill the vacated history slot with a version
+            # that had already aged out of the published index.
+            if source_type == "github_source_dotnet" and not plugin_overrides and plugin_id not in local_sources and not restoring:
                 for index, ref in enumerate(desc.get("history_refs") or []):
                     ref = str(ref).strip()
                     old_version = fetch_manifest_version(desc["github_repo"].strip(), ref, (desc.get("manifest_path") or "").strip())
