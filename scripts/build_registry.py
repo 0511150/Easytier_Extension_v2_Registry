@@ -572,8 +572,11 @@ def build_github_source_dotnet_plugin(
                         if bin_file.is_file():
                             entry_names.add(bin_file.name)
         write_zip_with_unix_permissions(pub_dir, zip_path, extra_executable_names=entry_names, date_time=zip_time)
+        remove_tree(pub_dir)
         zips[rid] = zip_path
 
+    if local_source is None:
+        remove_tree(repo_dir)
     return zips, published_at
 
 
@@ -1061,6 +1064,7 @@ def main(argv: list[str] | None = None) -> int:
                         old_version, (old_manifest.get("min_host_version") or "").strip(), ref_published_at, old_packages
                     ))
                     known.add(old_version)
+                    remove_tree(ref_dir)
             history = merge_history(manifest["version"], candidates)
 
             entries.append(
