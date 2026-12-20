@@ -534,29 +534,110 @@ def build_github_source_dotnet_plugin(
     # 所有条目使用提交时间：同一提交重新构建（定时任务每 6 小时一次）得到相同的 zip 与 sha256，
     # 避免已缓存插件源的客户端安装时 SHA256 校验失败
     zip_time = fixed_zip_time(published_at)
+    is_host_dotnet = (
+        str(manifest_for_platforms.get("runtime") or "").strip().lower() == "host-dotnet"
+        or str(manifest_for_platforms.get("entry") or "").strip().lower().endswith(".dll")
+    )
+    csproj_text = csproj_path.read_text(encoding="utf-8-sig")
+    uses_windows_trim = "<PublishTrimmed>true</PublishTrimmed>" in csproj_text
+
+    def strip_runtimepack_files(pub_dir: pathlib.Path) -> None:
+        deps_files = list(pub_dir.glob("*.deps.json"))
+        if not deps_files:
+            return
+        doc = json.loads(deps_files[0].read_text(encoding="utf-8-sig"))
+        runtime_packs = {
+            name
+            for name, meta in (doc.get("libraries") or {}).items()
+            if isinstance(meta, dict) and meta.get("type") == "runtimepack"
+        }
+        runtime_files: set[str] = {"createdump.exe", "createdump"}
+        apphost_stem = deps_files[0].name[:-len(".deps.json")] if deps_files[0].name.endswith(".deps.json") else ""
+        if apphost_stem:
+            runtime_files.add((apphost_stem + ".exe").lower())
+        for target_libs in (doc.get("targets") or {}).values():
+            if not isinstance(target_libs, dict):
+                continue
+            for lib_name, lib_meta in target_libs.items():
+                if lib_name not in runtime_packs or not isinstance(lib_meta, dict):
+                    continue
+                for group in ("runtime", "native", "resources"):
+                    for file_key in (lib_meta.get(group) or {}):
+                        leaf = str(file_key).replace("\\", "/").rsplit("/", 1)[-1]
+                        if leaf:
+                            runtime_files.add(leaf.lower())
+        for p in pub_dir.iterdir():
+            if p.is_file() and (p.name.lower() in runtime_files or p.suffix.lower() == ".pdb"):
+                p.unlink()
+
     for rid in rids:
         pub_dir = tmp_dir / f"{plugin_id}_pub_{rid}"
         zip_path = tmp_dir / f"{plugin_id}-{rid}.zip"
         pub_dir.mkdir(parents=True, exist_ok=True)
-        print(f"[{plugin_id}] Publishing {project_rel} for {rid} (self-contained ReadyToRun) ...")
         # The plugin csproj picks its target framework from -r; do not pass -f.
-        subprocess.run(
-            [
-                "dotnet",
-                "publish",
-                str(csproj_path),
-                "-c",
-                "Release",
-                "-r",
-                rid,
-                "--self-contained",
-                "true",
-                "-p:PublishReadyToRun=true",
-                "-o",
-                str(pub_dir),
-            ],
-            check=True,
-        )
+        if is_host_dotnet:
+            needs_trim_then_strip = uses_windows_trim and rid.startswith("win-")
+            if needs_trim_then_strip:
+                print(f"[{plugin_id}] Publishing {project_rel} for {rid} (host-dotnet, trim WinRT then strip runtimepack) ...")
+                cmd = [
+                    "dotnet",
+                    "publish",
+                    str(csproj_path),
+                    "-c",
+                    "Release",
+                    "-r",
+                    rid,
+                    "--self-contained",
+                    "true",
+                    "-p:PublishReadyToRun=false",
+                    "-p:UseAppHost=true",
+                    "-p:DebugType=none",
+                    "-p:DebugSymbols=false",
+                    "-p:SatelliteResourceLanguages=en%3Bzh-Hans",
+                    "-o",
+                    str(pub_dir),
+                ]
+            else:
+                print(f"[{plugin_id}] Publishing {project_rel} for {rid} (host-dotnet framework-dependent) ...")
+                cmd = [
+                    "dotnet",
+                    "publish",
+                    str(csproj_path),
+                    "-c",
+                    "Release",
+                    "-r",
+                    rid,
+                    "--self-contained",
+                    "false",
+                    "-p:UseAppHost=false",
+                    "-p:DebugType=none",
+                    "-p:DebugSymbols=false",
+                    "-p:SatelliteResourceLanguages=en%3Bzh-Hans",
+                    "-o",
+                    str(pub_dir),
+                ]
+            subprocess.run(cmd, check=True)
+            if needs_trim_then_strip:
+                strip_runtimepack_files(pub_dir)
+        else:
+            print(f"[{plugin_id}] Publishing {project_rel} for {rid} (self-contained ReadyToRun) ...")
+            subprocess.run(
+                [
+                    "dotnet",
+                    "publish",
+                    str(csproj_path),
+                    "-c",
+                    "Release",
+                    "-r",
+                    rid,
+                    "--self-contained",
+                    "true",
+                    "-p:PublishReadyToRun=true",
+                    "-o",
+                    str(pub_dir),
+                ],
+                check=True,
+            )
         if src_manifest is not None:
             shutil.copy2(src_manifest, pub_dir / "manifest.json")
             entry = (manifest_for_platforms.get("entry") or "").strip()
