@@ -1064,7 +1064,6 @@ def main(argv: list[str] | None = None) -> int:
                         old_version, (old_manifest.get("min_host_version") or "").strip(), ref_published_at, old_packages
                     ))
                     known.add(old_version)
-                    remove_tree(ref_dir)
             history = merge_history(manifest["version"], candidates)
 
             entries.append(
