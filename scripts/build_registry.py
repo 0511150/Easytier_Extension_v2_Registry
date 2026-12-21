@@ -549,7 +549,9 @@ def build_github_source_dotnet_plugin(
         runtime_packs = {
             name
             for name, meta in (doc.get("libraries") or {}).items()
-            if isinstance(meta, dict) and meta.get("type") == "runtimepack"
+            if isinstance(meta, dict)
+            and meta.get("type") == "runtimepack"
+            and str(name).lower().startswith("runtimepack.microsoft.netcore.app.")
         }
         runtime_files: set[str] = {"createdump.exe", "createdump"}
         apphost_stem = deps_files[0].name[:-len(".deps.json")] if deps_files[0].name.endswith(".deps.json") else ""
