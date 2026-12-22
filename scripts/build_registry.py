@@ -284,7 +284,10 @@ def history_item(version: str, min_host_version: str, published_at: str, package
     }
 
 
-def previous_versions(prev_entry: dict[str, Any] | None) -> list[dict[str, Any]]:
+def previous_versions(
+    prev_entry: dict[str, Any] | None,
+    allowed_platforms: set[str] | None = None,
+) -> list[dict[str, Any]]:
     """上一次 registry.json 里该插件的全部版本：当前版本在前，随后是它的 history。没有包的版本跳过。"""
     if not prev_entry:
         return []
@@ -294,8 +297,13 @@ def previous_versions(prev_entry: dict[str, Any] | None) -> list[dict[str, Any]]
             continue
         version = str(source.get("version") or "").strip()
         packages = source.get("packages")
-        if version and isinstance(packages, dict) and packages:
-            items.append(history_item(version, str(source.get("min_host_version") or ""), str(source.get("published_at") or ""), packages))
+        if not (version and isinstance(packages, dict) and packages):
+            continue
+        if allowed_platforms is not None:
+            packages = {rid: pkg for rid, pkg in packages.items() if rid in allowed_platforms}
+            if not packages:
+                continue
+        items.append(history_item(version, str(source.get("min_host_version") or ""), str(source.get("published_at") or ""), packages))
     return items
 
 
@@ -1106,8 +1114,9 @@ def main(argv: list[str] | None = None) -> int:
             if manifest["version"] in withdrawn:
                 raise ValueError(f"[{plugin_id}] v{manifest['version']} was withdrawn and cannot be published.")
 
+            allowed_platforms = set(manifest_platforms(manifest))
             candidates = [
-                item for item in previous_versions(previous_by_id.get(plugin_id))
+                item for item in previous_versions(previous_by_id.get(plugin_id), allowed_platforms=allowed_platforms)
                 if item["version"] not in withdrawn
             ]
             if preserve_published and source_type == "github_source_dotnet" and not plugin_overrides:
