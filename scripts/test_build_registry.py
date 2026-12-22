@@ -357,6 +357,41 @@ class MainEndToEndTests(TempDirTestCase):
         )
         self.assertEqual([], reg["plugins"][0]["history"])
 
+    def test_previous_versions_drops_platforms_removed_from_manifest(self) -> None:
+        prev = {
+            "id": "win-only",
+            "version": "1.0.1",
+            "min_host_version": "3.2.0",
+            "published_at": "2026-12-20T17:03:09Z",
+            "packages": {
+                "win-x64": {"download_url": "https://x/1.0.1-win-x64.zip", "sha256": "a", "size_bytes": 1},
+                "linux-x64": {"download_url": "https://x/1.0.1-linux-x64.zip", "sha256": "b", "size_bytes": 1},
+            },
+            "history": [
+                {
+                    "version": "1.0.0",
+                    "min_host_version": "2.0.0",
+                    "published_at": "2026-12-20T11:10:22Z",
+                    "packages": {
+                        "win-x64": {"download_url": "https://x/1.0.0-win-x64.zip", "sha256": "c", "size_bytes": 1},
+                        "osx-arm64": {"download_url": "https://x/1.0.0-osx-arm64.zip", "sha256": "d", "size_bytes": 1},
+                    },
+                },
+                {
+                    "version": "0.9.0",
+                    "min_host_version": "2.0.0",
+                    "published_at": "2026-12-19T00:00:00Z",
+                    "packages": {
+                        "linux-x64": {"download_url": "https://x/0.9.0-linux-x64.zip", "sha256": "e", "size_bytes": 1},
+                    },
+                },
+            ],
+        }
+        filtered = br.previous_versions(prev, allowed_platforms={"win-x64", "win-arm64"})
+        self.assertEqual(["1.0.1", "1.0.0"], [item["version"] for item in filtered])
+        self.assertEqual(["win-x64"], list(filtered[0]["packages"].keys()))
+        self.assertEqual(["win-x64"], list(filtered[1]["packages"].keys()))
+
 
 class CommitTimestampTests(TempDirTestCase):
     def _git(self, repo: pathlib.Path, *args: str, date: str | None = None) -> None:
