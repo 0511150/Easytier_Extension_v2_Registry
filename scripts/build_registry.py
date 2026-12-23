@@ -1022,8 +1022,14 @@ def main(argv: list[str] | None = None) -> int:
         default="",
         help="Optional directory of pre-staged native dependencies (<dir>/<plugin_id>/<rid>/...) to bundle into plugin packages.",
     )
+    parser.add_argument(
+        "--only",
+        default="",
+        help="Comma separated plugin IDs to rebuild; other plugins are carried over verbatim from --previous-registry.",
+    )
     args = parser.parse_args(argv)
     native_deps_dir = pathlib.Path(args.native_deps) if args.native_deps.strip() else None
+    only_ids = {p.strip() for p in args.only.split(",") if p.strip()}
 
     overrides = parse_local_overrides(args.local_override)
     local_sources: dict[str, pathlib.Path] = {}
@@ -1047,6 +1053,8 @@ def main(argv: list[str] | None = None) -> int:
     preserve_published = args.preserve_published and release_assets is not None
     if preserve_published and previous is None:
         raise ValueError("--preserve-published requires the previous public registry.")
+    if only_ids and previous is None:
+        raise ValueError("--only requires --previous-registry so unchanged plugins can be preserved.")
     previous_by_id: dict[str, dict[str, Any]] = {
         str(p.get("id")): p for p in (previous or {}).get("plugins", []) if isinstance(p, dict) and p.get("id")
     }
@@ -1061,6 +1069,13 @@ def main(argv: list[str] | None = None) -> int:
         for desc_path in sorted(plugins_dir.glob("*.json")):
             desc = json.loads(desc_path.read_text(encoding="utf-8-sig"))
             plugin_id = (desc.get("id") or desc_path.stem).strip()
+            if only_ids and plugin_id not in only_ids:
+                prev_entry = previous_by_id.get(plugin_id)
+                if prev_entry is None:
+                    raise ValueError(f"[{plugin_id}] Not found in previous registry; include it in --only or build all plugins.")
+                entries.append(prev_entry)
+                print(f"[{plugin_id}] Skipped (--only); keeping previous registry entry v{prev_entry.get('version', '?')}.")
+                continue
             source_type = (desc.get("source_type") or "direct_url").strip()
             published_at = ""
             withdrawn = set(desc.get("withdrawn_versions") or [])
