@@ -1,0 +1,3216 @@
+{
+  "schema_version": 3,
+  "store_name": "官方插件商店",
+  "store_description": "EasyTier with Extension 2.x 官方发布与审核的插件源（Windows / Linux / macOS）",
+  "updated_at": "2026-12-25T15:21:47Z",
+  "plugins": [
+    {
+      "id": "clipboard-share",
+      "name": "剪贴板共享",
+      "name_en": "Clipboard Share",
+      "version": "2.0.25",
+      "author": "EasyTier Extension",
+      "description": "自动向完全信任网络的所有剪贴板共享设备发送本机复制的文字和图片。接收默认关闭，可按设备开启。剪贴板历史仅保存在内存中。",
+      "description_en": "Automatically sends copied text and images to all Clipboard Share devices on fully trusted networks. Receiving is off by default and can be enabled per device. History stays in memory.",
+      "icon": "📋",
+      "category": "效率工具",
+      "tags": [
+        "专用网络"
+      ],
+      "min_host_version": "3.2.0",
+      "homepage": "https://github.com/0511150/Easytier-With-Extension/blob/main/plugins/ClipboardShare/README.md",
+      "platforms": [
+        "win-x64",
+        "win-arm64",
+        "linux-x64",
+        "linux-arm64",
+        "osx-x64",
+        "osx-arm64"
+      ],
+      "packages": {
+        "win-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.25-win-x64.zip",
+          "sha256": "b056ef4e3718a97938048a2d269a63d3d124e605ffe165227802927c7648effe",
+          "size_bytes": 221310
+        },
+        "win-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.25-win-arm64.zip",
+          "sha256": "48d3998753ac022f12268a609a1d57cfcd2a5dd35473a90a012caa5c8125b46a",
+          "size_bytes": 221307
+        },
+        "linux-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.25-linux-x64.zip",
+          "sha256": "4e88bbe3466d1981b17cab92c9ac30017d597422cf2165a0a558bc715e01a348",
+          "size_bytes": 1527659
+        },
+        "linux-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.25-linux-arm64.zip",
+          "sha256": "d342dc3645560dfd676f9af6a4270489946b9dfa2344e46eb5e0eb3d6f2f6429",
+          "size_bytes": 1512747
+        },
+        "osx-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.25-osx-x64.zip",
+          "sha256": "2d86b4694e08ea89281ce278c9e3a8bd0d054e89ab27004e548cdf44335a243d",
+          "size_bytes": 211502
+        },
+        "osx-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.25-osx-arm64.zip",
+          "sha256": "96fe93e947951a396bd81295a28f288378d4882b5777285c5eaa7d8b5d60a26c",
+          "size_bytes": 211501
+        }
+      },
+      "published_at": "2026-12-22T16:46:49Z",
+      "history": [
+        {
+          "version": "2.0.24",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-21T08:43:58Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.24-win-x64.zip",
+              "sha256": "ef204aa17850654a1ff20d2bdf47b63678e735dd1cf2993e524ef87ef9b9af34",
+              "size_bytes": 220021
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.24-win-arm64.zip",
+              "sha256": "b0341bb516f0bd5f0950e14d25e4a682bdfe5c6c6672e98a20a3d8d3aec3ae10",
+              "size_bytes": 220021
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.24-linux-x64.zip",
+              "sha256": "b9660508e9c491854d2c744bcd6d836d2a46beedbc0b6587c720bffb2d13a5e4",
+              "size_bytes": 1527682
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.24-linux-arm64.zip",
+              "sha256": "c857b52dbb6ab04aa116a7a4588eb2639fc9c8eacd3962d623b66b209f0eccf9",
+              "size_bytes": 1512771
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.24-osx-x64.zip",
+              "sha256": "dbcf74d654431aea2f76a5e82bddcd8c6718a89ae9ca9a9d0b7d88d6b075eb92",
+              "size_bytes": 211526
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.24-osx-arm64.zip",
+              "sha256": "077adc26b6c3ef5d8e8bd0a1708e25cb2cd54b6b0670f9f68beea71ddb180855",
+              "size_bytes": 211526
+            }
+          }
+        },
+        {
+          "version": "2.0.23",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-21T07:47:31Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.23-win-x64.zip",
+              "sha256": "5e2f9b21c75c0acb1eff71bddf0e4885422cfbd733f1d80202ed11727545ebd7",
+              "size_bytes": 219590
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.23-win-arm64.zip",
+              "sha256": "06d5c162ad6075a6a37179449d1612575c3669a41ccdceebc4b008c14cb7d809",
+              "size_bytes": 219592
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.23-linux-x64.zip",
+              "sha256": "c3537cecdfc92b17333a2dca3bdd5e6126487fc20735984faa5b58342a6bc975",
+              "size_bytes": 1527236
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.23-linux-arm64.zip",
+              "sha256": "11a202e7053d08a0e8ab96bab9ce19d91c3e7907f1fdeffd728dbb40c952dd04",
+              "size_bytes": 1512327
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.23-osx-x64.zip",
+              "sha256": "dc2bec1741196541a404739212f478cdf4ad55af25c68b645d0dd7640d54028d",
+              "size_bytes": 211079
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.23-osx-arm64.zip",
+              "sha256": "e885c826173da126323bc827c5db8ec9962f85ef5af3a74467b733fe462973ce",
+              "size_bytes": 211081
+            }
+          }
+        },
+        {
+          "version": "2.0.22",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-20T17:03:09Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.22-win-x64.zip",
+              "sha256": "f0917511712388ef5f24b3e2e9a0cf9897a3f14f473d7df8ce18311b097f87c7",
+              "size_bytes": 218789
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.22-win-arm64.zip",
+              "sha256": "eadae15ebee2664a33f30c4aa281aa86835a752cd7319ff008e44b45b65eb0c1",
+              "size_bytes": 218790
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.22-linux-x64.zip",
+              "sha256": "8d631238ee46ada3ed055710951465109537731ca0da2ece09f989c467de7873",
+              "size_bytes": 1526388
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.22-linux-arm64.zip",
+              "sha256": "634104903de7773d326504d9718d0ed11502787e96ba798adf4de5403efa3cc7",
+              "size_bytes": 1511476
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.22-osx-x64.zip",
+              "sha256": "100a25bdce6ee99405ce15c8e02c95194b54298436ee029dd77f8833da4f7c26",
+              "size_bytes": 210231
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.22-osx-arm64.zip",
+              "sha256": "1ee67419a07de69c411fe833d0481f43baf89f484fb700b6bb7f2a63d8333cd0",
+              "size_bytes": 210230
+            }
+          }
+        },
+        {
+          "version": "2.0.21",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-14T16:02:45Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.21-win-x64.zip",
+              "sha256": "f34afe7c8b85e3ce06eca340ba7f4e0b9f0943d83d333c33d50df9bda951df36",
+              "size_bytes": 36396425
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.21-win-arm64.zip",
+              "sha256": "54d5406c326ef1bd4cc78c64068d5ffe7467a02594569f7472c1d78039824de7",
+              "size_bytes": 34864377
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.21-linux-x64.zip",
+              "sha256": "de955c944bc4dacba3c8e46db615ec93cd32a1a13f54570dd650958f742aa740",
+              "size_bytes": 37785101
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.21-linux-arm64.zip",
+              "sha256": "3fae8d1c8a4cfca9888c8fea513142dfe5c26c8bdfdd47acabcf4bd9d1db6312",
+              "size_bytes": 35610003
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.21-osx-x64.zip",
+              "sha256": "11aa22e68bcf0d591aa4913a6fc37681adc7afe6123bc20942f173c8c06d4ae0",
+              "size_bytes": 35498584
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.21-osx-arm64.zip",
+              "sha256": "be3744f21d519efde6d575f640589ea23f19a708af721c51e81d57d29ff2b7a5",
+              "size_bytes": 33256180
+            }
+          }
+        },
+        {
+          "version": "2.0.20",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-14T05:29:33Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.20-win-x64.zip",
+              "sha256": "81f563d47b350d09bac55d790b1642a8b1d8d63c9785c312a8e4e05a3275b55e",
+              "size_bytes": 36395822
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.20-win-arm64.zip",
+              "sha256": "da9c4ba3b226063186c4cb6b13487d2d730aff68d1fe1e3760f57a83ac717c98",
+              "size_bytes": 34863791
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.20-linux-x64.zip",
+              "sha256": "44ece82f2d0b95520cbd7c0e1dd455ffb231b72a87a97f1b4c13d871b0d4474d",
+              "size_bytes": 37784609
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.20-linux-arm64.zip",
+              "sha256": "1937f386fa64c223888ae41f25a211a80f7b8b872907a637d5a2ea77a0ecf9b1",
+              "size_bytes": 35609710
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.20-osx-x64.zip",
+              "sha256": "67696e6bb115625076d3cb0b9398fa6de1f38b5660c7f56dda22c4fa77a4b205",
+              "size_bytes": 35498019
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.20-osx-arm64.zip",
+              "sha256": "bd17c263dba105863351b8a375a5aa5738dab0dcfcf6e3d90888787ea96be2d9",
+              "size_bytes": 33255790
+            }
+          }
+        },
+        {
+          "version": "2.0.19",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-14T03:39:02Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.19-win-x64.zip",
+              "sha256": "fa8fce1b051d36422b26217d911503e1ad61d019c152bd264124d13be971ac29",
+              "size_bytes": 36395831
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.19-win-arm64.zip",
+              "sha256": "b938b00576f5996390de9a9aecfac3ccfa079df384cd75e3d3336053156e2749",
+              "size_bytes": 34863816
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.19-linux-x64.zip",
+              "sha256": "c03b7036a63aeddee221f5e0a4f2894a4c1e36b564aa21edc5bfe00207799534",
+              "size_bytes": 37784605
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.19-linux-arm64.zip",
+              "sha256": "83dd05273d96f3b13099f50e2e857107afdb70dc09fc53e19ff94cb8880a79fb",
+              "size_bytes": 35609784
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.19-osx-x64.zip",
+              "sha256": "b08a268ad723a2087e9c6ef7db8e729ed528cc58378ac5283811b1388ed72554",
+              "size_bytes": 35497952
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.19-osx-arm64.zip",
+              "sha256": "dd9bfd71da69758ea6eea15ea60ac0978aa4a28500e815e099ca63bef0ce7aaa",
+              "size_bytes": 33255731
+            }
+          }
+        },
+        {
+          "version": "2.0.18",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-12T19:11:51Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.18-win-x64.zip",
+              "sha256": "361f917831ae50fab8daeac1282d80f997c4304462423b919a36e7a94027aa64",
+              "size_bytes": 36394203
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.18-win-arm64.zip",
+              "sha256": "51c738797e8640d61c47e205563190672c8f96803d629d876624f5e00f7a6e65",
+              "size_bytes": 34862561
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.18-linux-x64.zip",
+              "sha256": "749ade91fe457a0d22e0c84da4d3f12114e5316c8bcd7a43296d6209998847fa",
+              "size_bytes": 37782879
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.18-linux-arm64.zip",
+              "sha256": "667e05577dc05e5d69b80904b5340f4e946b050861a23b564a3bb016b34b522c",
+              "size_bytes": 35608404
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.18-osx-x64.zip",
+              "sha256": "707168b3f010a0a7995bd13cf0437f765b86095cc69e3aa3046aed9b1ccc0de8",
+              "size_bytes": 35496332
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.18-osx-arm64.zip",
+              "sha256": "63ea88f00bd7058c656fb333b16f7be5efacdb50bb5406d0bf94cd00d271b37c",
+              "size_bytes": 33254305
+            }
+          }
+        },
+        {
+          "version": "2.0.17",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-10T16:44:23Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.17-win-x64.zip",
+              "sha256": "ad187622508e811b2f54d49774ea45ef103a74700d5c41af36e52cd415f3832b",
+              "size_bytes": 36394581
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.17-win-arm64.zip",
+              "sha256": "f20fc9b61d3487de0171f224ff648412200fe4e2d11a1c3db27b514332386a03",
+              "size_bytes": 34863234
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.17-linux-x64.zip",
+              "sha256": "4782e7bba39e8f102a06c868d1ca9f8a2c74a7634b2f4b6356c355f4bf094c91",
+              "size_bytes": 37783454
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.17-linux-arm64.zip",
+              "sha256": "3af8880a36c107d7496c4ad855754d666837de125bc0d2f2b06affd3d7ac7a88",
+              "size_bytes": 35609654
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.17-osx-x64.zip",
+              "sha256": "7f42f41e608e2798ea471f72301bb0f9736b1d201eb6442ab3802fe0be66acf1",
+              "size_bytes": 35496931
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.17-osx-arm64.zip",
+              "sha256": "0a3b267ac83065e2ac574366f74e0b2db47ea0637ae326199dcc0dea70b2e4e2",
+              "size_bytes": 33255426
+            }
+          }
+        },
+        {
+          "version": "2.0.16",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-10T06:23:26Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.16-win-x64.zip",
+              "sha256": "e477df9254d93425e89b525bbebe498da083b23395b1f81c91f4c869fcb27805",
+              "size_bytes": 36391755
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.16-win-arm64.zip",
+              "sha256": "5aa1b8e93e17aad564ebf6c295f9ee6a3fc1db455c187eb3f15e8709d588ca88",
+              "size_bytes": 34860335
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.16-linux-x64.zip",
+              "sha256": "ef63d67758650de50535a40ea1943d5ff41d0bfb9886f6e9717ecdff5eb1b645",
+              "size_bytes": 36464519
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.16-linux-arm64.zip",
+              "sha256": "be6b52bf25afb0c487a2ccefa7887b157ea0c8b4b0b7a103c46c495df1573c08",
+              "size_bytes": 34305217
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.16-osx-x64.zip",
+              "sha256": "4b92626d63106636053655061d552f1fafab39315cce739280176a42e68211bb",
+              "size_bytes": 35494066
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.16-osx-arm64.zip",
+              "sha256": "b430ba89ec6563403e2c443c6bb96303f58e50ecc247009f4d4cfab1f828ce50",
+              "size_bytes": 33252439
+            }
+          }
+        },
+        {
+          "version": "2.0.15",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-09T00:49:15Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.15-win-x64.zip",
+              "sha256": "68fdc7aab68236550fedf94dd6eeb1271b33fec86432a15760a55210c8a86e38",
+              "size_bytes": 36391497
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.15-win-arm64.zip",
+              "sha256": "e680316350521429e8a256897cd26f1a8c1a4c690b91bba0384dd04c72298f2d",
+              "size_bytes": 34860129
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.15-linux-x64.zip",
+              "sha256": "0cc5ac9c0007f7546de32a3c08f9927aea68fff9622a25e2f9740d1e494d8fa1",
+              "size_bytes": 36464283
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.15-linux-arm64.zip",
+              "sha256": "20ca6311cc6fbe811f399ee524e29e74b5c0237060b6b37b30f556626bc178b3",
+              "size_bytes": 34304969
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.15-osx-x64.zip",
+              "sha256": "70c76830a1733f978f178b8198357f0aa8ec2cfe4a754a1602cf8dd2ac1999dc",
+              "size_bytes": 35493819
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/clipboard-share-2.0.15-osx-arm64.zip",
+              "sha256": "4b62508aed970e7a00e3c2d91e1cfab01bf9c9b988c515c0924802b851a197d1",
+              "size_bytes": 33252312
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "file-share",
+      "name": "文件分享",
+      "name_en": "File Share",
+      "version": "3.0.3",
+      "author": "EasyTier Extension",
+      "description": "把本机文件挂到虚拟局域网上：只记录路径不复制，文件留在原处就一直在线；可分享给指定设备或所有人（含以后加入的设备），对方自己点下载才接收，支持断点续传与 SHA-256 校验",
+      "description_en": "Share files from this device on the virtual network. Only the path is recorded, nothing is copied, so a file stays online as long as it stays where it is. Share with specific devices or everyone (including devices that join later). Others receive a file only when they click Download. Supports resuming and SHA-256 verification",
+      "icon": "📁",
+      "category": "效率工具",
+      "tags": [
+        "公用网络"
+      ],
+      "min_host_version": "3.2.0",
+      "homepage": "https://github.com/0511150/Easytier-With-Extension/blob/main/plugins/FileShare/README.md",
+      "platforms": [
+        "win-x64",
+        "win-arm64",
+        "linux-x64",
+        "linux-arm64",
+        "osx-x64",
+        "osx-arm64"
+      ],
+      "packages": {
+        "win-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.3-win-x64.zip",
+          "sha256": "acb449173d5d1d033790a9dadf89b812a67547c007ff742d011da01237e6a4d1",
+          "size_bytes": 188684
+        },
+        "win-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.3-win-arm64.zip",
+          "sha256": "f021531a05a8316d17415aa99a38049c70b2a6fef6ae0e8c9e3473ae22665690",
+          "size_bytes": 188683
+        },
+        "linux-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.3-linux-x64.zip",
+          "sha256": "6b42fa155b2cc193cd3e586af2da786a615541197882ce69e9feb7fda2df117f",
+          "size_bytes": 188685
+        },
+        "linux-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.3-linux-arm64.zip",
+          "sha256": "fcd8aa1b01d22e3e838060c04842ea19b8133074b7700a111a9039705e0ba10f",
+          "size_bytes": 188685
+        },
+        "osx-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.3-osx-x64.zip",
+          "sha256": "0f3975d2c6048d5fe2c78cdd3b64b51d08d1eda4110e2ea7cc86a7582fd7f088",
+          "size_bytes": 188684
+        },
+        "osx-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.3-osx-arm64.zip",
+          "sha256": "56eb1849757526e6fa78499222e53e05fcd9ec7d6a9b65da60d7fb9195d9eba3",
+          "size_bytes": 188683
+        }
+      },
+      "published_at": "2026-12-21T11:47:11Z",
+      "history": [
+        {
+          "version": "3.0.2",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-21T08:43:58Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.2-win-x64.zip",
+              "sha256": "8b2ad111cbd25121d83693b85f6c2851cc82e8524643ba7753e50036bdc99111",
+              "size_bytes": 189005
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.2-win-arm64.zip",
+              "sha256": "1d6bbf6d1b000a4272564a8514c1ddba177ae1cb6a672b6dd35920ccb38d5149",
+              "size_bytes": 189005
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.2-linux-x64.zip",
+              "sha256": "0c1a9e8dc0bf44e2869d6d4538c9cb640eea50bccc859cbcea438add8b39be8a",
+              "size_bytes": 189006
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.2-linux-arm64.zip",
+              "sha256": "e574687959d325810df068e27ac990e163a6e8a8bd19ce2aff09b3e98d45c4b1",
+              "size_bytes": 189007
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.2-osx-x64.zip",
+              "sha256": "2a9dd6c3671366d142bf84739c3f3c410e0f10f155e25fbc6edc1659ed63e211",
+              "size_bytes": 189005
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.2-osx-arm64.zip",
+              "sha256": "fb35ea5dd78571e2889632a46bc31ebec175047231b47e19c49a233bb3a3a881",
+              "size_bytes": 189005
+            }
+          }
+        },
+        {
+          "version": "3.0.1",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-20T17:03:09Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.1-win-x64.zip",
+              "sha256": "a85c829506da07610df57942fddbaee71d8c793266d7a99574d546af9c5960a3",
+              "size_bytes": 188487
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.1-win-arm64.zip",
+              "sha256": "4a24306c84a6646670def79fb01a13d068d8c3b9238e9862d8654ad9acc687ac",
+              "size_bytes": 188489
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.1-linux-x64.zip",
+              "sha256": "6848199db5dc376f0ecda26c6cd0c97e92a2cd31f2988ccddba78e3b78977930",
+              "size_bytes": 188488
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.1-linux-arm64.zip",
+              "sha256": "d630a68e16702486d63f7f3b192d2c5ae9e202345c04337be21a80b9d9156897",
+              "size_bytes": 188490
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.1-osx-x64.zip",
+              "sha256": "7e2a1c927e2d50049d9388fde920cc10ca6ce13da6391d29aa2e2a04c90a173a",
+              "size_bytes": 188487
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.1-osx-arm64.zip",
+              "sha256": "fd9fb60856f0879c059ea19946a30d38c7769fb21bcb473fc4494f4f99b808ba",
+              "size_bytes": 188489
+            }
+          }
+        },
+        {
+          "version": "3.0.0",
+          "min_host_version": "2.0.1",
+          "published_at": "2026-12-20T12:01:57Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.0-win-x64.zip",
+              "sha256": "b5594e2c28141736344febd38f145a32fbdcd7d64116a2c8569d252de800f272",
+              "size_bytes": 36320094
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.0-win-arm64.zip",
+              "sha256": "7ae114e99f472ca43a66e8810cdd153524747c37133c379ff6e8e71ad53d8f08",
+              "size_bytes": 34788107
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.0-linux-x64.zip",
+              "sha256": "bff808ed820173c8f81bc820086f261b31ebb9a404455c956c7ec30cab11d633",
+              "size_bytes": 36429763
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.0-linux-arm64.zip",
+              "sha256": "d6410010df68fad0089d179dd2314e0833445b5523a2e3745b37b588f2981315",
+              "size_bytes": 34268299
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.0-osx-x64.zip",
+              "sha256": "a41dd8204b7e7a0243fc42048b922bf0ed64aab3c75ebb39228500cfe516319d",
+              "size_bytes": 35456450
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-3.0.0-osx-arm64.zip",
+              "sha256": "9e1aa552b00056977863d2a2a08ebe646707999b920e0a0ee0d1319bc79ecd30",
+              "size_bytes": 33212880
+            }
+          }
+        },
+        {
+          "version": "2.0.17",
+          "min_host_version": "2.0.1",
+          "published_at": "2026-12-19T19:04:23Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.17-win-x64.zip",
+              "sha256": "7951de414102031b85f588a04184078cf3ee53ee296805d66820a0429235fdd5",
+              "size_bytes": 36305554
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.17-win-arm64.zip",
+              "sha256": "1f1fa4dc590e70ecf56e06058900f9602c3b919005e8584436c6773ca3968a3f",
+              "size_bytes": 34773501
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.17-linux-x64.zip",
+              "sha256": "370d478d5bbcea39989d323e519361a729adf20224657ab646f31098d844e668",
+              "size_bytes": 36413889
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.17-linux-arm64.zip",
+              "sha256": "d3bb82a9b35e82abcbeb22816c7f077cb9b5d7c3932e95f5fd682c3be32f95b7",
+              "size_bytes": 34254415
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.17-osx-x64.zip",
+              "sha256": "708988f6e3f6d3567f9ca51e9bcd187a307ebb8d65260b8cc049c9b24ca53136",
+              "size_bytes": 35440566
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.17-osx-arm64.zip",
+              "sha256": "53709bc966de36384ce4f7e4c7f990466fe675fa76ae06f11a89dff6eb40cec1",
+              "size_bytes": 33198981
+            }
+          }
+        },
+        {
+          "version": "2.0.16",
+          "min_host_version": "2.0.1",
+          "published_at": "2026-12-14T16:47:02Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.16-win-x64.zip",
+              "sha256": "987da46f3a406bfc84a552550094f7d88ed0133e68d23b037b4bf6493469658d",
+              "size_bytes": 36303679
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.16-win-arm64.zip",
+              "sha256": "7ed0bb51d4c4d6fbcc1701ff3481fad95490dfad1f574ed8201ba64d13b29ba6",
+              "size_bytes": 34771903
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.16-linux-x64.zip",
+              "sha256": "2d0d09aeef639d0eaab374545220e4891312eac3ed2fdb9f58cabb5be2da33e8",
+              "size_bytes": 36400269
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.16-linux-arm64.zip",
+              "sha256": "5058cdbd29b5528d8ca7871ae6fdd8ac70da374f317d039a015b12a41c401667",
+              "size_bytes": 34241178
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.16-osx-x64.zip",
+              "sha256": "953ef1e0c9355cb85138c81d76f3604f044ae77ca20c1fc0844c38cf35762838",
+              "size_bytes": 35429768
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.16-osx-arm64.zip",
+              "sha256": "74c760b810abdbc5bdc22cd40f26da97d3fa1fd521197ee06d901f1b660e3a1f",
+              "size_bytes": 33188527
+            }
+          }
+        },
+        {
+          "version": "2.0.15",
+          "min_host_version": "2.0.1",
+          "published_at": "2026-12-14T03:39:02Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.15-win-x64.zip",
+              "sha256": "e52b6885919f3cd29d85b60a460484a1856f277747a3f3993429992b632c31db",
+              "size_bytes": 36301921
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.15-win-arm64.zip",
+              "sha256": "ccb522affa8844ef24beef51242b83d93a57332bb2d68045fc2b9230ed30fbc4",
+              "size_bytes": 34770041
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.15-linux-x64.zip",
+              "sha256": "cd2203585cbf9d0667dbc5a611713d56d3517b6ead1237b84b3182c32c7ca5ee",
+              "size_bytes": 36398269
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.15-linux-arm64.zip",
+              "sha256": "107c118a0a0552a0fdf46a2e378837a65f55e45ddef68ca7e9c2060843a2cafd",
+              "size_bytes": 34239673
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.15-osx-x64.zip",
+              "sha256": "3150713d33f282a03f3470d43e90e93525218c1de2dab014f3a3554d9373845b",
+              "size_bytes": 35427897
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.15-osx-arm64.zip",
+              "sha256": "c9c835e027701ff7729a01504205a9951a4280b3dbfe4a77d74c1709f0ec2573",
+              "size_bytes": 33187006
+            }
+          }
+        },
+        {
+          "version": "2.0.14",
+          "min_host_version": "2.0.1",
+          "published_at": "2026-12-11T07:58:05Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.14-win-x64.zip",
+              "sha256": "b51cedd8bedeb0411af8c3c836fe76893c630f6c6ac4766839e2ec3a58b1daca",
+              "size_bytes": 36297721
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.14-win-arm64.zip",
+              "sha256": "b4f90005c97217291e20cc007aae3eae732b0bc7d4eddac3cfb05c369c713f08",
+              "size_bytes": 34766593
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.14-linux-x64.zip",
+              "sha256": "644b2563ff1de4f4ec08d89aeab1ce78e44f9d171db0480768d8f3df0d9f8cc7",
+              "size_bytes": 36394280
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.14-linux-arm64.zip",
+              "sha256": "df7b50f753ec22d6235d92daec209b9fa029eba139149d534adcf3ef34c1d359",
+              "size_bytes": 34235976
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.14-osx-x64.zip",
+              "sha256": "344122e900080f7e441c27c7f7a1a16c0e3d263ec3d5b2d4a77c7f163ca23018",
+              "size_bytes": 35423866
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.14-osx-arm64.zip",
+              "sha256": "305ff72f2fbc1c788b25fa37f0dd57d3528371edaa5ab2e04da5035b475231eb",
+              "size_bytes": 33183150
+            }
+          }
+        },
+        {
+          "version": "2.0.13",
+          "min_host_version": "2.0.1",
+          "published_at": "2026-12-10T06:23:26Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.13-win-x64.zip",
+              "sha256": "e7b51d514f6d0762694271ef0be3523aeb0a9461c53614d23790879128f1b63d",
+              "size_bytes": 36294551
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.13-win-arm64.zip",
+              "sha256": "e8d083a8e905a5969de7ccc67be00312501ee5fa067e30c7060ca86638a11d61",
+              "size_bytes": 34763306
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.13-linux-x64.zip",
+              "sha256": "698c1d590afd26c3e99990f7a826bdc7d1b408ec63526f80b2c90764ea8e14f8",
+              "size_bytes": 36391291
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.13-linux-arm64.zip",
+              "sha256": "c923051a35d5be4140e8d8bc2473027866b9af193b8d5c19590fc2d343f852c0",
+              "size_bytes": 34232680
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.13-osx-x64.zip",
+              "sha256": "970a56be0fe7bb20122b64c2bda43d8f38acb23f2802dc4f24a34f300c21b0dc",
+              "size_bytes": 35420844
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.13-osx-arm64.zip",
+              "sha256": "840eeae76e3d7a3d88a666908fd5d2fc3c511e3e2b27ecf0a5e7de4592d814d2",
+              "size_bytes": 33179914
+            }
+          }
+        },
+        {
+          "version": "2.0.12",
+          "min_host_version": "2.0.1",
+          "published_at": "2026-12-08T20:25:20Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.12-win-x64.zip",
+              "sha256": "3f64ee9a1cb54ac03acfc42a51d2f1aeda6300f22424ef7b057ae7530a41328b",
+              "size_bytes": 36294341
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.12-win-arm64.zip",
+              "sha256": "78b2a3338fdc00f6bb30227fedce5e1c5d9591973e6ef4103991aa32695e8808",
+              "size_bytes": 34763139
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.12-linux-x64.zip",
+              "sha256": "50b8a155a6ed118eebab08c89803852a34f4320b93fe95c1d1933d1273ccc11d",
+              "size_bytes": 36391105
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.12-linux-arm64.zip",
+              "sha256": "b563df7f79263c33836b7b0be6c07bd09ece6f7b633a171eee351619acef2eb5",
+              "size_bytes": 34232485
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.12-osx-x64.zip",
+              "sha256": "ab873b6dce8f7018457452a5925e69533462d93b203883c6d830d841381534fc",
+              "size_bytes": 35420736
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.12-osx-arm64.zip",
+              "sha256": "ce8996fda883de63d24dbc6b7d29514d9fdb2dcafda8a294c6c6af34f24df329",
+              "size_bytes": 33179636
+            }
+          }
+        },
+        {
+          "version": "2.0.11",
+          "min_host_version": "2.0.1",
+          "published_at": "2026-12-06T11:52:08Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.11-win-x64.zip",
+              "sha256": "92252fec5ad42812f16369d0791858ac599645524d4b71b411c8f278aa1cb8ac",
+              "size_bytes": 36292324
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.11-win-arm64.zip",
+              "sha256": "2e9ae552a16f798fab3878c498b880ec2231f0f65b012fd28ff2dbb1cf1fd718",
+              "size_bytes": 34760887
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.11-linux-x64.zip",
+              "sha256": "50a90860d57b43077b3714e21dede6bdd968360f521b15b5014604e2e5a27089",
+              "size_bytes": 36388748
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.11-linux-arm64.zip",
+              "sha256": "796f8a01148b46e656f52e88eba6986b370f239b32d097f7f5c2d64bde97d85a",
+              "size_bytes": 34230572
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.11-osx-x64.zip",
+              "sha256": "986b9fc55b3ec18e3d69af61be57f77b763aa74d7dd70d8840bbaf1b31d1cdc7",
+              "size_bytes": 35418310
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/file-share-2.0.11-osx-arm64.zip",
+              "sha256": "153c7eeeac35086e5b89f485af41b816b736a45070e84d61e5da80b0de932a38",
+              "size_bytes": 33177818
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lan-optimizer",
+      "name": "联机优化",
+      "name_en": "LAN Optimizer",
+      "version": "1.0.25",
+      "author": "EasyTier Extension",
+      "description": "Windows 专属 EasyTier 联机网络优化：双绑定联机虚拟网卡与首选物理网卡，四级跃点顺延调优，支持专用网络、网络发现、广播/组播路由、仅针对 EasyTier 拦截文件/打印机共享、游戏防火墙放行、一键低延迟网络栈调优及快照还原",
+      "description_en": "Windows-only EasyTier virtual LAN gaming optimizer: dual-binds virtual LAN and preferred physical adapters with 4-tier metrics, private network and discovery, broadcast/multicast routes, EasyTier-only SMB/printer sharing block, firewall rules, one-click low-latency tuning, and snapshot restore",
+      "icon": "🎮",
+      "category": "网络工具",
+      "tags": [
+        "公用网络"
+      ],
+      "min_host_version": "3.2.0",
+      "homepage": "https://github.com/0511150/Easytier-With-Extension/blob/main/plugins/LanOptimizer/README.md",
+      "platforms": [
+        "win-x64",
+        "win-arm64"
+      ],
+      "packages": {
+        "win-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.25-win-x64.zip",
+          "sha256": "2b09238a59889ed90a4e08601500730f6be0809074a3a07945e4fa806d1588ba",
+          "size_bytes": 209752
+        },
+        "win-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.25-win-arm64.zip",
+          "sha256": "5c77757c6505ea78b37aaae2e608c6c30c86a504e533cc76315cd9d76f6116e4",
+          "size_bytes": 209751
+        }
+      },
+      "published_at": "2026-12-24T09:28:50Z",
+      "history": [
+        {
+          "version": "1.0.24",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-24T09:13:11Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.24-win-x64.zip",
+              "sha256": "36b78af30518fdea7e5537c77dc577175f2487ca07db3b85abfcebd93a1662a6",
+              "size_bytes": 209608
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.24-win-arm64.zip",
+              "sha256": "e86fa28163c00161fbcfbf86ea9db716b5842cd076dd1e6836d0ba65aab99bf3",
+              "size_bytes": 209606
+            }
+          }
+        },
+        {
+          "version": "1.0.23",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-24T09:09:54Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.23-win-x64.zip",
+              "sha256": "f1c1f18a3f335f2a75cc77208eb476957978fd269bbad62435a5319115b828e5",
+              "size_bytes": 210004
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.23-win-arm64.zip",
+              "sha256": "9c1ef9c7db8986a13ef31b3d4e4c93ad7aee0a93201f7a1231b250a1562b0125",
+              "size_bytes": 210007
+            }
+          }
+        },
+        {
+          "version": "1.0.22",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-24T09:07:54Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.22-win-x64.zip",
+              "sha256": "0ae62d79fc97eadca882b1832e95ba9dd0b37b4b11f514181f3a3c0b6b46a9d1",
+              "size_bytes": 210154
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.22-win-arm64.zip",
+              "sha256": "7a9686547e66d1f4adc94b1d1d9f8171775b9e85bb315e1896659926f6f97762",
+              "size_bytes": 210154
+            }
+          }
+        },
+        {
+          "version": "1.0.21",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-24T09:01:45Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.21-win-x64.zip",
+              "sha256": "9c7058b79ae14b28571e59e736df09e4a45ca4fc135b091092132a55e5e52c8a",
+              "size_bytes": 210648
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.21-win-arm64.zip",
+              "sha256": "81351dab34c871441c954e9c4ee46c98ccdc64cccad156d0751c5881aff246e9",
+              "size_bytes": 210648
+            }
+          }
+        },
+        {
+          "version": "1.0.20",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-24T08:57:45Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.20-win-x64.zip",
+              "sha256": "e6adf16dc196e9b77597fd22350ff8f22ed9ef61d41dab9b6b424f7d94e1f05d",
+              "size_bytes": 212176
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.20-win-arm64.zip",
+              "sha256": "e0ec7e8605a861361bc5a45e6022af98ecd27a61c5a3fc97e35545168715123e",
+              "size_bytes": 212177
+            }
+          }
+        },
+        {
+          "version": "1.0.19",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-24T08:55:57Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.19-win-x64.zip",
+              "sha256": "1d9d06cd88e195d5f37a40ba74faf579faf5446ddf2bc6ab3d6ca4b6b3d4906d",
+              "size_bytes": 211833
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.19-win-arm64.zip",
+              "sha256": "24a68c97deb21d69da802a2d0e37bb89c2f386109dc2f418dcf5bd1f0548767e",
+              "size_bytes": 211831
+            }
+          }
+        },
+        {
+          "version": "1.0.18",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-24T08:49:42Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.18-win-x64.zip",
+              "sha256": "b069a27316acd594aafdfcc93f1b8974709d7446a3f1c887b7b1878362b4758f",
+              "size_bytes": 212388
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.18-win-arm64.zip",
+              "sha256": "0e7993c022605f90d1dc04a8cb3c0cbcb74b59d969517e9173da6cfda7374cd7",
+              "size_bytes": 212389
+            }
+          }
+        },
+        {
+          "version": "1.0.17",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-24T08:48:22Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.17-win-x64.zip",
+              "sha256": "3b5b2285e798dce8a60168e867efbdfdf4b780cd8187ad4f0bd7e73bd49e0cbc",
+              "size_bytes": 212710
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.17-win-arm64.zip",
+              "sha256": "b22cdfbdf5c2becd304e5bd524b7a0b3093b0111403f01a89e570c8818e739bc",
+              "size_bytes": 212710
+            }
+          }
+        },
+        {
+          "version": "1.0.16",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-24T08:34:37Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.16-win-x64.zip",
+              "sha256": "822f548b86fa000815a0977afcfb742a11f6830e86b45922170e1c809eab100c",
+              "size_bytes": 213434
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.16-win-arm64.zip",
+              "sha256": "755dc90ecd908a1b9e50f43c2e17b0a1d5a4908dcf7f0a86f8dbd9a1ca19ff5a",
+              "size_bytes": 213436
+            }
+          }
+        },
+        {
+          "version": "1.0.15",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-24T08:24:33Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.15-win-x64.zip",
+              "sha256": "0c39e605c35aacea191940646334a3104d210992149ea8f72293cfda71a27b29",
+              "size_bytes": 204953
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/lan-optimizer-1.0.15-win-arm64.zip",
+              "sha256": "ed1895e610a2c023d56410db63dcdd4585f5255f77efee672d5147ce5938d612",
+              "size_bytes": 204952
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mcp-share",
+      "name": "MCP 共享",
+      "name_en": "MCP Share",
+      "version": "1.8.31",
+      "author": "EasyTier Extension",
+      "description": "统一管理本机各 AI 应用（Claude Code、Codex、DeepSeek Harness、Kimi Code、MiniMax Code、Grok Build 等）的 MCP（支持 MCP 与命令行工具登录），与共享的设备互用本机 MCP、stdio 命令与命令行工具，并把其他设备的 MCP 挂载到本机 127.0.0.1、一键写入 AI 应用",
+      "description_en": "Manage the MCP servers of all your AI apps (Claude Code, Codex, DeepSeek Harness, Kimi Code, MiniMax Code, Grok Build and more, with sign-in support for MCP servers and command-line tools) in one place. Share this device's MCP servers, stdio commands and command-line tools with accepted devices, mount MCP servers from other devices on 127.0.0.1, and add them to your AI apps in one click.",
+      "icon": "🧩",
+      "category": "效率工具",
+      "tags": [
+        "专用网络"
+      ],
+      "min_host_version": "3.2.1",
+      "homepage": "https://github.com/0511150/Easytier-With-Extension/blob/main/plugins/McpShare/README.md",
+      "platforms": [
+        "win-x64",
+        "win-arm64",
+        "linux-x64",
+        "linux-arm64",
+        "osx-x64",
+        "osx-arm64"
+      ],
+      "packages": {
+        "win-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.31-win-x64.zip",
+          "sha256": "4c0cd499aecebff9b21903235c4f92163ad4c6d84b0bbb9e0c9282906d4503ad",
+          "size_bytes": 523972
+        },
+        "win-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.31-win-arm64.zip",
+          "sha256": "9da56257dbaec47259c79f3e0247f10fb0571d1de4bb82894059a5df052c5234",
+          "size_bytes": 523977
+        },
+        "linux-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.31-linux-x64.zip",
+          "sha256": "529854f28bf7c779d215670b10fd6b3dcca43a5a52282d420ca52b02774ad072",
+          "size_bytes": 523974
+        },
+        "linux-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.31-linux-arm64.zip",
+          "sha256": "ff03a11d7b546df76a0f3293d84fe19a9befa0b819b6d3ff33e4b7e8749f08ce",
+          "size_bytes": 523980
+        },
+        "osx-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.31-osx-x64.zip",
+          "sha256": "1df1c689b8a8ed393a841135e16e01a16a211d5938f9fd79b7e6f37c88976c31",
+          "size_bytes": 523972
+        },
+        "osx-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.31-osx-arm64.zip",
+          "sha256": "50b02f70671ccba9561e9c534647deeb98982b87a33f8e34b0f0d68bc1a457a5",
+          "size_bytes": 523980
+        }
+      },
+      "published_at": "",
+      "history": [
+        {
+          "version": "1.8.30",
+          "min_host_version": "3.2.1",
+          "published_at": "",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.30-win-x64.zip",
+              "sha256": "1ca098a2fca73724675942181590a782a6a88ddaf47ec16932c62c5fa6ca5eee",
+              "size_bytes": 525197
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.30-win-arm64.zip",
+              "sha256": "a7d37ba10c3ddef12ca23d4e1b4d5fcb7329b0500a753e8527e2fb1e1439255f",
+              "size_bytes": 525197
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.30-linux-x64.zip",
+              "sha256": "a0ac10e69fe1687a3c4650c318651a7a72edbd4076137ab2a3fb4b733091aec8",
+              "size_bytes": 525197
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.30-linux-arm64.zip",
+              "sha256": "0540397e5d836f802f6b242e473be2e0972a5475f54f71f3c942d72962e7095c",
+              "size_bytes": 525201
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.30-osx-x64.zip",
+              "sha256": "d91ff71f7c442d9e7b2d9e2f1eec431ca392e98dbbc93da1b454a207dc234049",
+              "size_bytes": 525195
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.30-osx-arm64.zip",
+              "sha256": "41ec2db6e58b6984ab2fb7b744fbcd966acfe19dacd7a0a48d41a7d7cba8305b",
+              "size_bytes": 525201
+            }
+          }
+        },
+        {
+          "version": "1.8.29",
+          "min_host_version": "3.2.1",
+          "published_at": "",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.29-win-x64.zip",
+              "sha256": "4d9333f24b4f64f809d110730db805da7310151a785b6c299110ff7372e392e1",
+              "size_bytes": 523003
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.29-win-arm64.zip",
+              "sha256": "6ff5ff8affe60e2871a3d06a592df169ce8223e1eb022f53921cb65f28826d0e",
+              "size_bytes": 523006
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.29-linux-x64.zip",
+              "sha256": "f308e9cdd96671c090b65014baa07cfc4e7218bfd81bd4151b1c2d829052e064",
+              "size_bytes": 523004
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.29-linux-arm64.zip",
+              "sha256": "cb1663705a70c851b93178ed06ef3441b5d0b13ee506907a649b9011ab86c13a",
+              "size_bytes": 523011
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.29-osx-x64.zip",
+              "sha256": "1d182b17b32d173eef5067ec360333689223bee0fa7f5b114ef2528e8c808d14",
+              "size_bytes": 522999
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.29-osx-arm64.zip",
+              "sha256": "828a9add8034db8901997ade0f17fc83f8279995355d9f0c52c83fe1c5f1fed0",
+              "size_bytes": 523009
+            }
+          }
+        },
+        {
+          "version": "1.8.28",
+          "min_host_version": "3.2.1",
+          "published_at": "",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.28-win-x64.zip",
+              "sha256": "af330b116a4313dbbc79b70913b29c53eff84ac98f5e3de2344ee52cd5c1152f",
+              "size_bytes": 500950
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.28-win-arm64.zip",
+              "sha256": "eaa06dd1f4772619eeb78b7592ede8109b881aa95bf3468909d6cd634bfb64d3",
+              "size_bytes": 500956
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.28-linux-x64.zip",
+              "sha256": "7e285095d8a6b3a9fdac8f7d1c73a28fb39d12cf496047023e42df056dac67a0",
+              "size_bytes": 500955
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.28-linux-arm64.zip",
+              "sha256": "a027d067f4eb212bfe0840fb670cc35ce2d762cdcb06176e401f0ecc3bb8407a",
+              "size_bytes": 500958
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.28-osx-x64.zip",
+              "sha256": "6a22a4f509bbb388882600efe071121c957b84151165b4281e9b0a7e8de23c26",
+              "size_bytes": 500949
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.28-osx-arm64.zip",
+              "sha256": "f3193626a354b18feb24e713bca860987696dfc1374e9a4867ef72bc6ff5765e",
+              "size_bytes": 500958
+            }
+          }
+        },
+        {
+          "version": "1.8.27",
+          "min_host_version": "3.2.1",
+          "published_at": "",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.27-win-x64.zip",
+              "sha256": "2937c5b537c395a23ce23df9742fafa184d64e253497489e6e79d1cdf3bfe3e7",
+              "size_bytes": 500424
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.27-win-arm64.zip",
+              "sha256": "ee0f5e94c7c74a55cfedc264b70848bc93dbf3f5f6ced38f95141d707188d151",
+              "size_bytes": 500432
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.27-linux-x64.zip",
+              "sha256": "b3aa6ac53634bb9de2a67538a14dd12d2390f953595dc30e0f6ef5ebad7e27d6",
+              "size_bytes": 500430
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.27-linux-arm64.zip",
+              "sha256": "d6f8ae8c9a9d60fb112156df874e47341a310ff6c73f5a4131f0c59ed5b12fa3",
+              "size_bytes": 500432
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.27-osx-x64.zip",
+              "sha256": "100c65ae4e1e89912f8bcfa59cbce7eb4fe7316441d472090531451204a57793",
+              "size_bytes": 500427
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.27-osx-arm64.zip",
+              "sha256": "069bf230353a325367a502422413566334a91558b14dae991cac86b803f7419d",
+              "size_bytes": 500435
+            }
+          }
+        },
+        {
+          "version": "1.8.26",
+          "min_host_version": "3.2.1",
+          "published_at": "",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.26-win-x64.zip",
+              "sha256": "fc3508f851b8b2239d7809a6e0ce901fb48f57f219e546f8b8163f7221518ad5",
+              "size_bytes": 500042
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.26-win-arm64.zip",
+              "sha256": "3b62aefc936ce67c77da1967a64e98befa44c8774ea7c2dc4838fef64d53065c",
+              "size_bytes": 500046
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.26-linux-x64.zip",
+              "sha256": "bbe2168ae31ff439213b92c76da1d533ea980c5943783cc226c91e5c6d54f089",
+              "size_bytes": 500045
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.26-linux-arm64.zip",
+              "sha256": "f34d110a09f9fc4d8e674c30225a0b45f04153556e3ebe176891d1c8f08c02d3",
+              "size_bytes": 500051
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.26-osx-x64.zip",
+              "sha256": "35ee32548bd086fac4d53a9a3687302d3d03208cf080a20011bf4e4eb90939ec",
+              "size_bytes": 500041
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.26-osx-arm64.zip",
+              "sha256": "6650c6fd00cd80b6a415bf93d7befa6d969646b40f51c9fce8157aae688c5844",
+              "size_bytes": 500055
+            }
+          }
+        },
+        {
+          "version": "1.8.25",
+          "min_host_version": "3.2.1",
+          "published_at": "",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.25-win-x64.zip",
+              "sha256": "a06f885b3bc48bed11f3ed52ede313c5dd450e01797bc42caa52576c90752123",
+              "size_bytes": 499988
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.25-win-arm64.zip",
+              "sha256": "1a1d4671e3c402024b39035536a33b24232915dc19fabae30c81550a26ec5c63",
+              "size_bytes": 499996
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.25-linux-x64.zip",
+              "sha256": "93d1b6f6c32b57c1f7cf31b5e41d13921133df754ff00eb45f0dedb74705e297",
+              "size_bytes": 499995
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.25-linux-arm64.zip",
+              "sha256": "345fa430b2dc9b535f98ec8bd8a6f144bf511c95f4e337df40210b7af43d6177",
+              "size_bytes": 499997
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.25-osx-x64.zip",
+              "sha256": "5eec96a9f67008a0addbae3957b440375c415ea28c6d4f6f995e22622a2ca9c1",
+              "size_bytes": 499988
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.25-osx-arm64.zip",
+              "sha256": "464a3a8f78cc5e435e248e158a9199942b34bcdc0620c336f89ac0b6617f6fe8",
+              "size_bytes": 500000
+            }
+          }
+        },
+        {
+          "version": "1.8.24",
+          "min_host_version": "3.2.1",
+          "published_at": "",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.24-win-x64.zip",
+              "sha256": "c8c15095119ca4975e852e4ba1760ef4939ffd72f0f557fe47aa48f4a62048f0",
+              "size_bytes": 489848
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.24-win-arm64.zip",
+              "sha256": "fa6bc90ada7c723b4879a57b07110ec7b5dff2a582f0ad96833a77b78cf24a3f",
+              "size_bytes": 489851
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.24-linux-x64.zip",
+              "sha256": "988d38b59bbe41d7e412e89f0b831c7fe8ddb2fc5333d52c23503eb8b2a4ba2b",
+              "size_bytes": 489857
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.24-linux-arm64.zip",
+              "sha256": "844a2ff54ac2dfe08a1ae857ca91d0cd711275f6ec7e1bd2d53f995e4c195f83",
+              "size_bytes": 489858
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.24-osx-x64.zip",
+              "sha256": "610761cee5f08aa4299aa32e3d996d530061d9273ab56198af50340c990e539c",
+              "size_bytes": 489851
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.24-osx-arm64.zip",
+              "sha256": "fc336d9fe1a8e635713e80cabf83bdb4c6d7b13faf6fb307920c896b3d9969a2",
+              "size_bytes": 489856
+            }
+          }
+        },
+        {
+          "version": "1.8.23",
+          "min_host_version": "3.2.1",
+          "published_at": "2026-12-21T18:50:00Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.23-win-x64.zip",
+              "sha256": "0abe70f1e1ad8568acfc5f6b5c5eab2d748be161255a3d889a9e1a51fadb63b6",
+              "size_bytes": 488622
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.23-win-arm64.zip",
+              "sha256": "4182d07df3a2c61c8276cbc0527cbf6643642d17f4409838a7043c0b9a439fa5",
+              "size_bytes": 488616
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.23-linux-x64.zip",
+              "sha256": "2f60970b69bb982a2dca0ec91ec3f8b1ee34ab49411f25f890cbfe67579ccfb3",
+              "size_bytes": 488620
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.23-linux-arm64.zip",
+              "sha256": "29e69d6f77c6e755dc2520423ea1bd162e7036141b8ebb940e12a763589689fc",
+              "size_bytes": 488623
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.23-osx-x64.zip",
+              "sha256": "876b200d24f516c3e4d44a1cd6e1e791410d85f6cce60d33ae66f6eac0e366cc",
+              "size_bytes": 488621
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.23-osx-arm64.zip",
+              "sha256": "b1309be1791b6ff6fbfabdfcdb3910ae7ebff83087fdf9c5591561ac61569067",
+              "size_bytes": 488620
+            }
+          }
+        },
+        {
+          "version": "1.8.22",
+          "min_host_version": "3.2.1",
+          "published_at": "2026-12-21T11:47:11Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.22-win-x64.zip",
+              "sha256": "06f92e55931a9a49811bb346c71d9267ff1ffcb067c661035a03e6be88dabba2",
+              "size_bytes": 486078
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.22-win-arm64.zip",
+              "sha256": "f36e8489f4c29703ee7221becf3940393a6561c7bbedfdec2f4ba1f408ca2d5f",
+              "size_bytes": 486073
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.22-linux-x64.zip",
+              "sha256": "23298be18b9cf869c82145df84a49ca9fb764910bd56cb2e6936a9ef214c7cea",
+              "size_bytes": 486079
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.22-linux-arm64.zip",
+              "sha256": "5b4f9edcb94a60be2a3374d93e694036ddd71a16adfc3a41e612dc998c277a6c",
+              "size_bytes": 486076
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.22-osx-x64.zip",
+              "sha256": "6d93e8df8409f24723fbe805f48254dfd2d6129827553efa85d87d1b83fb859d",
+              "size_bytes": 486076
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.22-osx-arm64.zip",
+              "sha256": "282aeb42355e902133683b94ccdee6aa32c6d49f7539380945db67595ba137f7",
+              "size_bytes": 486077
+            }
+          }
+        },
+        {
+          "version": "1.8.21",
+          "min_host_version": "3.2.1",
+          "published_at": "2026-12-21T11:22:15Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.21-win-x64.zip",
+              "sha256": "68dc29808f0a4b7b0425e70559a019140bc3945eb91a6161ad2e2e4e5a0a64df",
+              "size_bytes": 485574
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.21-win-arm64.zip",
+              "sha256": "99739803cb3b40d01733180c45357d40dc4c453211db99b675289460875f7278",
+              "size_bytes": 485576
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.21-linux-x64.zip",
+              "sha256": "9b979560dda96fdda9f7ac33a11f3ec3917343b7f82b3f3db29ab607c2903740",
+              "size_bytes": 485577
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.21-linux-arm64.zip",
+              "sha256": "622acdf88de5bc809f66c47bef4e1b1b7ee870a76718a07aef321af4e8926c37",
+              "size_bytes": 485577
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.21-osx-x64.zip",
+              "sha256": "932a54e2763bd6148b3cfe29a656db0853710277b6b395ac450c0debf3710de6",
+              "size_bytes": 485576
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mcp-share-1.8.21-osx-arm64.zip",
+              "sha256": "aa30131e330305540582bb7212c237386a38499cb32228bb317ef60a9d85c6f0",
+              "size_bytes": 485575
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mouse-share",
+      "name": "共享鼠标",
+      "name_en": "Mouse Share",
+      "version": "2.2.0",
+      "author": "EasyTier Extension",
+      "description": "用一套键盘鼠标控制虚拟局域网内的多台电脑：拖动排列各台设备的显示器，光标移到相接的屏幕边缘即切换过去，支持按缩放或屏幕尺寸换算",
+      "description_en": "Control several computers on the virtual LAN with one keyboard and mouse: drag to arrange each device's displays, then move the cursor across a shared screen edge to switch. Converts by display scaling or physical screen size",
+      "icon": "🖱️",
+      "category": "远程协作",
+      "tags": [
+        "专用网络"
+      ],
+      "min_host_version": "3.2.5",
+      "homepage": "https://github.com/0511150/Easytier-With-Extension/blob/main/plugins/MouseShare/README.md",
+      "platforms": [
+        "win-x64",
+        "win-arm64",
+        "linux-x64",
+        "linux-arm64",
+        "osx-x64",
+        "osx-arm64"
+      ],
+      "packages": {
+        "win-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.2.0-win-x64.zip",
+          "sha256": "359bf978a6ab1322622cd0dcf0edeb9e7f9d342e464b34408d880bdb27d521b2",
+          "size_bytes": 260383
+        },
+        "win-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.2.0-win-arm64.zip",
+          "sha256": "a12690ff1034e7f47b4583960a06b0e1f14c96ec4ec5fe4e55e4e0ed4e0b8feb",
+          "size_bytes": 260383
+        },
+        "linux-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.2.0-linux-x64.zip",
+          "sha256": "f8db631c6a25601b2d2119596916975c5a3a7f185df5923f6b4c8b2e8d74daf5",
+          "size_bytes": 1249500
+        },
+        "linux-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.2.0-linux-arm64.zip",
+          "sha256": "db7125f7b925d1ab0092775746a4fa4557c2129c29a6b14c753d04e71e739c70",
+          "size_bytes": 1242157
+        },
+        "osx-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.2.0-osx-x64.zip",
+          "sha256": "541fb5fa31d391ebdd810c91e9b39a011038ffdd4777028a90a0bdaae7f22952",
+          "size_bytes": 253516
+        },
+        "osx-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.2.0-osx-arm64.zip",
+          "sha256": "fc70ce4117d736ba814383b4cca7d16e730e7639047714b7ba546cd7ae3f3012",
+          "size_bytes": 253517
+        }
+      },
+      "published_at": "2026-12-22T15:51:21Z",
+      "history": [
+        {
+          "version": "2.1.12",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-21T08:43:58Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.12-win-x64.zip",
+              "sha256": "1e8c254473a7337750800356930d35aaa94c011c314ba5d9644117e49139bd63",
+              "size_bytes": 249629
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.12-win-arm64.zip",
+              "sha256": "239cd6d76be45430f3f47a6e6aa3914fdeebed8393f8d199b0654741bc1dad45",
+              "size_bytes": 249630
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.12-linux-x64.zip",
+              "sha256": "3f49b92d08a0236096461b1a63921ebcf0feff2449cd82ebf0aa3cfa432d8910",
+              "size_bytes": 1237638
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.12-linux-arm64.zip",
+              "sha256": "c07916870f09a602420a7e351147b72803d34b908860f00c245b2df91b8da4a1",
+              "size_bytes": 1230298
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.12-osx-x64.zip",
+              "sha256": "b339f823c559e1e0eed6ec0780f880004917f0ba92bb70f6ddcaea794c90a9a1",
+              "size_bytes": 241655
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.12-osx-arm64.zip",
+              "sha256": "7d9bd28e184705dd61a0f0a834a7054046420e91ae3385d5194434868d6b1370",
+              "size_bytes": 241657
+            }
+          }
+        },
+        {
+          "version": "2.1.11",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-21T07:47:31Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.11-win-x64.zip",
+              "sha256": "feed4d7f96e9e07a89394dca0db6128358c40ca335052fd4f357e15f000d8fea",
+              "size_bytes": 249147
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.11-win-arm64.zip",
+              "sha256": "ba855b4464da5d30dd1bb8ec1fb20a214b72945b409c03f2446db6dee93fc789",
+              "size_bytes": 249146
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.11-linux-x64.zip",
+              "sha256": "d6093cd9f4968d9c8a738fa0b8d3cdff0046ffae1dc6a6417cd5436fa7b36a3b",
+              "size_bytes": 1237113
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.11-linux-arm64.zip",
+              "sha256": "bb1da4919e2feb53c62d2681ac6a11447f388b8f32b587cb307df9baa56d1793",
+              "size_bytes": 1229772
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.11-osx-x64.zip",
+              "sha256": "cfe6d5d9d7bce37e354d7564c42158c7cd062d4929231e8726a3d6c3908a2502",
+              "size_bytes": 241130
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.11-osx-arm64.zip",
+              "sha256": "74f7af3abb1157908ff14dd7198c27695d7018e00de88e203e6fd8608a92c266",
+              "size_bytes": 241131
+            }
+          }
+        },
+        {
+          "version": "2.1.10",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-20T17:03:09Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.10-win-x64.zip",
+              "sha256": "f90e3b962a43d3832c84a86c60c1c157bf4e025db37b7a98ff7c9008f16b523b",
+              "size_bytes": 249102
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.10-win-arm64.zip",
+              "sha256": "cdeeeac241a2d65527b8356fa393fd9effdc7169afd9490252452c748d5efdca",
+              "size_bytes": 249104
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.10-linux-x64.zip",
+              "sha256": "672c88fbd283bc9f36791d9d6f01a09cc89feaab4fb29697ad44d81038027577",
+              "size_bytes": 1237066
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.10-linux-arm64.zip",
+              "sha256": "62e5efaf16a626e5125c93c7a35c1199bab580b5e4bc706083ea5bbb5462f1d1",
+              "size_bytes": 1229724
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.10-osx-x64.zip",
+              "sha256": "ca920cf429aeb5715a6baf056869fb8fda06477b3d5effd5e1df58990358716b",
+              "size_bytes": 241082
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.10-osx-arm64.zip",
+              "sha256": "5235b075abb5ccc663bbff4f8486c18332a744c9ec0f86dde32d639bcec4b72a",
+              "size_bytes": 241083
+            }
+          }
+        },
+        {
+          "version": "2.1.9",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-14T16:02:45Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.9-win-x64.zip",
+              "sha256": "ddf8729e4bcc9966434230e0367ac4b6210196b85b9765ec775c7995c078fb66",
+              "size_bytes": 36491084
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.9-win-arm64.zip",
+              "sha256": "044b3167c162877897de1cfe182eab027a1c7da1b9bec43d1a114bca0ca8327b",
+              "size_bytes": 34955100
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.9-linux-x64.zip",
+              "sha256": "3dd36d39e2873ed8d7a41ab09559619a5b2fabbde11238439ceeeba4df8e51fb",
+              "size_bytes": 37568516
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.9-linux-arm64.zip",
+              "sha256": "440f5e18efeba943ad3a6e5048c8cf43e1dc0320e43a0f1f6a31a4c4845e2776",
+              "size_bytes": 35397144
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.9-osx-x64.zip",
+              "sha256": "605d3082d9518fdaa065cfc265e33997c135ce0a9bd69f325a4906f1b6049c7b",
+              "size_bytes": 35602576
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.9-osx-arm64.zip",
+              "sha256": "419d63f25c42bb146b5d9973feefcd15441a93dea4d706ac0277dcae0641eba8",
+              "size_bytes": 33356185
+            }
+          }
+        },
+        {
+          "version": "2.1.8",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-14T08:19:51Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.8-win-x64.zip",
+              "sha256": "0a153b9f38196e9edaa071c9b20f01e79975b4d429b6d04dd1f7bf74cabfa786",
+              "size_bytes": 36490311
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.8-win-arm64.zip",
+              "sha256": "97cc055fce68f76d1286a5b647ccabc4c51f4f5df769dbd0a75bb56644e92b24",
+              "size_bytes": 34954173
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.8-linux-x64.zip",
+              "sha256": "22d7acb3dc305dd0f5810af6824a905a507ce4180ef010ef7d0c412d1e673484",
+              "size_bytes": 37567705
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.8-linux-arm64.zip",
+              "sha256": "739012d01b103edfedb6d2d730aab137b4d27929f0fb7977cb9d7bdc7f193b8d",
+              "size_bytes": 35396116
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.8-osx-x64.zip",
+              "sha256": "4a0421d24954333d7927d598ead5a12c9543898d65e673199cafd2a554b0cfbe",
+              "size_bytes": 35601741
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.8-osx-arm64.zip",
+              "sha256": "f6c8efff69549d065bfe3e9fddbde3f4dedf111335f30b305e7ee797aa598c80",
+              "size_bytes": 33355165
+            }
+          }
+        },
+        {
+          "version": "2.1.7",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-14T05:29:33Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.7-win-x64.zip",
+              "sha256": "860c15166163aa1f5a118ce93d57f086818ed7936c35ee34c510431876bf2732",
+              "size_bytes": 36485791
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.7-win-arm64.zip",
+              "sha256": "2ca4ecc28a72a969e7be7168940c80fa2d23d69adb91595018357e12ecdb75eb",
+              "size_bytes": 34949503
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.7-linux-x64.zip",
+              "sha256": "1f8971118cc8847626216c0658ce4ee74a87b584f778f905afa5b90de229baa3",
+              "size_bytes": 37563797
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.7-linux-arm64.zip",
+              "sha256": "79fed228c705f6d9153ea43dff20cb61794ef9bbe6a474720082b03fa06d33ce",
+              "size_bytes": 35392036
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.7-osx-x64.zip",
+              "sha256": "2e84446d45476191a136f00044aaf4baf7309a7a06371df49f14e37ea1e731ea",
+              "size_bytes": 35597853
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.7-osx-arm64.zip",
+              "sha256": "ab81572abee6cf8ebd74c2e67b60ec68ddcf12e86902f8dbd6043b4687580024",
+              "size_bytes": 33351193
+            }
+          }
+        },
+        {
+          "version": "2.1.6",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-14T03:39:02Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.6-win-x64.zip",
+              "sha256": "a4ebe92381407ffb52960923daddadc9fcee1e929ee8a9555177febd4a589488",
+              "size_bytes": 36485620
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.6-win-arm64.zip",
+              "sha256": "709a58e3ec57d163fefa92f4821f2abcd129ec198cb9797d10c299223b3eb974",
+              "size_bytes": 34949178
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.6-linux-x64.zip",
+              "sha256": "0832444d8f494d16d8bf36bcf6505ef0cb5f4383cdf6d05a570cddbdf1cfa42f",
+              "size_bytes": 37563489
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.6-linux-arm64.zip",
+              "sha256": "9c20cb9db6c7461894564e161e0fe884a283411b6fc0a86cad6945896680b0a4",
+              "size_bytes": 35391758
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.6-osx-x64.zip",
+              "sha256": "3583f6eb4a1fcc1c4f8fed8585aefd14b8ff7061425c2f1609ea8fc20ed10469",
+              "size_bytes": 35597538
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.6-osx-arm64.zip",
+              "sha256": "dc5d3dd5ff98e7051e998f311f3d87b2d2354f1de00725bc39d6c99e6ed59350",
+              "size_bytes": 33350897
+            }
+          }
+        },
+        {
+          "version": "2.1.5",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-12T19:11:51Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.5-win-x64.zip",
+              "sha256": "64786c3d87f8f253300f518f85ba5d6dd5cb59f827f207813e77dea77a739900",
+              "size_bytes": 36484202
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.5-win-arm64.zip",
+              "sha256": "3be7801b858ba81762a8b9bbf18cb553b9482d353826bdebc7741d29b0bb2380",
+              "size_bytes": 34948191
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.5-linux-x64.zip",
+              "sha256": "8a135cd375880d81a2479160076ff3c39199fa5b3933ea90ce00ee846fe075a6",
+              "size_bytes": 37561945
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.5-linux-arm64.zip",
+              "sha256": "8b418d1ce91d661077ef529368724fdeae11dab6a3f77ff1fdd1d8a95a198aee",
+              "size_bytes": 35390340
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.5-osx-x64.zip",
+              "sha256": "496dd5da2c2d884213ef94ff894fe13c2320796e94b4871f98a9a407550efd76",
+              "size_bytes": 35596079
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.5-osx-arm64.zip",
+              "sha256": "1ffa921caad5eba03157f29e478475a8c9d782048af1f55f22953c7cc9b1e6cd",
+              "size_bytes": 33349523
+            }
+          }
+        },
+        {
+          "version": "2.1.4",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-10T16:44:23Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.4-win-x64.zip",
+              "sha256": "9d02c9b9168ab182a4447285d241f5e257637caebf41ef3c91117e420ec641b6",
+              "size_bytes": 36474378
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.4-win-arm64.zip",
+              "sha256": "2a80a1673f2a35272dbbfcbd4709dd0dd4b97736c4b6e90ac4598d072ddfbdff",
+              "size_bytes": 34940084
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.4-linux-x64.zip",
+              "sha256": "5b081c89db6d631e285f11d74fd9a5a66dc3d691c035788ea691871bdeb14204",
+              "size_bytes": 37553132
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.4-linux-arm64.zip",
+              "sha256": "dc5715704ffb632b8b665c1877aba8e73fb3780ca87c65a83548811842ef4ec2",
+              "size_bytes": 35382886
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.4-osx-x64.zip",
+              "sha256": "612c1cf48d7e9a6bf3ab269f4ad7f6ea99a4b621a80a100f966b0abc4c32c380",
+              "size_bytes": 35587256
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.4-osx-arm64.zip",
+              "sha256": "5f0b5f0a3df1284a41ae5e06c707c4dcb5459438418e77c5d4e22ca6e8830c50",
+              "size_bytes": 33341794
+            }
+          }
+        },
+        {
+          "version": "2.1.3",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-10T06:14:41Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.3-win-x64.zip",
+              "sha256": "706ccdd9a96d24e49222bcc2cc31f90f93f9a3cb6159bdd1542b2ef46795743f",
+              "size_bytes": 36472566
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.3-win-arm64.zip",
+              "sha256": "a1e4af88239e74ca52b4c954d167ad6ad3c5484b8bcd51111477a3da146951c3",
+              "size_bytes": 34938387
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.3-linux-x64.zip",
+              "sha256": "0b0ba34e4236282e1906ffed1a8fae4d8ea0817cbedeebaf3a14d8cbbf66a204",
+              "size_bytes": 36555503
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.3-linux-arm64.zip",
+              "sha256": "35a905bfe54c35710ed88681f331db5e93bfcb832c1f843162969b4e8629f6af",
+              "size_bytes": 34392612
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.3-osx-x64.zip",
+              "sha256": "a3e99521b4cc591a4f22d0d15169ba96f9307e964a24fa854399a5294dd71307",
+              "size_bytes": 35585615
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/mouse-share-2.1.3-osx-arm64.zip",
+              "sha256": "aba6d430288f946e860af4db1d13ec69167f2cf3a96f920a655effc3e9d000a9",
+              "size_bytes": 33340297
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "peer-speedtest",
+      "name": "对端测速",
+      "name_en": "Peer Speed Test",
+      "version": "2.0.15",
+      "author": "EasyTier Extension",
+      "description": "经对方同意后测试 EasyTier 虚拟局域网内到其他节点的延迟、抖动与上下行带宽（各 15 秒，取最后 5 秒均值），单线程 / 多线程可选，实时速率曲线与可展开的测速记录",
+      "description_en": "With the other side's consent, test latency, jitter and upload/download bandwidth to other peers on the EasyTier virtual network (15 seconds each, averaging the last 5 seconds). Single or multi-stream, with a live speed chart and expandable test history",
+      "icon": "⚡",
+      "category": "网络工具",
+      "tags": [
+        "公用网络"
+      ],
+      "min_host_version": "3.2.0",
+      "homepage": "https://github.com/0511150/Easytier-With-Extension/blob/main/plugins/PeerSpeedTest/README.md",
+      "platforms": [
+        "win-x64",
+        "win-arm64",
+        "linux-x64",
+        "linux-arm64",
+        "osx-x64",
+        "osx-arm64"
+      ],
+      "packages": {
+        "win-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.15-win-x64.zip",
+          "sha256": "939c3b8beb7ec4eed92de9845a73e1a459a35f3e99365a7b452b5226d3b0a31d",
+          "size_bytes": 184076
+        },
+        "win-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.15-win-arm64.zip",
+          "sha256": "b2ad9ef9ee5ea2747ecf38d77c5752f34e06d3b89593194ef16dee5f29d1809e",
+          "size_bytes": 184079
+        },
+        "linux-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.15-linux-x64.zip",
+          "sha256": "bff890d16b6abe2c6e34bf0afac822de1b6c9e0b4aa92c6fd107017df01f753c",
+          "size_bytes": 184077
+        },
+        "linux-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.15-linux-arm64.zip",
+          "sha256": "7570c41e43e7d30248f67d74d9d4972ec39faad756c9026cc58590a5acaea93c",
+          "size_bytes": 184080
+        },
+        "osx-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.15-osx-x64.zip",
+          "sha256": "ebe628b3445f9b9e7c9d7fce102f2b860b7795b98231953be5ad492695a21f1a",
+          "size_bytes": 184076
+        },
+        "osx-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.15-osx-arm64.zip",
+          "sha256": "c2d68969dd6a67f155ba85ffad721968d752d8e6a0944850eb72c59518ac60eb",
+          "size_bytes": 184079
+        }
+      },
+      "published_at": "2026-12-20T17:03:09Z",
+      "history": [
+        {
+          "version": "2.0.14",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-14T16:47:02Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.14-win-x64.zip",
+              "sha256": "13b02f8e501eaf13cff5044adf83ec41b2a2d5f682f8903f3172b505a6ed3165",
+              "size_bytes": 36291511
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.14-win-arm64.zip",
+              "sha256": "9658c3e5780fdaeaf5a65f78aa783946bbd26742633ccc7f5a00d05f847b07a4",
+              "size_bytes": 34761666
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.14-linux-x64.zip",
+              "sha256": "fb3b37b6a19c3b486a0e42ed32491e3417fa9c5dc897de9ef6dbb419cd518078",
+              "size_bytes": 36388558
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.14-linux-arm64.zip",
+              "sha256": "9dcde0e050f88ea286ec84f20c969ae53c6c52d8470858f30cfb3cbb0b81faa6",
+              "size_bytes": 34230253
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.14-osx-x64.zip",
+              "sha256": "a4307b2c2a8f3280a593bd13049a539a875976a0b6aa1096b52ba8d3a06c395d",
+              "size_bytes": 35418335
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.14-osx-arm64.zip",
+              "sha256": "1160218f2ff6c6f72b47d39b40cd5cad78ece2461b174326c997f48dfed116e2",
+              "size_bytes": 33177868
+            }
+          }
+        },
+        {
+          "version": "2.0.13",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-14T03:39:02Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.13-win-x64.zip",
+              "sha256": "7b28855a3e7fe0d814902cebe87b0603021c2133281cfed2045ac797eb696833",
+              "size_bytes": 36290501
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.13-win-arm64.zip",
+              "sha256": "861e6dff63a2d9854fc0e95dbabcbf13bc7b1f40ccfb7b820800cc115f870dbf",
+              "size_bytes": 34760571
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.13-linux-x64.zip",
+              "sha256": "98bbd451309efa25ca54d43cd4472c760f08dc50ced9e3abd5e9d68c7002439a",
+              "size_bytes": 36387494
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.13-linux-arm64.zip",
+              "sha256": "7112044ee514f69a62d74d4170c9bc8fd6b68021435f7d1257b1b16b8c9ded16",
+              "size_bytes": 34229214
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.13-osx-x64.zip",
+              "sha256": "cd7651875449f1936bb30423b841c701e438a74f2d1aebf973f751e2395744c3",
+              "size_bytes": 35417289
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.13-osx-arm64.zip",
+              "sha256": "9451a585dcf8881a0aecd174592aae963fb62c7e4d57195dd9f7ae7cb5bedbf6",
+              "size_bytes": 33176824
+            }
+          }
+        },
+        {
+          "version": "2.0.12",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-11T07:51:14Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.12-win-x64.zip",
+              "sha256": "0a4428fc5a6e2f1c701a0bdf44cdaddacf95e3b6aad8807556b19bf685f236a9",
+              "size_bytes": 36286658
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.12-win-arm64.zip",
+              "sha256": "fcc5ea05949e12c48cd1894d15453242613e84561b28c440d70b776e2fc9173d",
+              "size_bytes": 34756993
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.12-linux-x64.zip",
+              "sha256": "8d7d57548f55076c7a3160b943b7fda2cd96c1627a4bdd390044fe373e537285",
+              "size_bytes": 36383515
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.12-linux-arm64.zip",
+              "sha256": "83cc3c3eea11f860bd2b4b90c295cb9f5d2b5abfe603949abf6983071b056575",
+              "size_bytes": 34225079
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.12-osx-x64.zip",
+              "sha256": "8f65dbc79f50153cca2764c65d20bdd801ebda7116c13311b63b43aaec4f5b96",
+              "size_bytes": 35413350
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.12-osx-arm64.zip",
+              "sha256": "8a678b878696dc43a0eb3a64d5839e0c741c13dbe8ddfdf987e5c3bf720f4b21",
+              "size_bytes": 33172619
+            }
+          }
+        },
+        {
+          "version": "2.0.11",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-10T06:14:41Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.11-win-x64.zip",
+              "sha256": "fbb4ff75c97309730e966508eb5225e1981d6b171efa7ae85ee828f8b6f39335",
+              "size_bytes": 36288383
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.11-win-arm64.zip",
+              "sha256": "91f919fd87e884766c6c6472c52c38291823f41914f95947495eb39b3fbadbbb",
+              "size_bytes": 34758426
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.11-linux-x64.zip",
+              "sha256": "23946e4970e0318c52e23e0411cd3a9eb2110109ba0506926b842a32202183fd",
+              "size_bytes": 36385359
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.11-linux-arm64.zip",
+              "sha256": "5442b9dc0ef4e65919151c82c76ba7af706ebbf66f07d8336ae601f81d857082",
+              "size_bytes": 34226802
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.11-osx-x64.zip",
+              "sha256": "95517782dd09ee40a5c987c5f84b4087978d1999d9b8654f39bcd0b3f1f99364",
+              "size_bytes": 35415155
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.11-osx-arm64.zip",
+              "sha256": "ea8a05fd1e5fbd46b614cdbb95435570503ba38ec4c4ceaafb001f3c6ca24321",
+              "size_bytes": 33174367
+            }
+          }
+        },
+        {
+          "version": "2.0.10",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-06T11:52:08Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.10-win-x64.zip",
+              "sha256": "f108aea799f0a0e7fb4872615414ffb47d5a0d0b32e28393c9a6ad3e115c2842",
+              "size_bytes": 36286398
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.10-win-arm64.zip",
+              "sha256": "854e6260f58972f0d79f1c91c2ed1b5dd867331dd14475c15b49e90aa31ed5db",
+              "size_bytes": 34756329
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.10-linux-x64.zip",
+              "sha256": "a4dc33cab7d230c87a55e530aa77a31dfa3b8e48be472d464993df06f7a02f69",
+              "size_bytes": 36382944
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.10-linux-arm64.zip",
+              "sha256": "5f8594b779d68b5bc571592b53d9b8e15d210c4ec2cebd0bfffdc4988ad047f8",
+              "size_bytes": 34224986
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.10-osx-x64.zip",
+              "sha256": "d06f5ad23456400e3059f7436f18b7750c74b7ece3d15f6672697fa053b872fe",
+              "size_bytes": 35412735
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.10-osx-arm64.zip",
+              "sha256": "f1eed2832320f19542517b1a8600478f2000f6b4b66cb8e7c116772bafb66c5b",
+              "size_bytes": 33172500
+            }
+          }
+        },
+        {
+          "version": "2.0.9",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-06T08:06:21Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.9-win-x64.zip",
+              "sha256": "8ea7d6ac339396d04c39e320b03f09a44bed6dee1740dc74fe7011636fcc477f",
+              "size_bytes": 36269500
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.9-win-arm64.zip",
+              "sha256": "f069125990f42f869e3217d0a711685592c2477b85f137191cf4f0884624a2b3",
+              "size_bytes": 34741755
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.9-linux-x64.zip",
+              "sha256": "fa8157af9840600c5f50ed12b776fe83fe0f412c80b8e4870f40da4a9428cb07",
+              "size_bytes": 36365878
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.9-linux-arm64.zip",
+              "sha256": "914d17ffaa94c1d3b6642a7439ff7335747ee69bbcfb287643f518f501b551ab",
+              "size_bytes": 34209074
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.9-osx-x64.zip",
+              "sha256": "05bc7e441a7588ebc265aef34b9500a442ec216bdbd95bf75e33c0554116fcb8",
+              "size_bytes": 35395660
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.9-osx-arm64.zip",
+              "sha256": "1c8709c4ad401e7594f509615f086ec1c801049c57087626db200c7f3e4c53e6",
+              "size_bytes": 33156649
+            }
+          }
+        },
+        {
+          "version": "2.0.8",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-05T21:20:30Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.8-win-x64.zip",
+              "sha256": "0c8471f8607b5c6ca01fed6a180acb24a6624556e312ac77f8f4ef934fa64a3f",
+              "size_bytes": 36269096
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.8-win-arm64.zip",
+              "sha256": "0692ecd455f5f68234e5427d66b0de87b2142bc8c2cede3d79df732a013afe96",
+              "size_bytes": 34741273
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.8-linux-x64.zip",
+              "sha256": "3793edef5147dc20b4fd7f14866dbdbd3f3000070216be37362cc5765cb334ec",
+              "size_bytes": 36365496
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.8-linux-arm64.zip",
+              "sha256": "0fc34dfbd692ede62ee9cf60525957485251a9e1cdd3638ef5ea4910fe74c0c4",
+              "size_bytes": 34208687
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.8-osx-x64.zip",
+              "sha256": "c8b6970c7ee476eea259e2279b5ec16b812513b0d5434d470c9e1f361b7b7dbe",
+              "size_bytes": 35395303
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.8-osx-arm64.zip",
+              "sha256": "3367275fcef352119cf7576737b6a8dc8d50f39b0da4530978e8c05ca3ae2bf5",
+              "size_bytes": 33156294
+            }
+          }
+        },
+        {
+          "version": "2.0.7",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-05T17:09:32Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.7-win-x64.zip",
+              "sha256": "7181ae81ca748646e463dc07017cfdaba30fcfee27d4ff1079690dc5a42b5632",
+              "size_bytes": 36217181
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.7-win-arm64.zip",
+              "sha256": "e5ead06f1fafb2dc253f0b9131a58634c33fbc2795f9d40ee9bdd917ba71936e",
+              "size_bytes": 34690103
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.7-linux-x64.zip",
+              "sha256": "b24bfbd365b69e4e9e6afc36a377352a11c50f7afb746e2892e52f171e5fb10c",
+              "size_bytes": 36313088
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.7-linux-arm64.zip",
+              "sha256": "fcb52633e0bd4594fb14ae24db4b6f22dff548faec029314b8b7d5cd9b599655",
+              "size_bytes": 34157861
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.7-osx-x64.zip",
+              "sha256": "acc9cb63e1aa938c93d50ac733d82dfecc23953df607ca8f2ddc2bcf5cd76a29",
+              "size_bytes": 35342824
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.7-osx-arm64.zip",
+              "sha256": "93f4b432ae3d725a0757cff50d9354ed4d2f574e5ab3f6f296565e8cb09b58df",
+              "size_bytes": 33105427
+            }
+          }
+        },
+        {
+          "version": "2.0.6",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-04T03:51:37Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.6-win-x64.zip",
+              "sha256": "2cfb0506394d3fc3dd51c6e2748f05398461c3e9f9f9dbb4f178728c9475c387",
+              "size_bytes": 36211604
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.6-win-arm64.zip",
+              "sha256": "1cabd0e473ef559f12b22dfc7c611a7734eb771cd8832d8abdc08f12c80ff9b7",
+              "size_bytes": 34684823
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.6-linux-x64.zip",
+              "sha256": "13c0d44ddc4dc334a7589a019f49f6d3063bfdce81ee998703a1ee014940474c",
+              "size_bytes": 36307340
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.6-linux-arm64.zip",
+              "sha256": "cc5d3c9ad439d64009749e5a65960f447115eb772eacef694a80c190c63508bb",
+              "size_bytes": 34152459
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.6-osx-x64.zip",
+              "sha256": "d324e42f283807dce6e5bea4ed716f78712349e1dc4964c62130c28b27d3085e",
+              "size_bytes": 35337095
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.6-osx-arm64.zip",
+              "sha256": "a43a5aa38f72cb66c5293fbd956566e01a712032a0bf1364cd48a6d929f4c17d",
+              "size_bytes": 33100001
+            }
+          }
+        },
+        {
+          "version": "2.0.5",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-01T02:24:28Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.5-win-x64.zip",
+              "sha256": "6770c412752eafc775148c9e095a1e6403c63994bb0a8d1246ef30250a9352b9",
+              "size_bytes": 36201212
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.5-win-arm64.zip",
+              "sha256": "7c5a3940827d08bf28bbb9475f7f693db9cea9802857b0e6b111d111e1913ede",
+              "size_bytes": 34674998
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.5-linux-x64.zip",
+              "sha256": "556977d3746701b188aee3caf786d04d1d52a844cbfda01e6dc4debd4192a0de",
+              "size_bytes": 36296595
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.5-linux-arm64.zip",
+              "sha256": "c88b512c20f18a145d2267cba9f59c27a55afeb7ef0cf1f01de1252d0981dbd8",
+              "size_bytes": 34141987
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.5-osx-x64.zip",
+              "sha256": "a261d64b91a5089fb960dacdc916f7998c8c65f42c15d29cc8149126f44ed5b6",
+              "size_bytes": 35326357
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/peer-speedtest-2.0.5-osx-arm64.zip",
+              "sha256": "92b35761f75124d49c4a8107192b481ced53bb3f07008c5e69f68ab9c3209b42",
+              "size_bytes": 33089490
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "remote-easytier",
+      "name": "EasyTier 服务器管理",
+      "name_en": "EasyTier Server Manager",
+      "version": "1.0.13",
+      "author": "EasyTier Extension",
+      "description": "通过 SSH 管理 Linux 服务器上的 EasyTier：安装 / 更新核心，用与主程序相同的表单编辑网络配置，保存后重启服务（开机自启），查看状态与日志",
+      "description_en": "Manage EasyTier on Linux servers over SSH: install or update the core, edit the network config with the same form as the main app, restart the service after saving (starts at boot), and view status and logs",
+      "icon": "🖥️",
+      "category": "网络工具",
+      "tags": [
+        "无需网络"
+      ],
+      "min_host_version": "3.2.0",
+      "homepage": "https://github.com/0511150/Easytier-With-Extension/blob/main/plugins/RemoteEasyTier/README.md",
+      "platforms": [
+        "win-x64",
+        "win-arm64",
+        "linux-x64",
+        "linux-arm64",
+        "osx-x64",
+        "osx-arm64"
+      ],
+      "packages": {
+        "win-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.13-win-x64.zip",
+          "sha256": "e16bbe91e2e4deea2ac4a065e53e5ce4746d1b504accb61d206c0409a4d40bb3",
+          "size_bytes": 3052239
+        },
+        "win-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.13-win-arm64.zip",
+          "sha256": "91231ac948d212fdae05518fc602eb7dff8a6d455252dbdcb017501ed30e425d",
+          "size_bytes": 3052240
+        },
+        "linux-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.13-linux-x64.zip",
+          "sha256": "f76c1262293c269270b2195167f33e4f12fe2df53de6b2b1a218a6adb0ce0006",
+          "size_bytes": 3052239
+        },
+        "linux-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.13-linux-arm64.zip",
+          "sha256": "cd71f1b59382c5fc362997c986541aaefe52d3f432f8f3a94d83113776a13cca",
+          "size_bytes": 3052238
+        },
+        "osx-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.13-osx-x64.zip",
+          "sha256": "83960b47c4c15f0d19a0828390b94be1fb6c0446b6e62908bc7ec7a93dc7c4bf",
+          "size_bytes": 3052238
+        },
+        "osx-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.13-osx-arm64.zip",
+          "sha256": "dcb3c7218021ade1f1e00e570d6607312135c15f27b704677bc4341a01c7605c",
+          "size_bytes": 3052240
+        }
+      },
+      "published_at": "2026-12-20T17:03:09Z",
+      "history": [
+        {
+          "version": "1.0.12",
+          "min_host_version": "2.2.15",
+          "published_at": "2026-12-14T03:39:02Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.12-win-x64.zip",
+              "sha256": "71b0c236c9ae02f44d2b7d321905343098d2b86f4fa74cd4bfcda656dcfb3b7f",
+              "size_bytes": 42959971
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.12-win-arm64.zip",
+              "sha256": "20bfcc11980e2f36f238938387a34ebf8977b6d9ca27b2d11c5d5ba01217d37b",
+              "size_bytes": 41103385
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.12-linux-x64.zip",
+              "sha256": "14a8a055a4cae308f13542cb2bfb3d00c5d11eca34ab61238d722f49684163a4",
+              "size_bytes": 43081661
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.12-linux-arm64.zip",
+              "sha256": "d38c94c0775af0008162434e888ff852df0228fff232ae2db5014787ca9eedba",
+              "size_bytes": 40570888
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.12-osx-x64.zip",
+              "sha256": "896750272e8bb24a494cee2fbf11daa190b9b0a86b1cb7e2bb21cb2e8903267b",
+              "size_bytes": 42111416
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.12-osx-arm64.zip",
+              "sha256": "7a8483a041afa4ae0420c2448735d2efc124ff4f954d89ef1303f4950e1be77b",
+              "size_bytes": 39519886
+            }
+          }
+        },
+        {
+          "version": "1.0.11",
+          "min_host_version": "2.2.15",
+          "published_at": "2026-12-12T19:11:51Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.11-win-x64.zip",
+              "sha256": "a617b486e15d9b0e7ea46c1bce144ee5be74d812a969bb61e89bf0dd77a09f09",
+              "size_bytes": 42958499
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.11-win-arm64.zip",
+              "sha256": "e4ab91ff073cccdcb546c1e8120bec05e40ba5928abf10b3c70fb50993dbc6e8",
+              "size_bytes": 41102264
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.11-linux-x64.zip",
+              "sha256": "5b8aeccb2239af0d8290b8ac097dd5ef9494a297af741a63c776304972f5b097",
+              "size_bytes": 43080145
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.11-linux-arm64.zip",
+              "sha256": "3e55d3c9fd0be57bfc56ad5a60607f1f1fcbaa6cad16ab283beb43a531a4dcdb",
+              "size_bytes": 40569542
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.11-osx-x64.zip",
+              "sha256": "160b6643c1b11e861d374ab50ecbfda8c013581394e06e8619ad80ee83b7f6cf",
+              "size_bytes": 42109903
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.11-osx-arm64.zip",
+              "sha256": "8223ea3a93208c8d90027fba1ae6936e6255881b29a7990f2bfffcdfc1b4961f",
+              "size_bytes": 39518530
+            }
+          }
+        },
+        {
+          "version": "1.0.10",
+          "min_host_version": "2.2.15",
+          "published_at": "2026-12-10T06:23:26Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.10-win-x64.zip",
+              "sha256": "ef0d62c9f3f7abdac6c3a07b5eef0dae72b2af1a1e47610df4570402adbd42cb",
+              "size_bytes": 42954483
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.10-win-arm64.zip",
+              "sha256": "43a4475c9370d5d9b912e88d4febc7175a9ace1890733fa3c699b95ff46ccba9",
+              "size_bytes": 41098723
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.10-linux-x64.zip",
+              "sha256": "2e75477da09868d595c7af36c66fde729589f34291eae2da04535ba52db39e75",
+              "size_bytes": 43076513
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.10-linux-arm64.zip",
+              "sha256": "3eeb236320d399953a3b2faa3c914ffa0fcde8d4ae7238b8df73935f90ab7dcc",
+              "size_bytes": 40566011
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.10-osx-x64.zip",
+              "sha256": "363c41322f7194b0b778317445c355982c68bc62d8aad687c23af0f037885277",
+              "size_bytes": 42106249
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.10-osx-arm64.zip",
+              "sha256": "dec7de4d2c9d2a217193bd62bb3f22ec66c082a9888f1f313cbcfa66a982ac8f",
+              "size_bytes": 39514996
+            }
+          }
+        },
+        {
+          "version": "1.0.9",
+          "min_host_version": "2.2.15",
+          "published_at": "2026-12-09T00:49:15Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.9-win-x64.zip",
+              "sha256": "3447498f932bba59a848b115732da567223bacd57bac78010c739088ee913ab0",
+              "size_bytes": 42954093
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.9-win-arm64.zip",
+              "sha256": "d92f4848613bc3735e3f249bba203433cfc5feb66ae5989099bdb4e212a50ddf",
+              "size_bytes": 41098323
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.9-linux-x64.zip",
+              "sha256": "5e7efbbc92b95064d903d9723c0c971e1eb24534e04128c0e54954da78f68a5b",
+              "size_bytes": 43076101
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.9-linux-arm64.zip",
+              "sha256": "f96a5ea87308fc7bdba0b1cbfa7dec8f76123490a83108a811a2b001449537ed",
+              "size_bytes": 40565559
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.9-osx-x64.zip",
+              "sha256": "94acb6103d70963d37ebf110b098cca2538dedf7bd8ffa58b94d28473effdb48",
+              "size_bytes": 42105867
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.9-osx-arm64.zip",
+              "sha256": "2310141c1eb49cb5cd50809c1cce30927fbdcdc75d0a65804c40f1dcac209752",
+              "size_bytes": 39514547
+            }
+          }
+        },
+        {
+          "version": "1.0.8",
+          "min_host_version": "2.2.15",
+          "published_at": "2026-12-08T18:23:34Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.8-win-x64.zip",
+              "sha256": "eea3c7a3484f845fb38864f42de75b07e20274c052696abe253f448caf9a104f",
+              "size_bytes": 42952054
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.8-win-arm64.zip",
+              "sha256": "575dbfd6b858b0fd985d3fc4d1166e2365de96667263427b1949256141e536bc",
+              "size_bytes": 41096545
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.8-linux-x64.zip",
+              "sha256": "02f20d02781ef01cbcd779dd23e2a4f8454e482230a7bb263abcd22c1bd1fb56",
+              "size_bytes": 43074028
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.8-linux-arm64.zip",
+              "sha256": "498044c3a1385738e6e4455c57d23d294566172ec6afacbe8e4a358744c31583",
+              "size_bytes": 40563898
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.8-osx-x64.zip",
+              "sha256": "942f7cfbccfefcbebd2f09376661dc30f37f47061b980d1e3e118f13837e0b14",
+              "size_bytes": 42103805
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.8-osx-arm64.zip",
+              "sha256": "68e9faaa2d8f28d232b14c8bc1961f1fffdb82a45a8e82aa747aca33059f732e",
+              "size_bytes": 39512871
+            }
+          }
+        },
+        {
+          "version": "1.0.7",
+          "min_host_version": "2.2.15",
+          "published_at": "2026-12-08T01:39:22Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.7-win-x64.zip",
+              "sha256": "0f074c00500850ee4f2c87bb79b2a61fcde185888308a17a5d28ea92679c779d",
+              "size_bytes": 42945471
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.7-win-arm64.zip",
+              "sha256": "1d1195ce4c5931f49f7484aff20ee973b2261bec517aa69af7dce501952de0d2",
+              "size_bytes": 41090473
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.7-linux-x64.zip",
+              "sha256": "4f9b360299923d5c0f5ce31d8cbd0f15a7888943a247905f7e88839ceccd0e3d",
+              "size_bytes": 43067778
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.7-linux-arm64.zip",
+              "sha256": "e5569a1fb220521870673edc9658f92c691ebaad95a8315b51b4423794b5db76",
+              "size_bytes": 40557401
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.7-osx-x64.zip",
+              "sha256": "544c3a330100b25bdc8eafa125b01c7b405c0dd3a3412a7ded2a3eb5faaa29d1",
+              "size_bytes": 42097528
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.7-osx-arm64.zip",
+              "sha256": "51df58cc3beedc2d915e7810d0ef6e0c609b777ee4c4893b66ec7758ea924661",
+              "size_bytes": 39506356
+            }
+          }
+        },
+        {
+          "version": "1.0.6",
+          "min_host_version": "2.2.15",
+          "published_at": "2026-12-06T08:06:21Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.6-win-x64.zip",
+              "sha256": "1336a4cc7f28f75d04649f5aac630d58d233865e97d9b47bad05d5c69778171f",
+              "size_bytes": 42930786
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.6-win-arm64.zip",
+              "sha256": "0288a9e0ee39639507ceb1ac107495d530a27968215c95e8e4ec819562733be7",
+              "size_bytes": 41077024
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.6-linux-x64.zip",
+              "sha256": "52431beba32801bbbc26019a3d1dbfd224b47301b4eb78ede83000583e56c2ad",
+              "size_bytes": 43052738
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.6-linux-arm64.zip",
+              "sha256": "8cf55b82f283802000d5d5a3804a67ec31d2f454419cd24d696b9af6d810aed0",
+              "size_bytes": 40543246
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.6-osx-x64.zip",
+              "sha256": "70d21711d3020ae54bebc7dcbf94b1dd6dcd0419b243e291b360365eb2768efc",
+              "size_bytes": 42082553
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.6-osx-arm64.zip",
+              "sha256": "e8c4c5a09326c357ddcff923300affe7edca99f8bcf1c84403e0534fdc9ee059",
+              "size_bytes": 39492233
+            }
+          }
+        },
+        {
+          "version": "1.0.5",
+          "min_host_version": "2.2.15",
+          "published_at": "2026-12-05T21:20:30Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.5-win-x64.zip",
+              "sha256": "641a23b61704420c5768f56cc26a790fd096f7cf0137e8d39127f89b32944fa9",
+              "size_bytes": 42928385
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.5-win-arm64.zip",
+              "sha256": "8b0cfe895bc956ebd5926d313eda7afd4dd33e150dd1fe04f1eef3233bc35929",
+              "size_bytes": 41074475
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.5-linux-x64.zip",
+              "sha256": "4d062375611d615e6759b59d1e4feb941dbe57bbf84c3ba951ef2257c87cf5c4",
+              "size_bytes": 43050157
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.5-linux-arm64.zip",
+              "sha256": "29ca8c5634a99b3f5be3d99829aff8dfd1b251446997c4ca5da192553de68df3",
+              "size_bytes": 40540809
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.5-osx-x64.zip",
+              "sha256": "68888d449a37e44ed6327d546c55f75627a4b3ee52531f1e011a4b14da101d0b",
+              "size_bytes": 42079965
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.5-osx-arm64.zip",
+              "sha256": "492403330bd56b0b4fc1c08dbcfb9b7898b9f0a9da328f17660305d20fdd7ef7",
+              "size_bytes": 39489835
+            }
+          }
+        },
+        {
+          "version": "1.0.4",
+          "min_host_version": "2.2.15",
+          "published_at": "2026-12-05T17:09:32Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.4-win-x64.zip",
+              "sha256": "9581780ba98e8d1d1c6166757f8217e8f3dcdf68178e1cec3d4d90c7658773c0",
+              "size_bytes": 42880410
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.4-win-arm64.zip",
+              "sha256": "483ef5efb752669cdc8e54dc229d84fa5724ec9668540a22f839e55b0ec16f4a",
+              "size_bytes": 41027040
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.4-linux-x64.zip",
+              "sha256": "460730b288e4032db68717ed98e1290ad0cf42aa660d941aebe62e056b828367",
+              "size_bytes": 43002224
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.4-linux-arm64.zip",
+              "sha256": "554f6604c012c5cbd14d32fe3fe76e735ee66913f504c720f57e28674efe84fd",
+              "size_bytes": 40493352
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.4-osx-x64.zip",
+              "sha256": "a227a17525b3c64953a516098c8051864c823564d1b37ca3426fb97e009796a5",
+              "size_bytes": 42031959
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.4-osx-arm64.zip",
+              "sha256": "5ae372d0bc4ad6cdb69546c3b06345dcfc26fba060b62f49ca15089e0415d176",
+              "size_bytes": 39442381
+            }
+          }
+        },
+        {
+          "version": "1.0.3",
+          "min_host_version": "2.2.14",
+          "published_at": "2026-12-05T09:58:52Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.3-win-x64.zip",
+              "sha256": "6791909a4bd55ba0e9bc3668d2b359d5d6a959381f5d1046f724effd4325880a",
+              "size_bytes": 42879037
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.3-win-arm64.zip",
+              "sha256": "d6ba56f2127f32b734979d09aeeae7780a1688b1082abefe00e8a1ecdc0b520d",
+              "size_bytes": 41025986
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.3-linux-x64.zip",
+              "sha256": "e7f8356bc34c1bae9d9f857281ab0365482249a3423c7bbde98bd8506a5578a1",
+              "size_bytes": 43000740
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.3-linux-arm64.zip",
+              "sha256": "8e8b6d9ed7c002d5da03b5f71261a4e769f7a1fae45e835b0b7ebc9e37b5f142",
+              "size_bytes": 40492088
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.3-osx-x64.zip",
+              "sha256": "edfbaefbd6c1c5bb5d3246fbb65716aa6388cece6154d6bd53212c4d92f91b35",
+              "size_bytes": 42030465
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/remote-easytier-1.0.3-osx-arm64.zip",
+              "sha256": "76ec80fe9b1463c433676e22b7292873657f8c489b20370cbdb4915781c77bb7",
+              "size_bytes": 39441101
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "screen-share",
+      "name": "屏幕共享",
+      "name_en": "Screen Share",
+      "version": "3.0.6",
+      "author": "EasyTier Extension",
+      "description": "基于 EasyTier 虚拟局域网的低延迟多人屏幕共享插件，支持程序/屏幕缩略图选源、系统音频同步与远程键鼠协助",
+      "description_en": "Low-latency screen sharing for multiple viewers over the EasyTier virtual LAN, with app/screen thumbnail source picking, system audio sync and remote keyboard/mouse assistance",
+      "icon": "🖥️",
+      "category": "远程协作",
+      "tags": [
+        "公用网络"
+      ],
+      "min_host_version": "3.2.2",
+      "homepage": "https://github.com/0511150/Easytier-With-Extension/blob/main/plugins/ScreenShare/README.md",
+      "platforms": [
+        "win-x64",
+        "win-arm64",
+        "linux-x64",
+        "linux-arm64",
+        "osx-x64",
+        "osx-arm64"
+      ],
+      "packages": {
+        "win-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.6-win-x64.zip",
+          "sha256": "2b49ad5f5373b0378d37db7d1c3e659da4530e7b4839200d6cc11c0e95f267a1",
+          "size_bytes": 1372285
+        },
+        "win-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.6-win-arm64.zip",
+          "sha256": "55c46f1962b4f8bd6260960b48f3af4eb04a554b3a0548238d8188311a1338b1",
+          "size_bytes": 1372288
+        },
+        "linux-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.6-linux-x64.zip",
+          "sha256": "074cf3906ae714e3bf7373190df6ae04ca7bc420aeffc19ca0f498f0e900780e",
+          "size_bytes": 605564
+        },
+        "linux-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.6-linux-arm64.zip",
+          "sha256": "b45b8fa1db8840b3e680cbf0b79b9d5c2d7a41c6cb6cc3edf7b65163c56f825a",
+          "size_bytes": 605578
+        },
+        "osx-x64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.6-osx-x64.zip",
+          "sha256": "f9b982f35588802c47212f3951dd466448226b5a5010913186e982d3333075ab",
+          "size_bytes": 605569
+        },
+        "osx-arm64": {
+          "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.6-osx-arm64.zip",
+          "sha256": "4c3ecf0c162bb2def1fe079d6c6612aafd7a14d8a59809ec3251d5755937b7fa",
+          "size_bytes": 605576
+        }
+      },
+      "published_at": "",
+      "history": [
+        {
+          "version": "3.0.5",
+          "min_host_version": "3.2.2",
+          "published_at": "",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.5-win-x64.zip",
+              "sha256": "b6d37ef0edceae10618b5e4a8e7280afdc4c87b2b2b7043014bb4cf405243f42",
+              "size_bytes": 1372105
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.5-win-arm64.zip",
+              "sha256": "ab29577cd29c5cb90666436330619aae410d6e15d4f4bbb07305703002e28387",
+              "size_bytes": 1372105
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.5-linux-x64.zip",
+              "sha256": "eff6d9bf61b6e7504a1d4bbf37aefe2f9857639cab2f29962fcf594184848e8d",
+              "size_bytes": 605429
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.5-linux-arm64.zip",
+              "sha256": "12b98da2903b54652d7a582dbe6807edd607b932f1dc3c663600e61dc9a65c05",
+              "size_bytes": 605439
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.5-osx-x64.zip",
+              "sha256": "7c09af71df541de70ac86fec7a234252593a73bca6a9201df3aa6f7616dd0243",
+              "size_bytes": 605434
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.5-osx-arm64.zip",
+              "sha256": "d89355b90e418592137a9b7b9fa448238f0854417680b6784db5d889c1626e89",
+              "size_bytes": 605441
+            }
+          }
+        },
+        {
+          "version": "3.0.4",
+          "min_host_version": "3.2.2",
+          "published_at": "",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.4-win-x64.zip",
+              "sha256": "50fea04dbc508f372367a9a5dc20905524755fdb137f29268096124fe074b7a4",
+              "size_bytes": 1371330
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.4-win-arm64.zip",
+              "sha256": "0bcd567c07c54ac0d244e73e8f0cc35a2ac965a23733fc83a68f82a9dd55a249",
+              "size_bytes": 1371331
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.4-linux-x64.zip",
+              "sha256": "4c21529c59b0157e756fbbc8a0f5ea52496d56d74a3823541c27f7a64e20826c",
+              "size_bytes": 604611
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.4-linux-arm64.zip",
+              "sha256": "704578fc8aba9d98b8dabf0314f4a0a8af3bcd5e1bd0cbcf9e1140f0bc433fd2",
+              "size_bytes": 604620
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.4-osx-x64.zip",
+              "sha256": "679905cac4731e87ed4f41ee8ac20d605152e07492e8a1345b47bff8f9b8082d",
+              "size_bytes": 604618
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.4-osx-arm64.zip",
+              "sha256": "17092d152adc0800540108454f930d33abbf919630da1353fe6f464dad59be8e",
+              "size_bytes": 604622
+            }
+          }
+        },
+        {
+          "version": "3.0.3",
+          "min_host_version": "3.2.2",
+          "published_at": "2026-12-21T08:43:58Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.3-win-x64.zip",
+              "sha256": "2e8dbd0c1b8554a2bc8bbbd6419efbac2a1daf24178ebe8de9293eccb45a7a54",
+              "size_bytes": 1420350
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.3-win-arm64.zip",
+              "sha256": "217e3d01bcb9c6c23c75e4eacfe316bae7d639344985d1ad439ce1d08a16aba0",
+              "size_bytes": 1420348
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.3-linux-x64.zip",
+              "sha256": "979d5a4d5af660a7d7b2436029d8e8e9e2a2f06c62c453758a4801ed4104b876",
+              "size_bytes": 63797894
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.3-linux-arm64.zip",
+              "sha256": "203bbff26047c41d82098e9f50b912535f854dd44cb70e1d309d0d4b4cc183b0",
+              "size_bytes": 58476484
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.3-osx-x64.zip",
+              "sha256": "405efeecb7e8e19f285b31d23940e58b40481b84cad9e0696a252a6409ff4c64",
+              "size_bytes": 25986784
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.3-osx-arm64.zip",
+              "sha256": "f480c402cc80cab978417be05dda0c3634f70be53aa17b57172bf1d3fbff5542",
+              "size_bytes": 19864272
+            }
+          }
+        },
+        {
+          "version": "3.0.2",
+          "min_host_version": "3.2.2",
+          "published_at": "2026-12-21T07:47:31Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.2-win-x64.zip",
+              "sha256": "008a1ab5337d23d5c75a5242a1f2ddd415d02c10dcc315817577c49e1a37a14b",
+              "size_bytes": 1437608
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.2-win-arm64.zip",
+              "sha256": "b2487ca1386d0f5cac5ca35842b2858f79f99caa12d8fd50a3258d2198243b43",
+              "size_bytes": 1437607
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.2-linux-x64.zip",
+              "sha256": "0b97862d3f7d17ebe48d83410ba7f886a3ecf26dbf236f19a99c9bba7f1a1cb7",
+              "size_bytes": 63797448
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.2-linux-arm64.zip",
+              "sha256": "b256ed4feb3314129bb166a055cbb11ced5745f1478b56e7b8dc2dc13d59767d",
+              "size_bytes": 58476039
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.2-osx-x64.zip",
+              "sha256": "4756bceb8f04653a7c66a77a417bd10622658d14ab386ab2fcc893d70ef6206a",
+              "size_bytes": 25986333
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.2-osx-arm64.zip",
+              "sha256": "7b2ae67431445a7073b7d0b47f9ed51c7e8b0f24986132ac1cc16667f923c26c",
+              "size_bytes": 19863827
+            }
+          }
+        },
+        {
+          "version": "3.0.1",
+          "min_host_version": "3.2.0",
+          "published_at": "2026-12-20T17:03:09Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.1-win-x64.zip",
+              "sha256": "532c3d77f0639c77b8b616c2286b3b6feef8f053f30af51803e39623116beae5",
+              "size_bytes": 1113776
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.1-win-arm64.zip",
+              "sha256": "e889260d7dbfaac010183281dea1650aac0382baeee9797ab52b0f60d9a99e2c",
+              "size_bytes": 1113776
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.1-linux-x64.zip",
+              "sha256": "e0ee315b9ecf315846d8e68d654b9147b01da3ebf08a95bc6e87ad3b053bd81b",
+              "size_bytes": 63797410
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.1-linux-arm64.zip",
+              "sha256": "7155520bb0fefe78eb25ff64a1c67c9f1c12d066f3b86f1cfa4a65eb48706ed7",
+              "size_bytes": 58476003
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.1-osx-x64.zip",
+              "sha256": "cb6f6bb57e6ab70b9fc668f184cba8448f030f6cdcc6fb76e114777a25a657ca",
+              "size_bytes": 25986297
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.1-osx-arm64.zip",
+              "sha256": "f319ec972e7ffd000ff5d9f3a384a1aee6a6ec0da303123c21902fe1fea0b95c",
+              "size_bytes": 19863791
+            }
+          }
+        },
+        {
+          "version": "3.0.0",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-20T12:01:57Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.0-win-x64.zip",
+              "sha256": "0128978c89413485c9eabafdd446c4f994169cca32a0e41e28099149fb130978",
+              "size_bytes": 39369041
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.0-win-arm64.zip",
+              "sha256": "b85da9061d1993b82f45ea4a659984cde4a63026220ac36d977d905665906457",
+              "size_bytes": 37708718
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.0-linux-x64.zip",
+              "sha256": "82fd26881ebf5c433758949770892e92cf35f59921842d5c139c671cd4b05c07",
+              "size_bytes": 101013567
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.0-linux-arm64.zip",
+              "sha256": "766b000c1560f8b5b83893a8a2043472e9a9aeb2e720ca8490366f2299901f27",
+              "size_bytes": 93456563
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.0-osx-x64.zip",
+              "sha256": "3f4c952ef1beaafe2bf4e3a1f0326ff38d4f8a53ccdf048950f677744cf0e1cb",
+              "size_bytes": 62230027
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-3.0.0-osx-arm64.zip",
+              "sha256": "32fb06ca5c86ffa69f1827d24e940320f8480e773a558dfbc19695fd81b7793f",
+              "size_bytes": 53788598
+            }
+          }
+        },
+        {
+          "version": "2.0.37",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-14T03:39:02Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.37-win-x64.zip",
+              "sha256": "9a2af5d842d3aa41e7f335eb12c355e88774ebbdb7792dc851e1b844e7fcc5d0",
+              "size_bytes": 39359657
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.37-win-arm64.zip",
+              "sha256": "486d37e80ed3d7f0369df6d5c36c3179cc7510a6c1f6269dfc88f0e9737d6351",
+              "size_bytes": 37698501
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.37-linux-x64.zip",
+              "sha256": "7689bf15816063994558274a6481b4554607a666e0bae115dc3d3925758d65d8",
+              "size_bytes": 100857105
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.37-linux-arm64.zip",
+              "sha256": "b137e3a39799b64bd8d34ba9267ade1b47fedbe14bf4151d6826a94769408174",
+              "size_bytes": 93308071
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.37-osx-x64.zip",
+              "sha256": "c59e95b614047ec51d43532f402a83e18b044f7be7ae117e7c44935fdda85fa2",
+              "size_bytes": 62209397
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.37-osx-arm64.zip",
+              "sha256": "cb8c48c310e87e4bae5b92a672aa33bc55d67dadcf26405e3bc771ec5c74f00f",
+              "size_bytes": 53768735
+            }
+          }
+        },
+        {
+          "version": "2.0.36",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-12T19:11:51Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.36-win-x64.zip",
+              "sha256": "ccda0c7ee068e5849b0a95238c9d73589f2d0a7667cc34703169f53bf653190c",
+              "size_bytes": 39358453
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.36-win-arm64.zip",
+              "sha256": "67d16bc44375b99d1a6d6514914d98983f214c7f19b87a2675d846ff97ad0dd8",
+              "size_bytes": 37697936
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.36-linux-x64.zip",
+              "sha256": "09f26984cf44a6b9aa5d83841789f8e9bd5f0d52596cab7f7c09c352929d946e",
+              "size_bytes": 100855436
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.36-linux-arm64.zip",
+              "sha256": "9c58ab98891fbfeb88efcbb93fac9951cb3664d633ec1c13ea4e0e905ec83b18",
+              "size_bytes": 93309429
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.36-osx-x64.zip",
+              "sha256": "41f6c262d5d3c0e22e619dff670178fc12c39448f10100ce4390783312cb962f",
+              "size_bytes": 62208162
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.36-osx-arm64.zip",
+              "sha256": "1c5d585e80967474d33f053e6667d876164dc90471d7523b8921da7d5f72bc64",
+              "size_bytes": 53767699
+            }
+          }
+        },
+        {
+          "version": "2.0.35",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-12T14:48:30Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.35-win-x64.zip",
+              "sha256": "021243438a49b371782301b32c262d482cc39030dfb540cc3bf9c7316cca62d4",
+              "size_bytes": 39356184
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.35-win-arm64.zip",
+              "sha256": "fe67c5f049b5473811f7f6cbc4d713096a06351b8e2317ec1dcda712bf54f01b",
+              "size_bytes": 37695760
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.35-linux-x64.zip",
+              "sha256": "3078c42fe45ab8ecfa8037d7159a668d94e9ed537a915de1b024e401b56d0108",
+              "size_bytes": 100853180
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.35-linux-arm64.zip",
+              "sha256": "9b9a3abf87e0b35d9fc64c854cd824ab8198cf2835277386e2b5e00b528860b6",
+              "size_bytes": 93307198
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.35-osx-x64.zip",
+              "sha256": "5a6181b9b5749dee40e7ffa4cbf5021b66f54ee0513290f718b8c84f49d619b1",
+              "size_bytes": 62205801
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.35-osx-arm64.zip",
+              "sha256": "45d373aec4224bb9272164f0804a8d276ac8484b3bb8096805c75ae85dd524ae",
+              "size_bytes": 53765495
+            }
+          }
+        },
+        {
+          "version": "2.0.34",
+          "min_host_version": "2.0.0",
+          "published_at": "2026-12-11T16:14:06Z",
+          "packages": {
+            "win-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.34-win-x64.zip",
+              "sha256": "4e5fd6501c365e478b7a5475fd9612c03ef05e6529a572a38e945e863746c5dc",
+              "size_bytes": 39353650
+            },
+            "win-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.34-win-arm64.zip",
+              "sha256": "f01a0b8f8dc4b0733eb275aeee1beb4b39acff4c45a05e07ad634b660e20e820",
+              "size_bytes": 37693251
+            },
+            "linux-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.34-linux-x64.zip",
+              "sha256": "e70e98edcaef883958e842058ee152fa562d4fe46cbe4704cc3024e04de94800",
+              "size_bytes": 100821784
+            },
+            "linux-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.34-linux-arm64.zip",
+              "sha256": "319ba7d5bf0c8097bea8a1486ac5928cb834e9778118a04cee6c679e8bb24aab",
+              "size_bytes": 93278835
+            },
+            "osx-x64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.34-osx-x64.zip",
+              "sha256": "f2d584a1004153a539610cb8b514352ad3e1d365ff2cefae847740729c9ebb8f",
+              "size_bytes": 62202960
+            },
+            "osx-arm64": {
+              "download_url": "https://github.com/0511150/Easytier_Extension_v2_Registry/releases/download/packages/screen-share-2.0.34-osx-arm64.zip",
+              "sha256": "af5c25e79533388323db9c63548dc462e8fa4abb0ca3c9a681b0552b66533b22",
+              "size_bytes": 53762730
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

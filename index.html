@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>官方插件商店 - EasyTier with Extension</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #141416; color: #f3f4f6; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 36px 20px 64px; }
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .subtitle { color: #9ca3af; margin: 0 0 20px; font-size: 14px; }
+    .sub-box { background: #1b1b1e; border: 1px solid #2e2e35; border-radius: 10px; padding: 14px 16px; margin-bottom: 24px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .sub-url { font-family: ui-monospace, monospace; font-size: 13px; color: #c4b5fd; word-break: break-all; }
+    .btn { background: #7c5cff; color: #fff; text-decoration: none; border: none; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .btn-ghost { background: #27272e; color: #e5e7eb; border: 1px solid #3f3f4a; }
+    .app-only { background: #242131; color: #c4b5fd; border: 1px solid #443b6b; border-radius: 8px; padding: 7px 12px; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+    .card { background: #222226; border: 1px solid #2e2e35; border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+    .card-head { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .icon { width: 46px; height: 46px; border-radius: 10px; background: #2b2b34; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+    .meta { flex: 1; min-width: 200px; }
+    .meta h2 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge { font-size: 12px; background: #2d2647; color: #c4b5fd; padding: 2px 8px; border-radius: 999px; }
+    .cat { font-size: 12px; background: #27272e; color: #9ca3af; padding: 2px 8px; border-radius: 999px; }
+    .sub { font-size: 12.5px; color: #9ca3af; margin-top: 3px; }
+    .plats { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .plat { font-size: 11.5px; background: #1f2a2a; color: #7dd3c0; border: 1px solid #2f4a47; padding: 1px 8px; border-radius: 999px; }
+    .desc { margin: 12px 0 8px; font-size: 13.5px; color: #d1d5db; line-height: 1.5; }
+    .sha { font-size: 12px; color: #6b7280; word-break: break-all; }
+    footer { margin-top: 32px; font-size: 12.5px; color: #6b7280; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    a { color: #a78bfa; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>官方插件商店</h1>
+    <p class="subtitle">EasyTier with Extension 2.x 官方发布与审核的插件源（Windows / Linux / macOS）</p>
+    <div class="sub-box">
+      <div>
+        <div style="font-size:12px;color:#9ca3af;margin-bottom:4px;">插件中心订阅地址 (在客户端「来源管理」中添加此 URL)</div>
+        <div id="regUrl" class="sub-url">./registry.json</div>
+      </div>
+      <button class="btn btn-ghost" onclick="copyUrl()">复制订阅地址</button>
+    </div>
+    
+            <article class="card">
+              <div class="card-head">
+                <div class="icon">📋</div>
+                <div class="meta">
+                  <h2>剪贴板共享 <span class="badge">v2.0.25</span> <span class="cat">效率工具</span></h2>
+                  <div class="sub">EasyTier Extension</div>
+                  <div class="plats"><span class="plat">Win(x64)</span><span class="plat">Win(arm64)</span><span class="plat">Linux(x64)</span><span class="plat">Linux(arm64)</span><span class="plat">Mac(x64)</span><span class="plat">Mac(arm64)</span></div>
+                </div>
+                <span class="app-only">仅限客户端「插件中心」下载安装</span>
+              </div>
+              <p class="desc">自动向完全信任网络的所有剪贴板共享设备发送本机复制的文字和图片。接收默认关闭，可按设备开启。剪贴板历史仅保存在内存中。</p>
+              <div class="sha">win-x64 SHA256: <code>b056ef4e3718a97938048a2d269a63d3d124e605ffe165227802927c7648effe</code> (0.21 MB)</div><div class="sha">win-arm64 SHA256: <code>48d3998753ac022f12268a609a1d57cfcd2a5dd35473a90a012caa5c8125b46a</code> (0.21 MB)</div><div class="sha">linux-x64 SHA256: <code>4e88bbe3466d1981b17cab92c9ac30017d597422cf2165a0a558bc715e01a348</code> (1.46 MB)</div><div class="sha">linux-arm64 SHA256: <code>d342dc3645560dfd676f9af6a4270489946b9dfa2344e46eb5e0eb3d6f2f6429</code> (1.44 MB)</div><div class="sha">osx-x64 SHA256: <code>2d86b4694e08ea89281ce278c9e3a8bd0d054e89ab27004e548cdf44335a243d</code> (0.20 MB)</div><div class="sha">osx-arm64 SHA256: <code>96fe93e947951a396bd81295a28f288378d4882b5777285c5eaa7d8b5d60a26c</code> (0.20 MB)</div>
+            </article>
+            
+
+            <article class="card">
+              <div class="card-head">
+                <div class="icon">📁</div>
+                <div class="meta">
+                  <h2>文件分享 <span class="badge">v3.0.3</span> <span class="cat">效率工具</span></h2>
+                  <div class="sub">EasyTier Extension</div>
+                  <div class="plats"><span class="plat">Win(x64)</span><span class="plat">Win(arm64)</span><span class="plat">Linux(x64)</span><span class="plat">Linux(arm64)</span><span class="plat">Mac(x64)</span><span class="plat">Mac(arm64)</span></div>
+                </div>
+                <span class="app-only">仅限客户端「插件中心」下载安装</span>
+              </div>
+              <p class="desc">把本机文件挂到虚拟局域网上：只记录路径不复制，文件留在原处就一直在线；可分享给指定设备或所有人（含以后加入的设备），对方自己点下载才接收，支持断点续传与 SHA-256 校验</p>
+              <div class="sha">win-x64 SHA256: <code>acb449173d5d1d033790a9dadf89b812a67547c007ff742d011da01237e6a4d1</code> (0.18 MB)</div><div class="sha">win-arm64 SHA256: <code>f021531a05a8316d17415aa99a38049c70b2a6fef6ae0e8c9e3473ae22665690</code> (0.18 MB)</div><div class="sha">linux-x64 SHA256: <code>6b42fa155b2cc193cd3e586af2da786a615541197882ce69e9feb7fda2df117f</code> (0.18 MB)</div><div class="sha">linux-arm64 SHA256: <code>fcd8aa1b01d22e3e838060c04842ea19b8133074b7700a111a9039705e0ba10f</code> (0.18 MB)</div><div class="sha">osx-x64 SHA256: <code>0f3975d2c6048d5fe2c78cdd3b64b51d08d1eda4110e2ea7cc86a7582fd7f088</code> (0.18 MB)</div><div class="sha">osx-arm64 SHA256: <code>56eb1849757526e6fa78499222e53e05fcd9ec7d6a9b65da60d7fb9195d9eba3</code> (0.18 MB)</div>
+            </article>
+            
+
+            <article class="card">
+              <div class="card-head">
+                <div class="icon">🎮</div>
+                <div class="meta">
+                  <h2>联机优化 <span class="badge">v1.0.25</span> <span class="cat">网络工具</span></h2>
+                  <div class="sub">EasyTier Extension</div>
+                  <div class="plats"><span class="plat">Win(x64)</span><span class="plat">Win(arm64)</span></div>
+                </div>
+                <span class="app-only">仅限客户端「插件中心」下载安装</span>
+              </div>
+              <p class="desc">Windows 专属 EasyTier 联机网络优化：双绑定联机虚拟网卡与首选物理网卡，四级跃点顺延调优，支持专用网络、网络发现、广播/组播路由、仅针对 EasyTier 拦截文件/打印机共享、游戏防火墙放行、一键低延迟网络栈调优及快照还原</p>
+              <div class="sha">win-x64 SHA256: <code>2b09238a59889ed90a4e08601500730f6be0809074a3a07945e4fa806d1588ba</code> (0.20 MB)</div><div class="sha">win-arm64 SHA256: <code>5c77757c6505ea78b37aaae2e608c6c30c86a504e533cc76315cd9d76f6116e4</code> (0.20 MB)</div>
+            </article>
+            
+
+            <article class="card">
+              <div class="card-head">
+                <div class="icon">🧩</div>
+                <div class="meta">
+                  <h2>MCP 共享 <span class="badge">v1.8.31</span> <span class="cat">效率工具</span></h2>
+                  <div class="sub">EasyTier Extension</div>
+                  <div class="plats"><span class="plat">Win(x64)</span><span class="plat">Win(arm64)</span><span class="plat">Linux(x64)</span><span class="plat">Linux(arm64)</span><span class="plat">Mac(x64)</span><span class="plat">Mac(arm64)</span></div>
+                </div>
+                <span class="app-only">仅限客户端「插件中心」下载安装</span>
+              </div>
+              <p class="desc">统一管理本机各 AI 应用（Claude Code、Codex、DeepSeek Harness、Kimi Code、MiniMax Code、Grok Build 等）的 MCP（支持 MCP 与命令行工具登录），与共享的设备互用本机 MCP、stdio 命令与命令行工具，并把其他设备的 MCP 挂载到本机 127.0.0.1、一键写入 AI 应用</p>
+              <div class="sha">win-x64 SHA256: <code>4c0cd499aecebff9b21903235c4f92163ad4c6d84b0bbb9e0c9282906d4503ad</code> (0.50 MB)</div><div class="sha">win-arm64 SHA256: <code>9da56257dbaec47259c79f3e0247f10fb0571d1de4bb82894059a5df052c5234</code> (0.50 MB)</div><div class="sha">linux-x64 SHA256: <code>529854f28bf7c779d215670b10fd6b3dcca43a5a52282d420ca52b02774ad072</code> (0.50 MB)</div><div class="sha">linux-arm64 SHA256: <code>ff03a11d7b546df76a0f3293d84fe19a9befa0b819b6d3ff33e4b7e8749f08ce</code> (0.50 MB)</div><div class="sha">osx-x64 SHA256: <code>1df1c689b8a8ed393a841135e16e01a16a211d5938f9fd79b7e6f37c88976c31</code> (0.50 MB)</div><div class="sha">osx-arm64 SHA256: <code>50b02f70671ccba9561e9c534647deeb98982b87a33f8e34b0f0d68bc1a457a5</code> (0.50 MB)</div>
+            </article>
+            
+
+            <article class="card">
+              <div class="card-head">
+                <div class="icon">🖱️</div>
+                <div class="meta">
+                  <h2>共享鼠标 <span class="badge">v2.2.0</span> <span class="cat">远程协作</span></h2>
+                  <div class="sub">EasyTier Extension</div>
+                  <div class="plats"><span class="plat">Win(x64)</span><span class="plat">Win(arm64)</span><span class="plat">Linux(x64)</span><span class="plat">Linux(arm64)</span><span class="plat">Mac(x64)</span><span class="plat">Mac(arm64)</span></div>
+                </div>
+                <span class="app-only">仅限客户端「插件中心」下载安装</span>
+              </div>
+              <p class="desc">用一套键盘鼠标控制虚拟局域网内的多台电脑：拖动排列各台设备的显示器，光标移到相接的屏幕边缘即切换过去，支持按缩放或屏幕尺寸换算</p>
+              <div class="sha">win-x64 SHA256: <code>359bf978a6ab1322622cd0dcf0edeb9e7f9d342e464b34408d880bdb27d521b2</code> (0.25 MB)</div><div class="sha">win-arm64 SHA256: <code>a12690ff1034e7f47b4583960a06b0e1f14c96ec4ec5fe4e55e4e0ed4e0b8feb</code> (0.25 MB)</div><div class="sha">linux-x64 SHA256: <code>f8db631c6a25601b2d2119596916975c5a3a7f185df5923f6b4c8b2e8d74daf5</code> (1.19 MB)</div><div class="sha">linux-arm64 SHA256: <code>db7125f7b925d1ab0092775746a4fa4557c2129c29a6b14c753d04e71e739c70</code> (1.18 MB)</div><div class="sha">osx-x64 SHA256: <code>541fb5fa31d391ebdd810c91e9b39a011038ffdd4777028a90a0bdaae7f22952</code> (0.24 MB)</div><div class="sha">osx-arm64 SHA256: <code>fc70ce4117d736ba814383b4cca7d16e730e7639047714b7ba546cd7ae3f3012</code> (0.24 MB)</div>
+            </article>
+            
+
+            <article class="card">
+              <div class="card-head">
+                <div class="icon">⚡</div>
+                <div class="meta">
+                  <h2>对端测速 <span class="badge">v2.0.15</span> <span class="cat">网络工具</span></h2>
+                  <div class="sub">EasyTier Extension</div>
+                  <div class="plats"><span class="plat">Win(x64)</span><span class="plat">Win(arm64)</span><span class="plat">Linux(x64)</span><span class="plat">Linux(arm64)</span><span class="plat">Mac(x64)</span><span class="plat">Mac(arm64)</span></div>
+                </div>
+                <span class="app-only">仅限客户端「插件中心」下载安装</span>
+              </div>
+              <p class="desc">经对方同意后测试 EasyTier 虚拟局域网内到其他节点的延迟、抖动与上下行带宽（各 15 秒，取最后 5 秒均值），单线程 / 多线程可选，实时速率曲线与可展开的测速记录</p>
+              <div class="sha">win-x64 SHA256: <code>939c3b8beb7ec4eed92de9845a73e1a459a35f3e99365a7b452b5226d3b0a31d</code> (0.18 MB)</div><div class="sha">win-arm64 SHA256: <code>b2ad9ef9ee5ea2747ecf38d77c5752f34e06d3b89593194ef16dee5f29d1809e</code> (0.18 MB)</div><div class="sha">linux-x64 SHA256: <code>bff890d16b6abe2c6e34bf0afac822de1b6c9e0b4aa92c6fd107017df01f753c</code> (0.18 MB)</div><div class="sha">linux-arm64 SHA256: <code>7570c41e43e7d30248f67d74d9d4972ec39faad756c9026cc58590a5acaea93c</code> (0.18 MB)</div><div class="sha">osx-x64 SHA256: <code>ebe628b3445f9b9e7c9d7fce102f2b860b7795b98231953be5ad492695a21f1a</code> (0.18 MB)</div><div class="sha">osx-arm64 SHA256: <code>c2d68969dd6a67f155ba85ffad721968d752d8e6a0944850eb72c59518ac60eb</code> (0.18 MB)</div>
+            </article>
+            
+
+            <article class="card">
+              <div class="card-head">
+                <div class="icon">🖥️</div>
+                <div class="meta">
+                  <h2>EasyTier 服务器管理 <span class="badge">v1.0.13</span> <span class="cat">网络工具</span></h2>
+                  <div class="sub">EasyTier Extension</div>
+                  <div class="plats"><span class="plat">Win(x64)</span><span class="plat">Win(arm64)</span><span class="plat">Linux(x64)</span><span class="plat">Linux(arm64)</span><span class="plat">Mac(x64)</span><span class="plat">Mac(arm64)</span></div>
+                </div>
+                <span class="app-only">仅限客户端「插件中心」下载安装</span>
+              </div>
+              <p class="desc">通过 SSH 管理 Linux 服务器上的 EasyTier：安装 / 更新核心，用与主程序相同的表单编辑网络配置，保存后重启服务（开机自启），查看状态与日志</p>
+              <div class="sha">win-x64 SHA256: <code>e16bbe91e2e4deea2ac4a065e53e5ce4746d1b504accb61d206c0409a4d40bb3</code> (2.91 MB)</div><div class="sha">win-arm64 SHA256: <code>91231ac948d212fdae05518fc602eb7dff8a6d455252dbdcb017501ed30e425d</code> (2.91 MB)</div><div class="sha">linux-x64 SHA256: <code>f76c1262293c269270b2195167f33e4f12fe2df53de6b2b1a218a6adb0ce0006</code> (2.91 MB)</div><div class="sha">linux-arm64 SHA256: <code>cd71f1b59382c5fc362997c986541aaefe52d3f432f8f3a94d83113776a13cca</code> (2.91 MB)</div><div class="sha">osx-x64 SHA256: <code>83960b47c4c15f0d19a0828390b94be1fb6c0446b6e62908bc7ec7a93dc7c4bf</code> (2.91 MB)</div><div class="sha">osx-arm64 SHA256: <code>dcb3c7218021ade1f1e00e570d6607312135c15f27b704677bc4341a01c7605c</code> (2.91 MB)</div>
+            </article>
+            
+
+            <article class="card">
+              <div class="card-head">
+                <div class="icon">🖥️</div>
+                <div class="meta">
+                  <h2>屏幕共享 <span class="badge">v3.0.6</span> <span class="cat">远程协作</span></h2>
+                  <div class="sub">EasyTier Extension</div>
+                  <div class="plats"><span class="plat">Win(x64)</span><span class="plat">Win(arm64)</span><span class="plat">Linux(x64)</span><span class="plat">Linux(arm64)</span><span class="plat">Mac(x64)</span><span class="plat">Mac(arm64)</span></div>
+                </div>
+                <span class="app-only">仅限客户端「插件中心」下载安装</span>
+              </div>
+              <p class="desc">基于 EasyTier 虚拟局域网的低延迟多人屏幕共享插件，支持程序/屏幕缩略图选源、系统音频同步与远程键鼠协助</p>
+              <div class="sha">win-x64 SHA256: <code>2b49ad5f5373b0378d37db7d1c3e659da4530e7b4839200d6cc11c0e95f267a1</code> (1.31 MB)</div><div class="sha">win-arm64 SHA256: <code>55c46f1962b4f8bd6260960b48f3af4eb04a554b3a0548238d8188311a1338b1</code> (1.31 MB)</div><div class="sha">linux-x64 SHA256: <code>074cf3906ae714e3bf7373190df6ae04ca7bc420aeffc19ca0f498f0e900780e</code> (0.58 MB)</div><div class="sha">linux-arm64 SHA256: <code>b45b8fa1db8840b3e680cbf0b79b9d5c2d7a41c6cb6cc3edf7b65163c56f825a</code> (0.58 MB)</div><div class="sha">osx-x64 SHA256: <code>f9b982f35588802c47212f3951dd466448226b5a5010913186e982d3333075ab</code> (0.58 MB)</div><div class="sha">osx-arm64 SHA256: <code>4c3ecf0c162bb2def1fe079d6c6612aafd7a14d8a59809ec3251d5755937b7fa</code> (0.58 MB)</div>
+            </article>
+            
+    <footer>
+      <span>更新时间: 2026-12-25T15:21:47Z</span>
+      <span><a href="https://github.com/0511150/Easytier_Extension_v2_Registry" target="_blank" rel="noopener">基于纯 GitHub 开源插件源模板构建</a></span>
+    </footer>
+  </div>
+  <script>
+    const fullUrl = new URL("registry.json", window.location.href).href;
+    document.getElementById("regUrl").textContent = fullUrl;
+    function copyUrl() {
+      navigator.clipboard.writeText(fullUrl).then(() => alert("已复制订阅地址: " + fullUrl));
+    }
+  </script>
+</body>
+</html>
